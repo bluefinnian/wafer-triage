@@ -22,7 +22,7 @@
     ];
     mount(
       {
-        requirements: ["matplotlib", "sqlite3"],
+        requirements: ["matplotlib"],
         entrypoint: "app/streamlit_app.py",
         files: Object.fromEntries(files.map((f) => [f, { url: "./" + f }])),
       },
