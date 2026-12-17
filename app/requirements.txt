@@ -4,3 +4,4 @@ numpy>=2.2
 scikit-learn>=1.6
 matplotlib>=3.9
 streamlit>=1.40
+pillow

@@ -19,6 +19,10 @@ and route for every map (largest confidence difference about 1e-6, `src/check_nu
 (gradient boosting on CNN scores plus full-resolution shape features) also runs as a NumPy export and lands on the same side
 of its threshold for every demo map.
 
+The **Try it on your own maps** page (sidebar) scores your own files: STDF, SEMI E142 XML, CSV die lists, .npz maps, or a
+picture of a wafer map (PNG/JPEG plot or screenshot). Everything runs inside your browser tab, so your files are never uploaded.
+Example files (drawn by the repo's synthetic map generator) are one click away.
+
 The **Reviewer workspace** page (sidebar) walks through flagged wafers with reasons, similar confirmed wafers and a lot view.
 It also reads STDF, SEMI E142 XML and CSV files; try the demo lots with (simulated) bin codes.
 In the browser, saved reviews last only while the tab is open; download them as CSV from the Corrections log tab.
