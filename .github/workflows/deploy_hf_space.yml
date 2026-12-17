@@ -1,0 +1,44 @@
+# Builds the demo app into a Hugging Face Space (Docker + Streamlit) and uploads it.
+# Needs repository secret HF_TOKEN (a Hugging Face write token) and repository variable
+# HF_SPACE (e.g. your-hf-username/wafer-triage). The Space is created on the first run.
+name: Deploy demo to Hugging Face Spaces
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "src/wt_*.py", "models/final/**", "reports/calibration.png", "hf_space/**", ".github/workflows/deploy_hf_space.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble Space
+        run: |
+          mkdir -p build/app build/src build/models build/reports
+          cp hf_space/Dockerfile hf_space/README.md build/
+          cp app/requirements.txt build/requirements.txt
+          cp app/streamlit_app.py app/demo_batch.npz build/app/
+          cp src/wt_infer.py src/wt_data.py src/wt_model.py build/src/
+          cp -r models/final build/models/final
+          cp reports/calibration.png build/reports/
+          find build -type f | sort
+      - name: Upload to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          test -n "$HF_TOKEN" || { echo "Add repository secret HF_TOKEN"; exit 1; }
+          test -n "$HF_SPACE" || { echo "Add repository variable HF_SPACE"; exit 1; }
+          pip install --quiet "huggingface_hub>=0.26"
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"]); space = os.environ["HF_SPACE"]
+          api.create_repo(space, repo_type="space", space_sdk="docker", exist_ok=True)
+          api.upload_folder(folder_path="build", repo_id=space, repo_type="space",
+                            commit_message="Deploy from GitHub " + os.environ["GITHUB_SHA"][:7],
+                            delete_patterns=["app/**", "src/**", "models/**", "reports/**"])
+          print("https://huggingface.co/spaces/" + space)
+          PY
