@@ -1,5 +1,6 @@
-"""NumPy-only twin of wt_infer.Triage (same routing rules, same outputs) for hosts without PyTorch,
-such as the in-browser demo. Weights come from export_numpy.py; check_numpy_twin.py checks it against PyTorch."""
+"""NumPy-only twin of wt_infer.Triage (same routing rules, both modes, same outputs) for hosts without PyTorch,
+such as the in-browser demo. Weights come from export_numpy.py (model.pt -> model_np.npz, one file per ensemble
+member); check_numpy_twin.py checks it against PyTorch. Keep the routing code below in step with wt_infer.py."""
 import json, os
 import numpy as np
 
@@ -19,6 +20,25 @@ def to_array(maps_u8):
     return np.stack([(a > 0), (a == 2)], axis=1).astype(np.float32)
 
 
+STRIPE_GAP = 0.4
+
+
+def row_stripe_gap(m):
+    """Same as wt_infer.row_stripe_gap: period-4 row-stripe score."""
+    m = np.asarray(m); w = (m > 0).sum(1); f = (m == 2).sum(1); r = np.flatnonzero(w > 0)
+    if len(r) < 8: return 0.0
+    fr = f[r] / w[r]; best = 0.0
+    for ph in range(4):
+        a = ((r + ph) % 4) < 2
+        if a.all() or (~a).all(): continue
+        best = max(best, float(fr[a].mean() - fr[~a].mean()))
+    return best
+
+
+def np_weights_name(pt_name):
+    return pt_name[:-3] + "_np.npz" if pt_name.endswith(".pt") else pt_name + "_np.npz"
+
+
 def conv3_relu(x, w, b):
     """3x3 convolution, padding 1, then ReLU. x (B,C,H,W), w (O,C,3,3)."""
     B, C, H, W = x.shape
@@ -34,9 +54,12 @@ def pool2(x):
 
 
 class Triage:
-    def __init__(self, model_dir):
-        self.p = dict(np.load(os.path.join(model_dir, "model_np.npz")))
+    def __init__(self, model_dir, no_review=False):
         c = json.load(open(os.path.join(model_dir, "calibration.json")))
+        self.members = [dict(np.load(os.path.join(model_dir, np_weights_name(f)))) for f in c.get("members", ["model.pt"])]
+        self.p = self.members[0]   # embedding for the novelty gate comes from the first member
+        self.no_review = no_review
+        self.defect_threshold = float(c["no_review"]["defect_threshold"]) if no_review else None
         self.T, self.auto_threshold = float(c["temperature"]), float(c["auto_accept_confidence"])
         self.calib = c
         g = np.load(os.path.join(model_dir, "novelty_ref.npz"))
@@ -44,8 +67,8 @@ class Triage:
         self.ref = g["ref"].astype(np.float32); self.ref_sq = (self.ref ** 2).sum(1)
         self.known = {tuple(s) for s in json.load(open(os.path.join(model_dir, "known_shapes.json")))["known_grid_shapes"]}
 
-    def embed(self, x):
-        p = self.p
+    def embed(self, x, p=None):
+        p = self.p if p is None else p
         for b in (1, 2, 3):
             x = conv3_relu(x, p[f"b{b}c0_w"], p[f"b{b}c0_b"])
             x = conv3_relu(x, p[f"b{b}c1_w"], p[f"b{b}c1_b"])
@@ -57,7 +80,7 @@ class Triage:
         P, E = [], []
         for i in range(0, len(maps32), bs):
             x = to_array(maps32[i:i + bs])
-            logits = self.embed(x) @ self.p["head_w"].T + self.p["head_b"]
+            logits = sum(self.embed(x, p) @ p["head_w"].T + p["head_b"] for p in self.members) / len(self.members)
             z = logits / self.T; z = np.exp(z - z.max(1, keepdims=True)); P.append(z / z.sum(1, keepdims=True))
             E.append(sum(self.embed(np.ascontiguousarray(np.rot90(x, k, (2, 3)))) for k in range(4)) / 4)
         P, E = np.concatenate(P), np.concatenate(E)
@@ -69,12 +92,16 @@ class Triage:
     def triage(self, raw_maps):
         m32 = np.stack([resize32(m) for m in raw_maps])
         P, nov = self.score(m32); pred = P.argmax(1); conf = P.max(1)
+        if self.no_review:
+            return self._triage_no_review(raw_maps, m32, P, nov)
         rows = []
         for i, m in enumerate(raw_maps):
             r = {"index": i, "predicted": CLASSES[pred[i]], "confidence": float(conf[i]), "p_any_defect": float(1 - P[i, 0]),
                  "novelty": float(nov[i]), "needs_human": float(1 - conf[i])}
             if not (np.asarray(m) == 2).any():
                 r.update(route="auto", reason="clean: no failing dies", predicted="clean", needs_human=0.0)
+            elif row_stripe_gap(m) >= STRIPE_GAP:
+                r.update(route="human", reason="row stripes: 2 rows fail, 2 pass (pattern not in the label set)", needs_human=1.0)
             elif tuple(np.asarray(m).shape) not in self.known:
                 r.update(route="human", reason="unknown product (grid size never labelled)", needs_human=1.0)
             elif nov[i] > self.nov_thr:
@@ -85,3 +112,22 @@ class Triage:
                 r.update(route="auto", reason="confident")
             rows.append(r)
         return sorted(rows, key=lambda r: (r["route"] != "human", -r["needs_human"])), m32
+
+    def _triage_no_review(self, raw_maps, m32, P, nov):
+        p_def = 1 - P[:, 0]
+        pred = np.where(p_def >= self.defect_threshold, 1 + P[:, 1:].argmax(1), 0)
+        rows = []
+        for i, m in enumerate(raw_maps):
+            c = int(pred[i])
+            r = {"index": i, "route": "auto", "predicted": CLASSES[c], "confidence": float(P[i, c]),
+                 "p_any_defect": float(p_def[i]), "novelty": float(nov[i]), "needs_human": 0.0, "reason": "model"}
+            if not (np.asarray(m) == 2).any():
+                r.update(predicted="clean", reason="clean: no failing dies")
+            elif row_stripe_gap(m) >= STRIPE_GAP:
+                r.update(predicted="Row-stripe", reason="row stripes: 2 rows fail, 2 pass (not a trained class)")
+            elif tuple(np.asarray(m).shape) not in self.known:
+                r.update(predicted="Unknown product", reason="grid size never labelled: the model's call would be a guess")
+            elif nov[i] > self.nov_thr:
+                r.update(reason="unverified: unlike any labelled map")
+            rows.append(r)
+        return sorted(rows, key=lambda r: -r["p_any_defect"]), m32

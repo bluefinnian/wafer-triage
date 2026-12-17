@@ -1,5 +1,8 @@
 """Export the deployed CNN to plain NumPy arrays (batch norm folded into the convolutions) so the triage
-app can run without PyTorch, e.g. in the browser. Usage: python export_numpy.py ../models/final/model.pt ../models/final/model_np.npz"""
+app can run without PyTorch, e.g. in the browser.
+Usage: python export_numpy.py ../models/final            (every member in calibration.json -> <name>_np.npz)
+       python export_numpy.py model.pt model_np.npz      (one file)"""
+import json, os
 import sys
 import numpy as np
 import torch
@@ -21,4 +24,9 @@ def main(src, dst):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    if len(sys.argv) == 2:
+        d = sys.argv[1]
+        for f in json.load(open(os.path.join(d, "calibration.json"))).get("members", ["model.pt"]):
+            main(os.path.join(d, f), os.path.join(d, f[:-3] + "_np.npz")); print("wrote", f[:-3] + "_np.npz")
+    else:
+        main(*sys.argv[1:3])

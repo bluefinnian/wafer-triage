@@ -39,5 +39,15 @@
    "mean_conf": 0.9976158738136292,
    "accuracy": 0.9977926298362867
   }
- ]
+ ],
+ "no_review": {
+  "defect_threshold": 0.03220176696777344,
+  "target_val_miss_rate": 0.01,
+  "val_miss_rate": 0.009924262209454165,
+  "test_miss_rate": 0.00966309741446853,
+  "test_false_alarm_rate_on_good": 0.20284085768569618,
+  "test_type_right_when_caught": 0.9224683544303798,
+  "mixedwm38_miss_rate": 0.042547033285094064,
+  "mixedwm38_false_alarm_rate": 0.537
+ }
 }

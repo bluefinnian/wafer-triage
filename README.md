@@ -62,10 +62,16 @@ It is read with `allow_pickle=False`. A 200-map demo batch from held-out test lo
 
 Routing, in order:
 1. no failing dies → auto, "clean";
-2. grid size never seen in labels → human;
-3. unlike every labelled map (novelty gate) → human;
-4. calibrated confidence below the threshold → human;
-5. otherwise → auto.
+2. period-4 row stripes (2 rows fail, 2 pass; seen on the 40×40 product, never labelled) → human;
+3. grid size never seen in labels → human;
+4. unlike every labelled map (novelty gate) → human;
+5. calibrated confidence below the threshold → human;
+6. otherwise → auto.
+
+The app opens in **no-reviewer mode** (toggle at the top): every map gets an automatic label, a map is called a
+defect when P(any defect) clears the threshold in the `no_review` block of `models/final/calibration.json`
+(set on validation lots for about a 1% defect-miss rate), and the rules above label maps instead of sending them
+to a human ("Row-stripe", "Unknown product", "unverified").
 
 ## Caveats (details in the summary)
 

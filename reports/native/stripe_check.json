@@ -1,0 +1,58 @@
+{
+ "product_maps": 5224,
+ "product_lots": 227,
+ "product_labelled": 242,
+ "striped_maps_rowgap4_ge_0.4": 1452,
+ "striped_share": 0.277947932618683,
+ "striped_with_col_gap4_ge_0.4": 0,
+ "striped_phase_counts": [
+  0,
+  1452,
+  0,
+  0
+ ],
+ "striped_lots": 68,
+ "lots_where_all_wafers_striped": 38,
+ "striped_in_N10_sample": 263,
+ "N10_members_on_40x40": 264,
+ "N10_members_striped": 263,
+ "row_gap_hist": [
+  3547,
+  167,
+  32,
+  26,
+  61,
+  106,
+  521,
+  486,
+  278,
+  0
+ ],
+ "labels_of_striped": {
+  "unlabelled": 1452
+ },
+ "labels_of_nonstriped_product": {
+  "unlabelled": 3530,
+  "Center": 173,
+  "Donut": 2,
+  "Edge-Loc": 14,
+  "Edge-Ring": 37,
+  "Loc": 13,
+  "Random": 1,
+  "Scratch": 2
+ },
+ "striped_lot_share_quantiles": [
+  0.62,
+  1.0,
+  1.0
+ ],
+ "mean_fail_frac_striped": 0.6325337097302562,
+ "mean_fail_frac_other": 0.16131153852394484,
+ "example_striped_lots_tok": [
+  "e4f8a00b",
+  "5910eb26",
+  "e2680a0a",
+  "651c126f",
+  "70f26524"
+ ]
+}

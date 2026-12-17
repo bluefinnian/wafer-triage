@@ -1,0 +1,287 @@
+{
+ "s0": {
+  "T": 0.7700000000000004,
+  "defect_threshold": 0.03161954879760742,
+  "test_macro_f1": 0.8203153825690395,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.18805389763067462,
+   "false_alarms_per_day_5000": 802,
+   "type_right_when_caught": 0.9211289897124769
+  },
+  "test": {
+   "miss_rate": 0.00966309741446853,
+   "misses": 37,
+   "false_alarm_rate": 0.20288609427304805,
+   "false_alarms_per_day_5000": 865,
+   "type_right_when_caught": 0.9224683544303798
+  }
+ },
+ "s1": {
+  "T": 0.7700000000000004,
+  "defect_threshold": 0.02111440896987915,
+  "test_macro_f1": 0.8261511877071561,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.22205642973412915,
+   "false_alarms_per_day_5000": 946,
+   "type_right_when_caught": 0.9240305987865999
+  },
+  "test": {
+   "miss_rate": 0.00705144946461217,
+   "misses": 27,
+   "false_alarm_rate": 0.2445037546367502,
+   "false_alarms_per_day_5000": 1042,
+   "type_right_when_caught": 0.9234613361388743
+  }
+ },
+ "s2": {
+  "T": 0.7700000000000004,
+  "defect_threshold": 0.020767152309417725,
+  "test_macro_f1": 0.8179896060598719,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.23856031832157715,
+   "false_alarms_per_day_5000": 1017,
+   "type_right_when_caught": 0.9203376417831707
+  },
+  "test": {
+   "miss_rate": 0.008096108644554715,
+   "misses": 31,
+   "false_alarm_rate": 0.2613770017189903,
+   "false_alarms_per_day_5000": 1114,
+   "type_right_when_caught": 0.9268035808320169
+  }
+ },
+ "semi": {
+  "T": 0.8000000000000004,
+  "defect_threshold": 0.017176389694213867,
+  "test_macro_f1": 0.8250875525696912,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.23268222101645866,
+   "false_alarms_per_day_5000": 992,
+   "type_right_when_caught": 0.9219203376417832
+  },
+  "test": {
+   "miss_rate": 0.00835727343954035,
+   "misses": 32,
+   "false_alarm_rate": 0.2558581380620646,
+   "false_alarms_per_day_5000": 1090,
+   "type_right_when_caught": 0.9238872794311298
+  }
+ },
+ "s0+s1": {
+  "T": 0.7600000000000003,
+  "defect_threshold": 0.025573134422302246,
+  "test_macro_f1": 0.830114254707259,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.18778260083197684,
+   "false_alarms_per_day_5000": 800,
+   "type_right_when_caught": 0.9250857293590081
+  },
+  "test": {
+   "miss_rate": 0.008096108644554715,
+   "misses": 31,
+   "false_alarm_rate": 0.20406224554419614,
+   "false_alarms_per_day_5000": 870,
+   "type_right_when_caught": 0.9254870984728805
+  }
+ },
+ "s0+s2": {
+  "T": 0.7600000000000003,
+  "defect_threshold": 0.023387551307678223,
+  "test_macro_f1": 0.8271090182767501,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.20320130222463376,
+   "false_alarms_per_day_5000": 866,
+   "type_right_when_caught": 0.9261408599314165
+  },
+  "test": {
+   "miss_rate": 0.007312614259597806,
+   "misses": 28,
+   "false_alarm_rate": 0.22265448294580656,
+   "false_alarms_per_day_5000": 949,
+   "type_right_when_caught": 0.9247566429886872
+  }
+ },
+ "s0+semi": {
+  "T": 0.7700000000000004,
+  "defect_threshold": 0.02452760934829712,
+  "test_macro_f1": 0.8317116183550101,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.18222101645867245,
+   "false_alarms_per_day_5000": 777,
+   "type_right_when_caught": 0.927459773146927
+  },
+  "test": {
+   "miss_rate": 0.009140767824497258,
+   "misses": 35,
+   "false_alarm_rate": 0.19908622093549264,
+   "false_alarms_per_day_5000": 848,
+   "type_right_when_caught": 0.9259356879283078
+  }
+ },
+ "s1+s2": {
+  "T": 0.7600000000000003,
+  "defect_threshold": 0.02308899164199829,
+  "test_macro_f1": 0.8311830081421434,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.19809187918249233,
+   "false_alarms_per_day_5000": 844,
+   "type_right_when_caught": 0.9253495120021102
+  },
+  "test": {
+   "miss_rate": 0.007312614259597806,
+   "misses": 28,
+   "false_alarm_rate": 0.2184474803220845,
+   "false_alarms_per_day_5000": 931,
+   "type_right_when_caught": 0.9297553275453828
+  }
+ },
+ "s1+semi": {
+  "T": 0.7700000000000004,
+  "defect_threshold": 0.02026379108428955,
+  "test_macro_f1": 0.8406080577616808,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.19537891119551457,
+   "false_alarms_per_day_5000": 833,
+   "type_right_when_caught": 0.927459773146927
+  },
+  "test": {
+   "miss_rate": 0.007834943849569079,
+   "misses": 30,
+   "false_alarm_rate": 0.21614041436714015,
+   "false_alarms_per_day_5000": 921,
+   "type_right_when_caught": 0.9286654382732298
+  }
+ },
+ "s2+semi": {
+  "T": 0.7700000000000004,
+  "defect_threshold": 0.021169602870941162,
+  "test_macro_f1": 0.834293438899434,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.19474588533188641,
+   "false_alarms_per_day_5000": 830,
+   "type_right_when_caught": 0.927723555790029
+  },
+  "test": {
+   "miss_rate": 0.008096108644554715,
+   "misses": 31,
+   "false_alarm_rate": 0.21695467293947346,
+   "false_alarms_per_day_5000": 925,
+   "type_right_when_caught": 0.9291732490784623
+  }
+ },
+ "s0+s1+s2": {
+  "T": 0.7500000000000003,
+  "defect_threshold": 0.024351656436920166,
+  "test_macro_f1": 0.8357454264868902,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.18497920057876652,
+   "false_alarms_per_day_5000": 788,
+   "type_right_when_caught": 0.927459773146927
+  },
+  "test": {
+   "miss_rate": 0.007312614259597806,
+   "misses": 28,
+   "false_alarm_rate": 0.20130281371573328,
+   "false_alarms_per_day_5000": 858,
+   "type_right_when_caught": 0.9279137069192318
+  }
+ },
+ "s0+s1+semi": {
+  "T": 0.7600000000000003,
+  "defect_threshold": 0.021167874336242676,
+  "test_macro_f1": 0.8389128607134048,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.19117381081569904,
+   "false_alarms_per_day_5000": 815,
+   "type_right_when_caught": 0.9290424690055394
+  },
+  "test": {
+   "miss_rate": 0.007312614259597806,
+   "misses": 28,
+   "false_alarm_rate": 0.2092644530896589,
+   "false_alarms_per_day_5000": 892,
+   "type_right_when_caught": 0.928702972901868
+  }
+ },
+ "s0+s2+semi": {
+  "T": 0.7600000000000003,
+  "defect_threshold": 0.025874793529510498,
+  "test_macro_f1": 0.8345557971229298,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.17118827997829625,
+   "false_alarms_per_day_5000": 730,
+   "type_right_when_caught": 0.9285149037193353
+  },
+  "test": {
+   "miss_rate": 0.010185427004439801,
+   "misses": 39,
+   "false_alarm_rate": 0.18963177417895594,
+   "false_alarms_per_day_5000": 808,
+   "type_right_when_caught": 0.9287598944591029
+  }
+ },
+ "s1+s2+semi": {
+  "T": 0.7600000000000003,
+  "defect_threshold": 0.022055208683013916,
+  "test_macro_f1": 0.8399160869916459,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.1849339844456502,
+   "false_alarms_per_day_5000": 788,
+   "type_right_when_caught": 0.9285149037193353
+  },
+  "test": {
+   "miss_rate": 0.00705144946461217,
+   "misses": 27,
+   "false_alarm_rate": 0.20478603094182574,
+   "false_alarms_per_day_5000": 873,
+   "type_right_when_caught": 0.929510783798001
+  }
+ },
+ "s0+s1+s2+semi": {
+  "T": 0.7600000000000003,
+  "defect_threshold": 0.024421215057373047,
+  "test_macro_f1": 0.8398011677377414,
+  "val": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.17656899981913546,
+   "false_alarms_per_day_5000": 753,
+   "type_right_when_caught": 0.9290424690055394
+  },
+  "test": {
+   "miss_rate": 0.008096108644554715,
+   "misses": 31,
+   "false_alarm_rate": 0.19515063783588166,
+   "false_alarms_per_day_5000": 832,
+   "type_right_when_caught": 0.9291732490784623
+  }
+ }
+}

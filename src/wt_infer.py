@@ -1,11 +1,12 @@
 """Inference used by the triage app and the throughput benchmark: raw map -> 32x32 -> calibrated probabilities,
 plus the routing rules. Routing, in order:
   1. no failing dies at all            -> auto, "clean"   (the model never saw clean wafers; see summary)
-  2. grid size never seen in labels    -> human, "unknown product"
-  3. novelty above gate threshold      -> human, "unlike any labelled map"
-  4. calibrated confidence < threshold -> human, "low confidence"
-  5. otherwise                         -> auto
-needs_human = 1 - calibrated confidence (1.0 for rules 2 and 3); the batch is returned sorted by route
+  2. period-4 row stripes             -> human, "row stripes" (found on the 40x40 product, never labelled; see reports/native)
+  3. grid size never seen in labels    -> human, "unknown product"
+  4. novelty above gate threshold      -> human, "unlike any labelled map"
+  5. calibrated confidence < threshold -> human, "low confidence"
+  6. otherwise                         -> auto
+needs_human = 1 - calibrated confidence (1.0 for rules 2, 3 and 4); the batch is returned sorted by route
 (human first) and then by needs_human, highest first."""
 import json, os
 import numpy as np
@@ -25,11 +26,35 @@ def resize32(m):
     return m[np.ix_(ri, ci)].astype(np.uint8)
 
 
+STRIPE_GAP = 0.4
+
+
+def row_stripe_gap(m):
+    """Largest gap in failing share between rows (y+phase) % 4 in {0,1} and the other rows, over the 4 phases.
+    Striped maps of the 40x40 product score 0.5-0.9; other maps of that product almost all score under 0.2."""
+    m = np.asarray(m); w = (m > 0).sum(1); f = (m == 2).sum(1); r = np.flatnonzero(w > 0)
+    if len(r) < 8: return 0.0
+    fr = f[r] / w[r]; best = 0.0
+    for ph in range(4):
+        a = ((r + ph) % 4) < 2
+        if a.all() or (~a).all(): continue
+        best = max(best, float(fr[a].mean() - fr[~a].mean()))
+    return best
+
+
 class Triage:
-    def __init__(self, model_dir):
-        self.model = Classifier()
-        self.model.load_state_dict(torch.load(os.path.join(model_dir, "model.pt"), weights_only=True)); self.model.eval()
+    """no_review=True: nothing goes to a human. A map is called a defect when P(any defect) >= the no-review threshold
+    in calibration.json (set on validation lots for a ~1% defect-miss rate); the rules that would send a map to a
+    human instead label it ("row stripes", "unknown product") or flag it as unverified."""
+    def __init__(self, model_dir, no_review=False):
         c = json.load(open(os.path.join(model_dir, "calibration.json")))
+        self.members = []
+        for f in c.get("members", ["model.pt"]):
+            mdl = Classifier(); mdl.load_state_dict(torch.load(os.path.join(model_dir, f), weights_only=True)); mdl.eval()
+            self.members.append(mdl)
+        self.model = self.members[0]   # embedding for the novelty gate comes from the first member
+        self.no_review = no_review
+        self.defect_threshold = float(c["no_review"]["defect_threshold"]) if no_review else None
         self.T, self.auto_threshold = float(c["temperature"]), float(c["auto_accept_confidence"])
         self.calib = c
         g = np.load(os.path.join(model_dir, "novelty_ref.npz"))
@@ -42,7 +67,8 @@ class Triage:
         with torch.no_grad():
             for i in range(0, len(maps32), bs):
                 x = to_tensor(maps32[i:i + bs])
-                P.append(torch.softmax(self.model(x) / self.T, 1))
+                logits = sum(m(x) for m in self.members) / len(self.members)
+                P.append(torch.softmax(logits / self.T, 1))
                 E.append(sum(self.model.embed(torch.rot90(x, k, (2, 3))) for k in range(4)) / 4)
         P, E = torch.cat(P).numpy(), torch.cat(E).numpy()
         nov = self.nn.kneighbors((E - self.mu) / self.sd)[0].mean(1)
@@ -51,12 +77,16 @@ class Triage:
     def triage(self, raw_maps):
         m32 = np.stack([resize32(m) for m in raw_maps])
         P, nov = self.score(m32); pred = P.argmax(1); conf = P.max(1)
+        if self.no_review:
+            return self._triage_no_review(raw_maps, m32, P, nov)
         rows = []
         for i, m in enumerate(raw_maps):
             r = {"index": i, "predicted": CLASSES[pred[i]], "confidence": float(conf[i]), "p_any_defect": float(1 - P[i, 0]),
                  "novelty": float(nov[i]), "needs_human": float(1 - conf[i])}
             if not (np.asarray(m) == 2).any():
                 r.update(route="auto", reason="clean: no failing dies", predicted="clean", needs_human=0.0)
+            elif row_stripe_gap(m) >= STRIPE_GAP:
+                r.update(route="human", reason="row stripes: 2 rows fail, 2 pass (pattern not in the label set)", needs_human=1.0)
             elif tuple(np.asarray(m).shape) not in self.known:
                 r.update(route="human", reason="unknown product (grid size never labelled)", needs_human=1.0)
             elif nov[i] > self.nov_thr:
@@ -67,3 +97,22 @@ class Triage:
                 r.update(route="auto", reason="confident")
             rows.append(r)
         return sorted(rows, key=lambda r: (r["route"] != "human", -r["needs_human"])), m32
+
+    def _triage_no_review(self, raw_maps, m32, P, nov):
+        p_def = 1 - P[:, 0]
+        pred = np.where(p_def >= self.defect_threshold, 1 + P[:, 1:].argmax(1), 0)
+        rows = []
+        for i, m in enumerate(raw_maps):
+            c = int(pred[i])
+            r = {"index": i, "route": "auto", "predicted": CLASSES[c], "confidence": float(P[i, c]),
+                 "p_any_defect": float(p_def[i]), "novelty": float(nov[i]), "needs_human": 0.0, "reason": "model"}
+            if not (np.asarray(m) == 2).any():
+                r.update(predicted="clean", reason="clean: no failing dies")
+            elif row_stripe_gap(m) >= STRIPE_GAP:
+                r.update(predicted="Row-stripe", reason="row stripes: 2 rows fail, 2 pass (not a trained class)")
+            elif tuple(np.asarray(m).shape) not in self.known:
+                r.update(predicted="Unknown product", reason="grid size never labelled: the model's call would be a guess")
+            elif nov[i] > self.nov_thr:
+                r.update(reason="unverified: unlike any labelled map")
+            rows.append(r)
+        return sorted(rows, key=lambda r: -r["p_any_defect"]), m32

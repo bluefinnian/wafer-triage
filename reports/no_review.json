@@ -1,0 +1,95 @@
+{
+ "argmax_no_review": {
+  "val": {
+   "t": 0.5,
+   "miss_rate": 0.06267955079655263,
+   "misses": 240,
+   "false_alarm_rate_on_good": 0.027717489600289382,
+   "false_alarms": 613,
+   "false_alarms_per_day_at_5000": 118,
+   "defect_type_right_when_caught": 0.9334076344385622,
+   "overall_accuracy": 0.9579109655039507
+  },
+  "test": {
+   "t": 0.5,
+   "miss_rate": 0.062157221206581355,
+   "misses": 238,
+   "false_alarm_rate_on_good": 0.029268072016647065,
+   "false_alarms": 647,
+   "false_alarms_per_day_at_5000": 125,
+   "defect_type_right_when_caught": 0.9379003063213589,
+   "overall_accuracy": 0.9572778099093888
+  }
+ },
+ "targets": [
+  {
+   "target": 0.02,
+   "val": {
+    "t": 0.06441986560821533,
+    "miss_rate": 0.01984852441890833,
+    "misses": 76,
+    "false_alarm_rate_on_good": 0.12642430819316333,
+    "false_alarms": 2796,
+    "false_alarms_per_day_at_5000": 539,
+    "defect_type_right_when_caught": 0.9229949373834266,
+    "overall_accuracy": 0.8781653497783773
+   },
+   "test": {
+    "t": 0.06441986560821533,
+    "miss_rate": 0.017498041264037607,
+    "misses": 67,
+    "false_alarm_rate_on_good": 0.13494074007056908,
+    "false_alarms": 2983,
+    "false_alarms_per_day_at_5000": 575,
+    "defect_type_right_when_caught": 0.9250398724082934,
+    "overall_accuracy": 0.8715249662618084
+   }
+  },
+  {
+   "target": 0.015,
+   "val": {
+    "t": 0.047726988792419434,
+    "miss_rate": 0.014886393314181248,
+    "misses": 57,
+    "false_alarm_rate_on_good": 0.14957496834870682,
+    "false_alarms": 3308,
+    "false_alarms_per_day_at_5000": 638,
+    "defect_type_right_when_caught": 0.9220572640509014,
+    "overall_accuracy": 0.8589708999807285
+   },
+   "test": {
+    "t": 0.047726988792419434,
+    "miss_rate": 0.013058239749281797,
+    "misses": 50,
+    "false_alarm_rate_on_good": 0.16149461684610514,
+    "false_alarms": 3570,
+    "false_alarms_per_day_at_5000": 688,
+    "defect_type_right_when_caught": 0.9243186028049749,
+    "overall_accuracy": 0.8493927125506073
+   }
+  },
+  {
+   "target": 0.01,
+   "val": {
+    "t": 0.03220176696777344,
+    "miss_rate": 0.009924262209454165,
+    "misses": 38,
+    "false_alarm_rate_on_good": 0.18787303309820944,
+    "false_alarms": 4155,
+    "false_alarms_per_day_at_5000": 801,
+    "defect_type_right_when_caught": 0.9211289897124769,
+    "overall_accuracy": 0.8268645211023319
+   },
+   "test": {
+    "t": 0.03220176696777344,
+    "miss_rate": 0.00966309741446853,
+    "misses": 37,
+    "false_alarm_rate_on_good": 0.20284085768569618,
+    "false_alarms": 4484,
+    "false_alarms_per_day_at_5000": 864,
+    "defect_type_right_when_caught": 0.9224683544303798,
+    "overall_accuracy": 0.8143435511856565
+   }
+  }
+ ]
+}

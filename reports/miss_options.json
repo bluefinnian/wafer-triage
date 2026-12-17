@@ -1,0 +1,421 @@
+{
+ "defects": {
+  "val": 3829,
+  "test": 3829
+ },
+ "maps": {
+  "val": 25945,
+  "test": 25935
+ },
+ "baseline": {
+  "val": {
+   "threshold": 2.0,
+   "human_share": 0.12407014839082675,
+   "extra_reviews_share": 0.0,
+   "extra_reviews_per_day": 0,
+   "human_per_day": 620,
+   "misses": 108,
+   "miss_rate": 0.02820579785844868,
+   "extra_reviews_that_are_defects": 0.0,
+   "misses_by_class": {
+    "Center": 25,
+    "Edge-Loc": 37,
+    "Edge-Ring": 8,
+    "Loc": 23,
+    "Scratch": 15
+   }
+  },
+  "test": {
+   "threshold": 2.0,
+   "human_share": 0.12670136880663196,
+   "extra_reviews_share": 0.0,
+   "extra_reviews_per_day": 0,
+   "human_per_day": 634,
+   "misses": 91,
+   "miss_rate": 0.02376599634369287,
+   "extra_reviews_that_are_defects": 0.0,
+   "misses_by_class": {
+    "Center": 14,
+    "Edge-Loc": 22,
+    "Edge-Ring": 7,
+    "Loc": 26,
+    "Scratch": 22
+   }
+  }
+ },
+ "options": {
+  "A_none_guard": [
+   {
+    "target_val_miss_rate": 0.02,
+    "val": {
+     "threshold": 0.06441986560821533,
+     "human_share": 0.14565426864521103,
+     "extra_reviews_share": 0.021584120254384276,
+     "extra_reviews_per_day": 108,
+     "human_per_day": 728,
+     "misses": 76,
+     "miss_rate": 0.01984852441890833,
+     "extra_reviews_that_are_defects": 0.05714285714285714,
+     "misses_by_class": {
+      "Center": 15,
+      "Edge-Loc": 25,
+      "Edge-Ring": 6,
+      "Loc": 17,
+      "Scratch": 13
+     }
+    },
+    "test": {
+     "threshold": 0.06441986560821533,
+     "human_share": 0.1521881627144785,
+     "extra_reviews_share": 0.025486793907846538,
+     "extra_reviews_per_day": 127,
+     "human_per_day": 761,
+     "misses": 67,
+     "miss_rate": 0.017498041264037607,
+     "extra_reviews_that_are_defects": 0.036308623298033284,
+     "misses_by_class": {
+      "Center": 10,
+      "Edge-Loc": 16,
+      "Edge-Ring": 4,
+      "Loc": 20,
+      "Scratch": 17
+     }
+    }
+   },
+   {
+    "target_val_miss_rate": 0.015,
+    "val": {
+     "threshold": 0.047726988792419434,
+     "human_share": 0.16612063981499325,
+     "extra_reviews_share": 0.0420504914241665,
+     "extra_reviews_per_day": 210,
+     "human_per_day": 831,
+     "misses": 57,
+     "miss_rate": 0.014886393314181248,
+     "extra_reviews_that_are_defects": 0.04674610449129239,
+     "misses_by_class": {
+      "Center": 11,
+      "Edge-Loc": 17,
+      "Edge-Ring": 4,
+      "Loc": 16,
+      "Scratch": 9
+     }
+    },
+    "test": {
+     "threshold": 0.047726988792419434,
+     "human_share": 0.17547715442452286,
+     "extra_reviews_share": 0.04877578561789088,
+     "extra_reviews_per_day": 244,
+     "human_per_day": 877,
+     "misses": 50,
+     "miss_rate": 0.013058239749281797,
+     "extra_reviews_that_are_defects": 0.03241106719367589,
+     "misses_by_class": {
+      "Center": 8,
+      "Edge-Loc": 12,
+      "Edge-Ring": 3,
+      "Loc": 14,
+      "Scratch": 13
+     }
+    }
+   },
+   {
+    "target_val_miss_rate": 0.01,
+    "val": {
+     "threshold": 0.03220176696777344,
+     "human_share": 0.1994989400655232,
+     "extra_reviews_share": 0.07542879167469647,
+     "extra_reviews_per_day": 377,
+     "human_per_day": 997,
+     "misses": 38,
+     "miss_rate": 0.009924262209454165,
+     "extra_reviews_that_are_defects": 0.03576903423607562,
+     "misses_by_class": {
+      "Center": 5,
+      "Edge-Loc": 12,
+      "Edge-Ring": 4,
+      "Loc": 11,
+      "Scratch": 6
+     }
+    },
+    "test": {
+     "threshold": 0.03220176696777344,
+     "human_share": 0.21122035858877963,
+     "extra_reviews_share": 0.08451898978214768,
+     "extra_reviews_per_day": 423,
+     "human_per_day": 1056,
+     "misses": 37,
+     "miss_rate": 0.00966309741446853,
+     "extra_reviews_that_are_defects": 0.024635036496350366,
+     "misses_by_class": {
+      "Center": 6,
+      "Edge-Loc": 11,
+      "Edge-Ring": 2,
+      "Loc": 10,
+      "Scratch": 8
+     }
+    }
+   },
+   {
+    "target_val_miss_rate": 0.0075,
+    "val": {
+     "threshold": 0.016171157360076904,
+     "human_share": 0.27180574291771054,
+     "extra_reviews_share": 0.14773559452688378,
+     "extra_reviews_per_day": 739,
+     "human_per_day": 1359,
+     "misses": 28,
+     "miss_rate": 0.007312614259597806,
+     "extra_reviews_that_are_defects": 0.020871380120010434,
+     "misses_by_class": {
+      "Center": 4,
+      "Edge-Loc": 9,
+      "Edge-Ring": 4,
+      "Loc": 7,
+      "Scratch": 4
+     }
+    },
+    "test": {
+     "threshold": 0.016171157360076904,
+     "human_share": 0.288760362444573,
+     "extra_reviews_share": 0.16205899363794102,
+     "extra_reviews_per_day": 810,
+     "human_per_day": 1444,
+     "misses": 21,
+     "miss_rate": 0.005484460694698354,
+     "extra_reviews_that_are_defects": 0.016654770402093743,
+     "misses_by_class": {
+      "Center": 3,
+      "Edge-Loc": 6,
+      "Edge-Ring": 1,
+      "Loc": 5,
+      "Scratch": 6
+     }
+    }
+   },
+   {
+    "target_val_miss_rate": 0.005,
+    "val": {
+     "threshold": 0.012309551239013672,
+     "human_share": 0.30622470610907687,
+     "extra_reviews_share": 0.18215455771825015,
+     "extra_reviews_per_day": 911,
+     "human_per_day": 1531,
+     "misses": 19,
+     "miss_rate": 0.004962131104727083,
+     "extra_reviews_that_are_defects": 0.018831993228946256,
+     "misses_by_class": {
+      "Center": 3,
+      "Edge-Loc": 4,
+      "Edge-Ring": 4,
+      "Loc": 5,
+      "Scratch": 3
+     }
+    },
+    "test": {
+     "threshold": 0.012309551239013672,
+     "human_share": 0.32469635627530363,
+     "extra_reviews_share": 0.19799498746867167,
+     "extra_reviews_per_day": 990,
+     "human_per_day": 1623,
+     "misses": 15,
+     "miss_rate": 0.003917471924784539,
+     "extra_reviews_that_are_defects": 0.014800389483933788,
+     "misses_by_class": {
+      "Center": 2,
+      "Edge-Loc": 6,
+      "Edge-Ring": 1,
+      "Loc": 3,
+      "Scratch": 3
+     }
+    }
+   }
+  ],
+  "B_scratch_loc_guard": [
+   {
+    "target_val_miss_rate": 0.02,
+    "val": {
+     "threshold": 0.020024895668029785,
+     "human_share": 0.1804972056272885,
+     "extra_reviews_share": 0.05642705723646175,
+     "extra_reviews_per_day": 282,
+     "human_per_day": 902,
+     "misses": 76,
+     "miss_rate": 0.01984852441890833,
+     "extra_reviews_that_are_defects": 0.02185792349726776,
+     "misses_by_class": {
+      "Center": 18,
+      "Edge-Loc": 32,
+      "Edge-Ring": 6,
+      "Loc": 14,
+      "Scratch": 6
+     }
+    },
+    "test": {
+     "threshold": 0.020024895668029785,
+     "human_share": 0.19332947754000385,
+     "extra_reviews_share": 0.0666281087333719,
+     "extra_reviews_per_day": 333,
+     "human_per_day": 967,
+     "misses": 58,
+     "miss_rate": 0.015147558109166884,
+     "extra_reviews_that_are_defects": 0.019097222222222224,
+     "misses_by_class": {
+      "Center": 11,
+      "Edge-Loc": 18,
+      "Edge-Ring": 7,
+      "Loc": 13,
+      "Scratch": 9
+     }
+    }
+   },
+   {
+    "target_val_miss_rate": 0.015,
+    "val": {
+     "threshold": 0.010214515961706638,
+     "human_share": 0.23241472345345923,
+     "extra_reviews_share": 0.1083445750626325,
+     "extra_reviews_per_day": 542,
+     "human_per_day": 1162,
+     "misses": 57,
+     "miss_rate": 0.014886393314181248,
+     "extra_reviews_that_are_defects": 0.01814300960512273,
+     "misses_by_class": {
+      "Center": 14,
+      "Edge-Loc": 25,
+      "Edge-Ring": 6,
+      "Loc": 9,
+      "Scratch": 3
+     }
+    },
+    "test": {
+     "threshold": 0.010214515961706638,
+     "human_share": 0.25054945054945055,
+     "extra_reviews_share": 0.12384808174281858,
+     "extra_reviews_per_day": 619,
+     "human_per_day": 1253,
+     "misses": 40,
+     "miss_rate": 0.010446591799425437,
+     "extra_reviews_that_are_defects": 0.015877957658779578,
+     "misses_by_class": {
+      "Center": 7,
+      "Edge-Loc": 15,
+      "Edge-Ring": 4,
+      "Loc": 8,
+      "Scratch": 6
+     }
+    }
+   },
+   {
+    "target_val_miss_rate": 0.01,
+    "val": {
+     "threshold": 0.006087671499699354,
+     "human_share": 0.28645211023318556,
+     "extra_reviews_share": 0.16238196184235884,
+     "extra_reviews_per_day": 812,
+     "human_per_day": 1432,
+     "misses": 38,
+     "miss_rate": 0.009924262209454165,
+     "extra_reviews_that_are_defects": 0.01661523854735343,
+     "misses_by_class": {
+      "Center": 10,
+      "Edge-Loc": 14,
+      "Edge-Ring": 5,
+      "Loc": 7,
+      "Scratch": 2
+     }
+    },
+    "test": {
+     "threshold": 0.006087671499699354,
+     "human_share": 0.3070753807595913,
+     "extra_reviews_share": 0.18037401195295932,
+     "extra_reviews_per_day": 902,
+     "human_per_day": 1535,
+     "misses": 31,
+     "miss_rate": 0.008096108644554715,
+     "extra_reviews_that_are_defects": 0.012825994014536126,
+     "misses_by_class": {
+      "Center": 7,
+      "Edge-Loc": 14,
+      "Edge-Ring": 3,
+      "Loc": 3,
+      "Scratch": 4
+     }
+    }
+   },
+   {
+    "target_val_miss_rate": 0.0075,
+    "val": {
+     "threshold": 0.004036616068333387,
+     "human_share": 0.33412989015224515,
+     "extra_reviews_share": 0.2100597417614184,
+     "extra_reviews_per_day": 1050,
+     "human_per_day": 1671,
+     "misses": 28,
+     "miss_rate": 0.007312614259597806,
+     "extra_reviews_that_are_defects": 0.014678899082568808,
+     "misses_by_class": {
+      "Center": 7,
+      "Edge-Loc": 12,
+      "Edge-Ring": 4,
+      "Loc": 4,
+      "Scratch": 1
+     }
+    },
+    "test": {
+     "threshold": 0.004036616068333387,
+     "human_share": 0.3605937921727395,
+     "extra_reviews_share": 0.23389242336610758,
+     "extra_reviews_per_day": 1169,
+     "human_per_day": 1803,
+     "misses": 21,
+     "miss_rate": 0.005484460694698354,
+     "extra_reviews_that_are_defects": 0.01153972964061985,
+     "misses_by_class": {
+      "Center": 6,
+      "Edge-Loc": 11,
+      "Edge-Ring": 2,
+      "Loc": 1,
+      "Scratch": 1
+     }
+    }
+   },
+   {
+    "target_val_miss_rate": 0.005,
+    "val": {
+     "threshold": 0.002575002145022154,
+     "human_share": 0.39680092503372516,
+     "extra_reviews_share": 0.27273077664289846,
+     "extra_reviews_per_day": 1364,
+     "human_per_day": 1984,
+     "misses": 19,
+     "miss_rate": 0.004962131104727083,
+     "extra_reviews_that_are_defects": 0.012577727529677785,
+     "misses_by_class": {
+      "Center": 6,
+      "Edge-Loc": 8,
+      "Edge-Ring": 2,
+      "Loc": 2,
+      "Scratch": 1
+     }
+    },
+    "test": {
+     "threshold": 0.002575002145022154,
+     "human_share": 0.4240215924426451,
+     "extra_reviews_share": 0.2973202236360131,
+     "extra_reviews_per_day": 1487,
+     "human_per_day": 2120,
+     "misses": 12,
+     "miss_rate": 0.0031339775398276314,
+     "extra_reviews_that_are_defects": 0.01024510439631695,
+     "misses_by_class": {
+      "Center": 3,
+      "Edge-Loc": 6,
+      "Edge-Ring": 2,
+      "Loc": 1
+     }
+    }
+   }
+  ]
+ }
+}

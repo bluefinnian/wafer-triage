@@ -1,0 +1,12 @@
+{
+ "part": "sample60k",
+ "maps": 60000,
+ "fired": 113,
+ "fired_by_label": {
+  "unlabelled": 113
+ },
+ "fired_by_grid": {
+  "40x40": 108,
+  "36x32": 5
+ }
+}
