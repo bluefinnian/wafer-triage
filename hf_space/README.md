@@ -3,8 +3,7 @@ title: Wafer map triage
 emoji: 🔬
 colorFrom: blue
 colorTo: red
-sdk: docker
-app_port: 8501
+sdk: static
 pinned: false
 short_description: Calibrated defect triage for WM-811K wafer maps
 ---
@@ -13,6 +12,10 @@ short_description: Calibrated defect triage for WM-811K wafer maps
 
 Upload a batch of wafer maps, or click **Use the demo batch** to triage 200 maps from production lots the model never saw.
 Maps the model can't call confidently, or that look unlike anything it was trained on, come first for a human.
+
+The app runs entirely in your browser ([stlite](https://github.com/whitphx/stlite): Streamlit on Pyodide), so the first load
+takes 20 to 40 seconds. The CNN runs as a NumPy copy of the PyTorch model; on the 200 demo maps it gives the same prediction
+and route for every map (largest confidence difference about 1e-6, `src/check_numpy_twin.py`).
 
 Code, evaluation and the two-page summary: https://github.com/bluefinnian/wafer-triage
 

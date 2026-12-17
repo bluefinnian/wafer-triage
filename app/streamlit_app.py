@@ -13,7 +13,11 @@ from matplotlib.colors import ListedColormap
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-from wt_infer import Triage
+try:
+    import torch  # noqa: F401  (full install: PyTorch model)
+    from wt_infer import Triage
+except ImportError:  # in-browser demo: NumPy twin of the same model, checked by src/check_numpy_twin.py
+    from wt_infer_np import Triage
 
 st.set_page_config(page_title="Wafer map triage", layout="wide")
 CMAP = ListedColormap(["#f2f2f2", "#7fa7d9", "#c0392b"])
