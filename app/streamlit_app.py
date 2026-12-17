@@ -33,14 +33,18 @@ no_review = st.toggle("No reviewers (every map gets an automatic label)", value=
 tri = load(no_review)
 nr = tri.calib["no_review"]
 if no_review:
-    ck = nr["checker"]
-    st.caption("No-reviewer mode: an automatic second check (the CNN's scores plus the map's full-resolution shape: lines, clusters, edge position) "
-               "decides defect or none, set for a 1%% miss rate. "
-               "On held-out test lots: %.1f%% of real defects called \"none\", %.1f%% of good wafers called a defect. "
-               "On outside data (MixedWM38): %.1f%% of defects missed, %.1f%% of good wafers flagged. "
-               "Maps unlike any labelled map are marked \"unverified\"; never-labelled products are marked \"Unknown product\"."
-               % (100 * ck["test_miss_rate"], 100 * ck["test_false_alarm_rate_on_good"],
-                  100 * ck["mixedwm38_miss_rate"], 100 * ck["mixedwm38_false_alarm_rate"]))
+    if getattr(tri, "checker", None) is not None:
+        ck = nr["checker"]
+        st.caption("No-reviewer mode: an automatic second check (the CNN's scores plus the map's full-resolution shape: lines, clusters, edge position) "
+                   "decides defect or none, set for a 1%% miss rate. "
+                   "On held-out test lots: %.1f%% of real defects called \"none\", %.1f%% of good wafers called a defect. "
+                   "On outside data (MixedWM38): %.1f%% of defects missed, %.1f%% of good wafers flagged."
+                   % (100 * ck["test_miss_rate"], 100 * ck["test_false_alarm_rate_on_good"], 100 * ck["mixedwm38_miss_rate"], 100 * ck["mixedwm38_false_alarm_rate"]))
+    else:
+        st.caption("No-reviewer mode (CNN score only, no second check): a map is called a defect when P(any defect) is at least %.3f. "
+                   "On held-out test lots: %.1f%% of real defects called \"none\", %.0f%% of good wafers called a defect."
+                   % (nr["defect_threshold"], 100 * nr["test_miss_rate"], 100 * nr["test_false_alarm_rate_on_good"]))
+    st.caption("Maps unlike any labelled map are marked \"unverified\"; never-labelled products are marked \"Unknown product\".")
 else:
   st.caption("Human-routed maps come first, ordered by needs-a-human = 1 − calibrated confidence. A map goes to a human if its "
            "confidence is below %.1f%%, if it is unlike every labelled map, or if its product (grid size) was never labelled. "
