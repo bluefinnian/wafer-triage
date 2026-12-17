@@ -1,0 +1,31 @@
+{
+ "n": 7910,
+ "cnn_only": {
+  "miss_rate": 0.042547033285094064,
+  "false_alarm_rate": 0.537,
+  "miss_rate_by_class": {
+   "Center": 0.017,
+   "Donut": 0.0,
+   "Edge-Loc": 0.046,
+   "Edge-Ring": 0.0,
+   "Loc": 0.002,
+   "Near-full": 0.0,
+   "Random": 0.0,
+   "Scratch": 0.229
+  }
+ },
+ "checker_no_lot_context": {
+  "miss_rate": 0.02011577424023155,
+  "false_alarm_rate": 0.001,
+  "miss_rate_by_class": {
+   "Center": 0.006,
+   "Donut": 0.0,
+   "Edge-Loc": 0.087,
+   "Edge-Ring": 0.002,
+   "Loc": 0.012,
+   "Near-full": 0.0,
+   "Random": 0.0,
+   "Scratch": 0.032
+  }
+ }
+}

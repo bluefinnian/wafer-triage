@@ -1,0 +1,52 @@
+{
+ "threshold": 0.03220176696777344,
+ "good": 22106,
+ "false_alarms": 4484,
+ "fa_by_predicted_class": {
+  "Center": 654,
+  "Donut": 2,
+  "Edge-Loc": 1279,
+  "Edge-Ring": 122,
+  "Loc": 764,
+  "Near-full": 0,
+  "Random": 41,
+  "Scratch": 1622
+ },
+ "fail_fraction_quartiles": {
+  "flagged_good": [
+   0.053,
+   0.089,
+   0.131
+  ],
+  "unflagged_good": [
+   0.067,
+   0.099,
+   0.139
+  ],
+  "true_defects": [
+   0.113,
+   0.149,
+   0.227
+  ]
+ },
+ "p_any_defect_quartiles_flagged_good": [
+  0.052,
+  0.102,
+  0.277
+ ],
+ "p_any_defect_quartiles_true_defects": [
+  0.998,
+  1.0,
+  1.0
+ ],
+ "share_in_lots_with_a_labelled_defect": {
+  "flagged_good": 0.636485280999108,
+  "unflagged_good": 0.5578254454658949
+ },
+ "fa_by_p_any_defect_band": {
+  "0.032-0.10": 2216,
+  "0.100-0.30": 1217,
+  "0.300-0.50": 404,
+  "0.500-1.01": 647
+ }
+}

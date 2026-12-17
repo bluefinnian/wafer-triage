@@ -4,3 +4,4 @@ data/*.bin
 data/*.pkl
 __pycache__/
 *.log
+data/native/

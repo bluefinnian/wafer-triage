@@ -48,6 +48,17 @@
   "test_false_alarm_rate_on_good": 0.20284085768569618,
   "test_type_right_when_caught": 0.9224683544303798,
   "mixedwm38_miss_rate": 0.042547033285094064,
-  "mixedwm38_false_alarm_rate": 0.537
+  "mixedwm38_false_alarm_rate": 0.537,
+  "checker": {
+   "file": "checker.pkl",
+   "sha256": "f0ca9341f24d4fe0660dcfd1de04fe96bcbbee79425f5f655c00014e9cc518d5",
+   "threshold": 0.01993434295207833,
+   "features": "9 calibrated CNN probabilities + 21 full-resolution shape features (src/wt_shape.py)",
+   "fitted_on": "validation lots; threshold from 5-fold out-of-fold scores over lots for ~1% misses",
+   "test_miss_rate": 0.0067902846696265345,
+   "test_false_alarm_rate_on_good": 0.05337917307518321,
+   "mixedwm38_miss_rate": 0.02011577424023155,
+   "mixedwm38_false_alarm_rate": 0.001
+  }
  }
 }

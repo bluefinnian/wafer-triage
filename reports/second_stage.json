@@ -1,0 +1,83 @@
+{
+ "cnn_only": {
+  "threshold": 0.03220176696777344,
+  "test": {
+   "miss_rate": 0.00966309741446853,
+   "misses": 37,
+   "false_alarm_rate": 0.20284085768569618,
+   "false_alarms": 4484,
+   "false_alarms_per_day_5000": 864,
+   "type_right_when_caught": 0.9224683544303798,
+   "misses_by_class": {
+    "Center": 6,
+    "Edge-Loc": 11,
+    "Edge-Ring": 2,
+    "Loc": 10,
+    "Scratch": 8
+   }
+  }
+ },
+ "checker_no_lot_context": {
+  "threshold": 0.01993434295207833,
+  "val_oof": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.047703020437692166,
+   "false_alarms": 1055,
+   "false_alarms_per_day_5000": 203,
+   "type_right_when_caught": 0.9198100764969664,
+   "misses_by_class": {
+    "Center": 11,
+    "Edge-Loc": 7,
+    "Loc": 12,
+    "Scratch": 8
+   }
+  },
+  "test": {
+   "miss_rate": 0.0067902846696265345,
+   "misses": 26,
+   "false_alarm_rate": 0.05337917307518321,
+   "false_alarms": 1180,
+   "false_alarms_per_day_5000": 227,
+   "type_right_when_caught": 0.9234814620036813,
+   "misses_by_class": {
+    "Center": 5,
+    "Edge-Loc": 4,
+    "Edge-Ring": 1,
+    "Loc": 8,
+    "Scratch": 8
+   }
+  }
+ },
+ "checker_with_lot_context": {
+  "threshold": 0.019477427143414144,
+  "val_oof": {
+   "miss_rate": 0.009924262209454165,
+   "misses": 38,
+   "false_alarm_rate": 0.04942123349611141,
+   "false_alarms": 1093,
+   "false_alarms_per_day_5000": 211,
+   "type_right_when_caught": 0.9195462938538644,
+   "misses_by_class": {
+    "Center": 13,
+    "Edge-Loc": 5,
+    "Loc": 11,
+    "Scratch": 9
+   }
+  },
+  "test": {
+   "miss_rate": 0.006006790284669626,
+   "misses": 23,
+   "false_alarm_rate": 0.05279109743960916,
+   "false_alarms": 1167,
+   "false_alarms_per_day_5000": 225,
+   "type_right_when_caught": 0.9232790331056226,
+   "misses_by_class": {
+    "Center": 5,
+    "Edge-Loc": 4,
+    "Loc": 10,
+    "Scratch": 4
+   }
+  }
+ }
+}

@@ -43,8 +43,8 @@ def row_stripe_gap(m):
 
 
 class Triage:
-    """no_review=True: nothing goes to a human. A map is called a defect when P(any defect) >= the no-review threshold
-    in calibration.json (set on validation lots for a ~1% defect-miss rate); the rules that would send a map to a
+    """no_review=True: nothing goes to a human. A second-stage checker (CNN probabilities + full-resolution shape
+    features, src/second_stage.py) decides defect vs none at a threshold set for a ~1% defect-miss rate; the rules that would send a map to a
     human instead label it ("row stripes", "unknown product") or flag it as unverified."""
     def __init__(self, model_dir, no_review=False):
         c = json.load(open(os.path.join(model_dir, "calibration.json")))
@@ -55,6 +55,15 @@ class Triage:
         self.model = self.members[0]   # embedding for the novelty gate comes from the first member
         self.no_review = no_review
         self.defect_threshold = float(c["no_review"]["defect_threshold"]) if no_review else None
+        self.checker = None
+        if no_review and "checker" in c["no_review"]:
+            # second-stage checker (sklearn gradient boosting). It is a pickle, so it is loaded only if its hash
+            # matches the one recorded next to it.
+            import hashlib, pickle
+            ck = c["no_review"]["checker"]; raw = open(os.path.join(model_dir, ck["file"]), "rb").read()
+            if hashlib.sha256(raw).hexdigest() != ck["sha256"]:
+                raise ValueError("checker.pkl does not match the sha256 in calibration.json")
+            self.checker, self.checker_threshold = pickle.loads(raw), float(ck["threshold"])
         self.T, self.auto_threshold = float(c["temperature"]), float(c["auto_accept_confidence"])
         self.calib = c
         g = np.load(os.path.join(model_dir, "novelty_ref.npz"))
@@ -100,7 +109,13 @@ class Triage:
 
     def _triage_no_review(self, raw_maps, m32, P, nov):
         p_def = 1 - P[:, 0]
-        pred = np.where(p_def >= self.defect_threshold, 1 + P[:, 1:].argmax(1), 0)
+        if self.checker is not None:
+            from wt_shape import features
+            F = np.stack([features(m) for m in raw_maps])
+            s = self.checker.predict_proba(np.hstack([P, F]))[:, 1]
+            pred = np.where(s >= self.checker_threshold, 1 + P[:, 1:].argmax(1), 0)
+        else:
+            pred = np.where(p_def >= self.defect_threshold, 1 + P[:, 1:].argmax(1), 0)
         rows = []
         for i, m in enumerate(raw_maps):
             c = int(pred[i])
