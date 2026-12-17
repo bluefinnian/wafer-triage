@@ -1,0 +1,132 @@
+# Putting wafer triage into a fab
+
+This guide is for the person who connects the tool to a fab's test data. It runs on one ordinary computer or
+server, on the CPU, with no internet connection and no cloud account. Nothing leaves the machine it runs on.
+
+## What goes in and what comes out
+
+**In:** wafer test results in any of these formats. The tool works out which one a file is from its content.
+
+| Format | What it is | What the tool reads |
+|---|---|---|
+| STDF V4 (`.stdf`, `.std`) | The standard output of wafer probers and testers | Lot, product (part type), tester, start time, and per die: x, y, hard bin, soft bin and pass/fail flag |
+| SEMI E142 XML (`.xml`) | The standard substrate-map format used by map servers and assembly | Lot, wafer, die grid and bin codes; bins the file marks as Good or Pass are passing dies |
+| CSV (`.csv`) | Any export from a yield system | Columns `x`, `y` and either `pass` (1/0) or `bin`; optional `lot`, `wafer`, `product`, `tester`, `time` |
+| NumPy `.npz` | Maps already as arrays (0 = no die, 1 = pass, 2 = fail) | One array per wafer, named `LOT__WAFER` |
+
+A file can hold one wafer or many (one STDF per lot is normal).
+
+**Out:** for every wafer, a row with lot, wafer, product, tester, time, the call (`none` or the defect types found,
+for example `Edge-Loc + Scratch`), the reason in plain words, the probability of any defect, and the bins the failing
+dies carry. Results are written as CSV and JSON, and optionally as one E142 XML per wafer with the tool's call stored
+as an extra overlay, so map viewers and MES systems that read E142 can show it. Every scored wafer is also added to a
+history database, which the trend alerts and the Trends page read.
+
+## Three ways to run it
+
+All three use the same scoring code and write to the same history.
+
+### 1. Command line
+
+```bash
+pip install -r requirements-service.txt          # numpy, fastapi, uvicorn, python-multipart
+cd src
+WT_ENGINE=numpy python triage_service.py /path/to/LOT123.stdf --out results --e142
+```
+
+Prints how many wafers were scored and how many were called defective, and writes `results/LOT123.csv`,
+`results/LOT123.json` and (with `--e142`) one XML per wafer. `--no-store` skips the history database.
+
+### 2. Web API
+
+```bash
+cd src && WT_ENGINE=numpy WT_API_KEY=choose-a-long-secret uvicorn api:app --host 0.0.0.0 --port 8000
+```
+
+| Call | What it does |
+|---|---|
+| `GET /health` | Is it running, which engine and model version |
+| `POST /v1/score` (multipart field `file`, add `?e142=true` for E142 XML) | Score one uploaded file; answers with one result per wafer |
+| `GET /v1/alerts` | Current trend alerts and new-pattern candidates |
+| `GET /v1/history?since=2026-12-01` | Scored wafers from the history |
+
+When `WT_API_KEY` is set every call except `/health` needs the header `X-API-Key: <key>`. Uploads are capped at
+`WT_MAX_UPLOAD_MB` (default 200). Interactive documentation is at `http://<host>:8000/docs`.
+
+Example:
+
+```bash
+curl -H "X-API-Key: $KEY" -F file=@LOT123.stdf "http://triage-server:8000/v1/score?e142=true"
+```
+
+### 3. Drop folder (no programming on the fab side)
+
+Point the tester's or yield system's export at a shared folder:
+
+```bash
+cd src && WT_ENGINE=numpy python drop_folder.py --in /share/wafer_in --out /share/wafer_out
+```
+
+Every few seconds it scores new files in `--in`, writes results to `--out`, and moves each input file to
+`processed/` (or to `failed/` with a `.error.txt` saying why). Files still being written are left alone: it skips
+files that changed in the last 2 seconds and names ending in `.part`, so a writer can copy to `name.part` and rename.
+
+## Docker
+
+The image holds only the NumPy engine (no PyTorch), is about 310 MB, and runs as a non-root user.
+
+```bash
+docker build -t wafer-triage .
+docker run -d -p 8000:8000 -v $PWD/data:/data -e WT_API_KEY=choose-a-long-secret wafer-triage
+```
+
+`docker compose up -d` starts the API and the drop folder together, sharing `./data`
+(`./data/in` for files, `./data/out` for results, `./data/history.sqlite` for the history).
+
+## Settings
+
+All are environment variables and all are optional.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `WT_ENGINE` | `torch` if installed, else `numpy` | `numpy` needs only NumPy and gives the same calls (checked by `check_numpy_twin.py`) |
+| `WT_MODEL_DIR` | `models/final` | Model folder |
+| `WT_NO_REVIEW` | `1` | `1`: no-reviewer mode (about 1% missed defects, second-stage checker on). `0`: route uncertain wafers to a person |
+| `WT_DB` | `runs/history.sqlite` (`/data/history.sqlite` in Docker) | History database |
+| `WT_GOOD_BINS` | STDF pass flag, else bin 1 | Hard bins counted as passing, for example `1,2` |
+| `WT_API_KEY` | none | Key the API asks for |
+| `WT_MAX_UPLOAD_MB` | `200` | Largest upload the API accepts |
+
+## Trend alerts
+
+After each lot, the tool compares the share of wafers with each defect type in the newest lot against the 20 lots
+before it, separately for all wafers, each product and each tester. It raises an alert when the newest lot is clearly
+worse: at least 3 wafers, at least twice the usual share, and a one-sided binomial test that passes a 1% false-alarm
+level shared out over every product, tester and type tested. Lots under 10 wafers are pooled with the lots just
+before them (at most 3).
+
+On WM-811K lots (in file order, one product at a time) the rule fired about 3 times per 100 lots on the data as it
+is; some of those look like real excursions in the data. With a simulated scratch problem on 20% of wafers for 3
+lots it fired within 3 lots in 95% of trials where lots had 10 or more wafers, and in all of them at 30%
+(`reports/trends_eval.json`, `src/eval_trends.py`).
+
+An alert says where to look (which type, product or tester), not what caused it. "New-pattern candidates" lists
+recent wafers the tool could not place, such as row stripes, unknown products or maps unlike any labelled wafer.
+
+## Checking an installation
+
+```bash
+python -m pytest tests -q
+```
+
+The end-to-end test writes synthetic STDF files for 26 lots on two testers, scores them through the service and the
+API, and checks that an edge-ring problem in the newest lot on one tester raises an alert naming that type and tester,
+and that no alert fires before it. It needs no dataset.
+
+## What the tool does not know yet
+
+- It was trained on public data (WM-811K and MixedWM38), which has no bin codes, testers or times. On a new fab's
+  products, run it alongside the current process for a few weeks and compare before relying on it.
+- Products whose grid size it has never seen are routed as "unknown product" rather than guessed.
+- Corrections made in the reviewer workspace are saved as labelled data (`reviews/`) for retraining; retraining
+  itself is a separate step.

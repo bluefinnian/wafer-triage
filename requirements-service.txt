@@ -1,0 +1,5 @@
+# Runtime for the scoring service (API, drop folder, CLI) with the NumPy engine: no PyTorch, SciPy or scikit-learn.
+numpy>=2.2,<3
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.9

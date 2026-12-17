@@ -1,0 +1,9 @@
+.git
+data/
+runs/
+reviews/
+models/*/
+!models/final/
+reports/
+hf_space/
+**/__pycache__

@@ -1,0 +1,15 @@
+# Web API plus a watched drop folder, sharing one history database in ./data.
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["./data:/data"]
+    environment:
+      - WT_API_KEY=${WT_API_KEY:-}
+      - WT_GOOD_BINS=${WT_GOOD_BINS:-}
+  dropfolder:
+    build: .
+    command: ["python", "drop_folder.py", "--in", "/data/in", "--out", "/data/out"]
+    volumes: ["./data:/data"]
+    environment:
+      - WT_GOOD_BINS=${WT_GOOD_BINS:-}
