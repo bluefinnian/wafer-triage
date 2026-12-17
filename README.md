@@ -75,6 +75,16 @@ defect when P(any defect) clears the threshold in the `no_review` block of `mode
 (set on validation lots for about a 1% defect-miss rate), and the rules above label maps instead of sending them
 to a human ("Row-stripe", "Unknown product", "unverified").
 
+## Use it in a fab
+
+`src/triage_service.py` scores STDF, SEMI E142 XML, CSV or `.npz` files from the command line, `src/api.py` serves
+the same as a web API, and `src/drop_folder.py` watches a shared folder; all three write every wafer to a history
+database that drives the trend alerts. `docker compose up -d` runs the API and drop folder on CPU, on-prem.
+Per-product good bins, bin names, sensitivity levels and alert settings go in a JSON file (`WT_PRODUCT_CONFIG`).
+The app has two more pages: **Reviewer workspace** (keyboard review queue, bin view, corrections log) and
+**Trends** (alerts per product and tester). Setup guide: [docs/INTEGRATION.md](docs/INTEGRATION.md).
+Tests: `python -m pytest tests -q` (synthetic STDF to alert, no dataset needed).
+
 ## Caveats (details in the summary)
 
 - One training seed per arm; the semi-supervised comparison does not measure seed-to-seed spread.
