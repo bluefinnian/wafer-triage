@@ -1,0 +1,55 @@
+{
+ "threshold": 6.085368539810182,
+ "test": {
+  "flag_rate": 0.008945440524387893,
+  "acc_flagged": 0.875,
+  "acc_not_flagged": 0.9599657627514298,
+  "flagged_by_true_class": {
+   "none": 7,
+   "Center": 4,
+   "Donut": 40,
+   "Edge-Loc": 66,
+   "Edge-Ring": 16,
+   "Loc": 38,
+   "Near-full": 22,
+   "Random": 28,
+   "Scratch": 11
+  }
+ },
+ "unlabelled_clean_wafers": {
+  "n": 20000,
+  "pred": {
+   "none": 14387,
+   "Center": 0,
+   "Donut": 0,
+   "Edge-Loc": 0,
+   "Edge-Ring": 0,
+   "Loc": 5613,
+   "Near-full": 0,
+   "Random": 0,
+   "Scratch": 0
+  },
+  "mean_conf": 0.7972136735916138,
+  "flag_rate": 0.0,
+  "pred_defect_and_not_flagged_and_auto": 0.0
+ },
+ "unlabelled_maps_of_products_never_labelled": {
+  "n_total": 30325,
+  "n_scored": 20000,
+  "flag_rate": 0.18475,
+  "mean_conf": 0.8124677538871765,
+  "share_conf_ge_auto": 0.50165,
+  "share_auto_and_not_flagged": 0.3496,
+  "pred": {
+   "none": 11867,
+   "Center": 354,
+   "Donut": 35,
+   "Edge-Loc": 1696,
+   "Edge-Ring": 1947,
+   "Loc": 1679,
+   "Near-full": 271,
+   "Random": 818,
+   "Scratch": 1333
+  }
+ }
+}

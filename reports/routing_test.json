@@ -1,0 +1,26 @@
+{
+ "n": 25935,
+ "auto_share": 0.873298631193368,
+ "human_share": 0.12670136880663196,
+ "auto_accuracy": 0.9907280674643472,
+ "human_reasons": {
+  "novel": 232,
+  "low_conf_only": 3054
+ },
+ "true_defects": 3829,
+ "true_defects_auto_routed_as_none": 91,
+ "true_defects_auto_routed_wrong_defect": 32,
+ "true_none_auto_routed_as_defect": 87,
+ "human_queue_accuracy": 0.7419354838709677,
+ "per_class_auto_share": {
+  "none": 0.8977200759974667,
+  "Center": 0.8511627906976744,
+  "Donut": 0.27710843373493976,
+  "Edge-Loc": 0.5969191270860077,
+  "Edge-Ring": 0.9304407713498623,
+  "Loc": 0.4712430426716141,
+  "Near-full": 0.0,
+  "Random": 0.7384615384615385,
+  "Scratch": 0.3687150837988827
+ }
+}

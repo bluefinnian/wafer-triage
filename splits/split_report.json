@@ -1,0 +1,176 @@
+{
+ "seed": 20261217,
+ "grouped_by_lot": {
+  "train": {
+   "maps": 121070,
+   "lots": 7530,
+   "share_of_maps": 0.7000289100896213,
+   "class_counts": {
+    "none": 103209,
+    "Center": 3005,
+    "Donut": 389,
+    "Edge-Loc": 3631,
+    "Edge-Ring": 6776,
+    "Loc": 2515,
+    "Near-full": 105,
+    "Random": 605,
+    "Scratch": 835
+   },
+   "class_share": {
+    "none": 0.8524737755017758,
+    "Center": 0.02482035186255885,
+    "Donut": 0.003213017262740563,
+    "Edge-Loc": 0.02999091434707194,
+    "Edge-Ring": 0.055967622036838194,
+    "Loc": 0.020773106467332946,
+    "Near-full": 0.0008672668704055505,
+    "Random": 0.004997109110431982,
+    "Scratch": 0.006896836540844139
+   }
+  },
+  "validation": {
+   "maps": 25945,
+   "lots": 1616,
+   "share_of_maps": 0.15001445504481065,
+   "class_counts": {
+    "none": 22116,
+    "Center": 644,
+    "Donut": 83,
+    "Edge-Loc": 779,
+    "Edge-Ring": 1452,
+    "Loc": 539,
+    "Near-full": 22,
+    "Random": 131,
+    "Scratch": 179
+   },
+   "class_share": {
+    "none": 0.8524185777606476,
+    "Center": 0.024821738292541917,
+    "Donut": 0.003199074966274812,
+    "Edge-Loc": 0.03002505299672384,
+    "Edge-Ring": 0.0559645403738678,
+    "Loc": 0.020774715744844865,
+    "Near-full": 0.0008479475814222394,
+    "Random": 0.005049142416650607,
+    "Scratch": 0.006899209867026402
+   }
+  },
+  "test": {
+   "maps": 25935,
+   "lots": 1616,
+   "share_of_maps": 0.1499566348655681,
+   "class_counts": {
+    "none": 22106,
+    "Center": 645,
+    "Donut": 83,
+    "Edge-Loc": 779,
+    "Edge-Ring": 1452,
+    "Loc": 539,
+    "Near-full": 22,
+    "Random": 130,
+    "Scratch": 179
+   },
+   "class_share": {
+    "none": 0.852361673414305,
+    "Center": 0.024869866975130134,
+    "Donut": 0.0032003084634663584,
+    "Edge-Loc": 0.030036630036630037,
+    "Edge-Ring": 0.05598611914401388,
+    "Loc": 0.02078272604588394,
+    "Near-full": 0.0008482745324850587,
+    "Random": 0.005012531328320802,
+    "Scratch": 0.0069018700597647965
+   }
+  }
+ },
+ "LEAKED_random_rows": {
+  "train": {
+   "maps": 121065,
+   "lots": 9997,
+   "share_of_maps": 0.7,
+   "class_counts": {
+    "none": 103202,
+    "Center": 3006,
+    "Donut": 389,
+    "Edge-Loc": 3632,
+    "Edge-Ring": 6776,
+    "Loc": 2515,
+    "Near-full": 104,
+    "Random": 606,
+    "Scratch": 835
+   },
+   "class_share": {
+    "none": 0.8524511625986041,
+    "Center": 0.024829636971874614,
+    "Donut": 0.0032131499607648785,
+    "Edge-Loc": 0.030000413001280302,
+    "Edge-Ring": 0.05596993350679387,
+    "Loc": 0.02077396439928964,
+    "Near-full": 0.0008590426630322554,
+    "Random": 0.0050055755172841035,
+    "Scratch": 0.006897121381076282
+   }
+  },
+  "validation": {
+   "maps": 25942,
+   "lots": 7762,
+   "share_of_maps": 0.14999710899103788,
+   "class_counts": {
+    "none": 22114,
+    "Center": 644,
+    "Donut": 83,
+    "Edge-Loc": 778,
+    "Edge-Ring": 1452,
+    "Loc": 539,
+    "Near-full": 23,
+    "Random": 130,
+    "Scratch": 179
+   },
+   "class_share": {
+    "none": 0.8524400585922443,
+    "Center": 0.0248246087425796,
+    "Donut": 0.003199444915580911,
+    "Edge-Loc": 0.02998997764243312,
+    "Edge-Ring": 0.05597101225811425,
+    "Loc": 0.02077711818672423,
+    "Near-full": 0.0008865931693778429,
+    "Random": 0.005011178783439981,
+    "Scratch": 0.006900007709505821
+   }
+  },
+  "test": {
+   "maps": 25943,
+   "lots": 7779,
+   "share_of_maps": 0.15000289100896214,
+   "class_counts": {
+    "none": 22115,
+    "Center": 644,
+    "Donut": 83,
+    "Edge-Loc": 779,
+    "Edge-Ring": 1452,
+    "Loc": 539,
+    "Near-full": 22,
+    "Random": 130,
+    "Scratch": 179
+   },
+   "class_share": {
+    "none": 0.8524457464441275,
+    "Center": 0.024823651852137377,
+    "Donut": 0.0031993215896388236,
+    "Edge-Loc": 0.03002736769070655,
+    "Edge-Ring": 0.05596885479705508,
+    "Loc": 0.020776317311028022,
+    "Near-full": 0.0008480129514705316,
+    "Random": 0.005010985622325868,
+    "Scratch": 0.006899741741510234
+   }
+  }
+ },
+ "grouped_lot_overlap": {
+  "train|validation": 0,
+  "train|test": 0,
+  "validation|test": 0
+ },
+ "leaked_test_maps_whose_lot_is_in_train": 0.9840804841383032,
+ "leaked_test_lots_shared_with_train": 7386
+}

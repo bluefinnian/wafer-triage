@@ -1,0 +1,354 @@
+{
+ "pool": 150000,
+ "threshold_p99_validation": 4.321203985214238,
+ "n_novel": 5092,
+ "novel_share": 0.03394666666666667,
+ "validation_share_above": 0.010021198689535556,
+ "n_clusters": 14,
+ "noise_share": 0.0192458758837392,
+ "n_clusters_seed1": 13,
+ "clusters": [
+  {
+   "cluster": 0,
+   "size": 444,
+   "novelty_mean": 23.73160629143586,
+   "fail_fraction_mean": 0.6400665337155755,
+   "nearest_labelled_class_mix": {
+    "none": 0.006531531531531532,
+    "Center": 0.013063063063063063,
+    "Donut": 0.0,
+    "Edge-Loc": 0.0,
+    "Edge-Ring": 0.970945945945946,
+    "Loc": 0.0,
+    "Near-full": 0.0022522522522522522,
+    "Random": 0.007207207207207207,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Edge-Ring": 443,
+    "Near-full": 1
+   },
+   "supervised_mean_conf": 0.9983925223350525,
+   "stability_jaccard_seed1": 0.9694323144104804,
+   "n_lots": 75
+  },
+  {
+   "cluster": 1,
+   "size": 56,
+   "novelty_mean": 20.78058497735432,
+   "fail_fraction_mean": 0.741197106810617,
+   "nearest_labelled_class_mix": {
+    "none": 0.010714285714285714,
+    "Center": 0.0035714285714285713,
+    "Donut": 0.0,
+    "Edge-Loc": 0.0017857142857142857,
+    "Edge-Ring": 0.5160714285714286,
+    "Loc": 0.0,
+    "Near-full": 0.03214285714285714,
+    "Random": 0.4357142857142857,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Edge-Ring": 55,
+    "Random": 1
+   },
+   "supervised_mean_conf": 0.9906440377235413,
+   "stability_jaccard_seed1": 1.0,
+   "n_lots": 32
+  },
+  {
+   "cluster": 2,
+   "size": 46,
+   "novelty_mean": 15.811726980623993,
+   "fail_fraction_mean": 0.7683131929737139,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.1,
+    "Edge-Ring": 0.0,
+    "Loc": 0.0,
+    "Near-full": 0.9,
+    "Random": 0.0,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Near-full": 46
+   },
+   "supervised_mean_conf": 0.8879485726356506,
+   "stability_jaccard_seed1": 1.0,
+   "n_lots": 7
+  },
+  {
+   "cluster": 3,
+   "size": 210,
+   "novelty_mean": 26.36749003728231,
+   "fail_fraction_mean": 0.7357083752265918,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.06666666666666667,
+    "Donut": 0.0,
+    "Edge-Loc": 0.0,
+    "Edge-Ring": 0.9333333333333333,
+    "Loc": 0.0,
+    "Near-full": 0.0,
+    "Random": 0.0,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Edge-Loc": 14,
+    "Edge-Ring": 196
+   },
+   "supervised_mean_conf": 0.9867607951164246,
+   "stability_jaccard_seed1": 0.9333333333333333,
+   "n_lots": 97
+  },
+  {
+   "cluster": 4,
+   "size": 94,
+   "novelty_mean": 27.883431463038676,
+   "fail_fraction_mean": 0.7999186135090784,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.010638297872340425,
+    "Edge-Ring": 0.10319148936170212,
+    "Loc": 0.0,
+    "Near-full": 0.4648936170212766,
+    "Random": 0.42127659574468085,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Edge-Ring": 94
+   },
+   "supervised_mean_conf": 0.9945135712623596,
+   "stability_jaccard_seed1": 1.0,
+   "n_lots": 63
+  },
+  {
+   "cluster": 5,
+   "size": 97,
+   "novelty_mean": 22.01826958213885,
+   "fail_fraction_mean": 0.7243110382165205,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.0,
+    "Edge-Ring": 0.0010309278350515464,
+    "Loc": 0.0,
+    "Near-full": 0.002061855670103093,
+    "Random": 0.9969072164948454,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Edge-Ring": 97
+   },
+   "supervised_mean_conf": 0.9977489113807678,
+   "stability_jaccard_seed1": 1.0,
+   "n_lots": 59
+  },
+  {
+   "cluster": 6,
+   "size": 335,
+   "novelty_mean": 4.727429337288017,
+   "fail_fraction_mean": 0.8248072012184307,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.0,
+    "Edge-Ring": 0.0,
+    "Loc": 0.0,
+    "Near-full": 1.0,
+    "Random": 0.0,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Near-full": 335
+   },
+   "supervised_mean_conf": 0.9939568042755127,
+   "stability_jaccard_seed1": 0.9552238805970149,
+   "n_lots": 52
+  },
+  {
+   "cluster": 7,
+   "size": 3008,
+   "novelty_mean": 5.672559595735442,
+   "fail_fraction_mean": 0.3648206490418092,
+   "nearest_labelled_class_mix": {
+    "none": 0.052327127659574466,
+    "Center": 0.11446143617021276,
+    "Donut": 0.022938829787234043,
+    "Edge-Loc": 0.31289893617021275,
+    "Edge-Ring": 0.10904255319148937,
+    "Loc": 0.12872340425531914,
+    "Near-full": 0.00013297872340425532,
+    "Random": 0.2376994680851064,
+    "Scratch": 0.021775265957446808
+   },
+   "supervised_pred_mix": {
+    "none": 17,
+    "Center": 345,
+    "Donut": 79,
+    "Edge-Loc": 960,
+    "Edge-Ring": 236,
+    "Loc": 310,
+    "Random": 998,
+    "Scratch": 63
+   },
+   "supervised_mean_conf": 0.7924786806106567,
+   "stability_jaccard_seed1": 1.0,
+   "n_lots": 1521
+  },
+  {
+   "cluster": 8,
+   "size": 119,
+   "novelty_mean": 5.875580656260458,
+   "fail_fraction_mean": 0.6682651577392609,
+   "nearest_labelled_class_mix": {
+    "none": 0.009243697478991597,
+    "Center": 0.08151260504201681,
+    "Donut": 0.10084033613445378,
+    "Edge-Loc": 0.1773109243697479,
+    "Edge-Ring": 0.0,
+    "Loc": 0.1403361344537815,
+    "Near-full": 0.1588235294117647,
+    "Random": 0.3319327731092437,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "none": 2,
+    "Center": 3,
+    "Donut": 14,
+    "Edge-Loc": 11,
+    "Loc": 5,
+    "Near-full": 35,
+    "Random": 49
+   },
+   "supervised_mean_conf": 0.7194529175758362,
+   "stability_jaccard_seed1": 0.8880597014925373,
+   "n_lots": 97
+  },
+  {
+   "cluster": 9,
+   "size": 53,
+   "novelty_mean": 5.174519528083082,
+   "fail_fraction_mean": 0.6621938482276275,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.0,
+    "Edge-Ring": 0.0,
+    "Loc": 0.0,
+    "Near-full": 0.0,
+    "Random": 1.0,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Random": 53
+   },
+   "supervised_mean_conf": 0.9978844523429871,
+   "stability_jaccard_seed1": 1.0,
+   "n_lots": 12
+  },
+  {
+   "cluster": 10,
+   "size": 305,
+   "novelty_mean": 5.31141797480036,
+   "fail_fraction_mean": 0.6022575429044817,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.0,
+    "Edge-Ring": 0.0,
+    "Loc": 0.0,
+    "Near-full": 0.0,
+    "Random": 1.0,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Random": 305
+   },
+   "supervised_mean_conf": 0.9994310736656189,
+   "stability_jaccard_seed1": 0.9640522875816994,
+   "n_lots": 83
+  },
+  {
+   "cluster": 11,
+   "size": 75,
+   "novelty_mean": 7.856967996597289,
+   "fail_fraction_mean": 0.7096674332224706,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.0,
+    "Edge-Ring": 0.0,
+    "Loc": 0.0,
+    "Near-full": 0.08266666666666667,
+    "Random": 0.9173333333333333,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Near-full": 9,
+    "Random": 66
+   },
+   "supervised_mean_conf": 0.8781647682189941,
+   "stability_jaccard_seed1": 0.9868421052631579,
+   "n_lots": 40
+  },
+  {
+   "cluster": 12,
+   "size": 74,
+   "novelty_mean": 6.29833075042606,
+   "fail_fraction_mean": 0.7508022242859772,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.22297297297297297,
+    "Edge-Ring": 0.0,
+    "Loc": 0.0,
+    "Near-full": 0.5675675675675675,
+    "Random": 0.20945945945945946,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Edge-Loc": 2,
+    "Near-full": 65,
+    "Random": 7
+   },
+   "supervised_mean_conf": 0.8036738634109497,
+   "stability_jaccard_seed1": 0.4431137724550898,
+   "n_lots": 60
+  },
+  {
+   "cluster": 13,
+   "size": 78,
+   "novelty_mean": 7.726150204126652,
+   "fail_fraction_mean": 0.8377299706464078,
+   "nearest_labelled_class_mix": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.1,
+    "Edge-Ring": 0.0,
+    "Loc": 0.0,
+    "Near-full": 0.8923076923076924,
+    "Random": 0.007692307692307693,
+    "Scratch": 0.0
+   },
+   "supervised_pred_mix": {
+    "Edge-Loc": 8,
+    "Near-full": 70
+   },
+   "supervised_mean_conf": 0.9757026433944702,
+   "stability_jaccard_seed1": 0.46706586826347307,
+   "n_lots": 51
+  }
+ ]
+}

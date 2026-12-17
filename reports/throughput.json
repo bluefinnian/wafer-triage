@@ -1,0 +1,12 @@
+{
+ "cpu": "Model name:                              Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "n_maps": 5000,
+ "batch_1": {
+  "seconds": 23.8863177989997,
+  "maps_per_second": 209.3248545914175
+ },
+ "batch_256": {
+  "seconds": 10.013807240999995,
+  "maps_per_second": 499.3105898352295
+ }
+}

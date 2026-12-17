@@ -1,0 +1,108 @@
+{
+ "A_no_failing_dies_pred_none_share": 0.8388278388278388,
+ "A_pred_distribution": {
+  "none": 21755,
+  "Center": 0,
+  "Donut": 0,
+  "Edge-Loc": 0,
+  "Edge-Ring": 0,
+  "Loc": 4180,
+  "Near-full": 0,
+  "Random": 0,
+  "Scratch": 0
+ },
+ "B_edge_fails_removed": {
+  "none": {
+   "n": 22106,
+   "pred_changed": 0.06735727856690492,
+   "now_none": 0.9295213969058175
+  },
+  "Center": {
+   "n": 645,
+   "pred_changed": 0.06821705426356589,
+   "now_none": 0.021705426356589147
+  },
+  "Donut": {
+   "n": 83,
+   "pred_changed": 0.04819277108433735,
+   "now_none": 0.0
+  },
+  "Edge-Loc": {
+   "n": 779,
+   "pred_changed": 0.8921694480102695,
+   "now_none": 0.5917843388960206
+  },
+  "Edge-Ring": {
+   "n": 1452,
+   "pred_changed": 0.987603305785124,
+   "now_none": 0.8236914600550964
+  },
+  "Loc": {
+   "n": 539,
+   "pred_changed": 0.20593692022263452,
+   "now_none": 0.11317254174397032
+  },
+  "Near-full": {
+   "n": 22,
+   "pred_changed": 1.0,
+   "now_none": 0.0
+  },
+  "Random": {
+   "n": 130,
+   "pred_changed": 0.23076923076923078,
+   "now_none": 0.015384615384615385
+  },
+  "Scratch": {
+   "n": 179,
+   "pred_changed": 0.26256983240223464,
+   "now_none": 0.2122905027932961
+  }
+ },
+ "C_interior_fails_removed": {
+  "none": {
+   "n": 22106,
+   "pred_changed": 0.22165927802406588,
+   "now_none": 0.7766669682439157
+  },
+  "Center": {
+   "n": 645,
+   "pred_changed": 0.958139534883721,
+   "now_none": 0.3953488372093023
+  },
+  "Donut": {
+   "n": 83,
+   "pred_changed": 1.0,
+   "now_none": 0.5060240963855421
+  },
+  "Edge-Loc": {
+   "n": 779,
+   "pred_changed": 0.15532734274711169,
+   "now_none": 0.023106546854942234
+  },
+  "Edge-Ring": {
+   "n": 1452,
+   "pred_changed": 0.025482093663911846,
+   "now_none": 0.0
+  },
+  "Loc": {
+   "n": 539,
+   "pred_changed": 0.75139146567718,
+   "now_none": 0.47309833024118736
+  },
+  "Near-full": {
+   "n": 22,
+   "pred_changed": 1.0,
+   "now_none": 0.0
+  },
+  "Random": {
+   "n": 130,
+   "pred_changed": 0.9846153846153847,
+   "now_none": 0.0
+  },
+  "Scratch": {
+   "n": 179,
+   "pred_changed": 0.6871508379888268,
+   "now_none": 0.5586592178770949
+  }
+ }
+}

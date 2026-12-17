@@ -1,0 +1,6 @@
+data/*.npy
+data/*.npz
+data/*.bin
+data/*.pkl
+__pycache__/
+*.log

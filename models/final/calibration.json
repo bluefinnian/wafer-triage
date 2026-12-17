@@ -1,0 +1,43 @@
+{
+ "temperature": 0.773246705532074,
+ "auto_accept_confidence": 0.9047957062721252,
+ "auto_accept_accuracy_val": 0.9900069820212951,
+ "auto_accept_coverage_val": 0.8832530352669108,
+ "auto_accept_accuracy_test": 0.9902768044849334,
+ "auto_accept_coverage_test": 0.880354732986312,
+ "human_queue_share_test": 0.11964526701368806,
+ "ece_test_raw": 0.027099945070841486,
+ "ece_test_scaled": 0.0027776331818354415,
+ "test_confidence_bands": [
+  {
+   "band": "0.50-0.80",
+   "n": 1587,
+   "mean_conf": 0.667099118232727,
+   "accuracy": 0.6767485822306238
+  },
+  {
+   "band": "0.80-0.90",
+   "n": 1156,
+   "mean_conf": 0.8578342199325562,
+   "accuracy": 0.8650519031141869
+  },
+  {
+   "band": "0.90-0.95",
+   "n": 1480,
+   "mean_conf": 0.9296602606773376,
+   "accuracy": 0.9310810810810811
+  },
+  {
+   "band": "0.95-0.99",
+   "n": 5143,
+   "mean_conf": 0.9767468571662903,
+   "accuracy": 0.9813338518374489
+  },
+  {
+   "band": "0.99-1.00",
+   "n": 16309,
+   "mean_conf": 0.9976158738136292,
+   "accuracy": 0.9977926298362867
+  }
+ ]
+}

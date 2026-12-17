@@ -1,0 +1,464 @@
+{
+ "n_maps": 811457,
+ "n_labeled": 172950,
+ "n_unlabeled": 638507,
+ "class_counts": {
+  "none": 147431,
+  "Center": 4294,
+  "Donut": 555,
+  "Edge-Loc": 5189,
+  "Edge-Ring": 9680,
+  "Loc": 3593,
+  "Near-full": 149,
+  "Random": 866,
+  "Scratch": 1193
+ },
+ "class_share_of_labeled": {
+  "none": 0.8524486845909223,
+  "Center": 0.024827984966753397,
+  "Donut": 0.003209019947961839,
+  "Edge-Loc": 0.030002891008962126,
+  "Edge-Ring": 0.05596993350679387,
+  "Loc": 0.020774790401850245,
+  "Near-full": 0.0008615206707140792,
+  "Random": 0.005007227522405319,
+  "Scratch": 0.006897947383636889
+ },
+ "imbalance_9class": {
+  "most": "none",
+  "least": "Near-full",
+  "ratio": 989.4697986577181
+ },
+ "imbalance_8defect": {
+  "most": "Edge-Ring",
+  "least": "Near-full",
+  "ratio": 64.96644295302013
+ },
+ "dims_all": {
+  "n_distinct_shapes": 632,
+  "height": {
+   "min": 6.0,
+   "p5": 25.0,
+   "p25": 31.0,
+   "median": 36.0,
+   "p75": 51.0,
+   "p95": 88.0,
+   "max": 300.0
+  },
+  "width": {
+   "min": 3.0,
+   "p5": 26.0,
+   "p25": 29.0,
+   "median": 35.0,
+   "p75": 50.0,
+   "p95": 83.0,
+   "max": 205.0
+  },
+  "area_cells": {
+   "min": 45.0,
+   "p5": 675.0,
+   "p25": 928.0,
+   "median": 1260.0,
+   "p75": 2500.0,
+   "p95": 7128.0,
+   "max": 60600.0
+  },
+  "top15_shapes": [
+   {
+    "h": 32,
+    "w": 29,
+    "n": 108687
+   },
+   {
+    "h": 25,
+    "w": 27,
+    "n": 64083
+   },
+   {
+    "h": 49,
+    "w": 39,
+    "n": 39323
+   },
+   {
+    "h": 26,
+    "w": 26,
+    "n": 30078
+   },
+   {
+    "h": 30,
+    "w": 34,
+    "n": 29513
+   },
+   {
+    "h": 33,
+    "w": 33,
+    "n": 23886
+   },
+   {
+    "h": 33,
+    "w": 29,
+    "n": 20276
+   },
+   {
+    "h": 39,
+    "w": 37,
+    "n": 15327
+   },
+   {
+    "h": 52,
+    "w": 59,
+    "n": 14812
+   },
+   {
+    "h": 31,
+    "w": 31,
+    "n": 14569
+   },
+   {
+    "h": 39,
+    "w": 31,
+    "n": 13562
+   },
+   {
+    "h": 29,
+    "w": 26,
+    "n": 13247
+   },
+   {
+    "h": 27,
+    "w": 25,
+    "n": 12655
+   },
+   {
+    "h": 64,
+    "w": 71,
+    "n": 11692
+   },
+   {
+    "h": 31,
+    "w": 28,
+    "n": 10788
+   }
+  ],
+  "shapes_covering_50pct": 14,
+  "shapes_covering_90pct": 126,
+  "non_square_share": 0.8476912516621337,
+  "die_count": {
+   "min": 3.0,
+   "p5": 515.0,
+   "p25": 710.0,
+   "median": 953.0,
+   "p75": 1902.0,
+   "p95": 5633.0,
+   "max": 48099.0
+  }
+ },
+ "dims_labeled": {
+  "n_distinct_shapes": 346,
+  "height": {
+   "min": 15.0,
+   "p5": 25.0,
+   "p25": 27.0,
+   "median": 33.0,
+   "p75": 41.0,
+   "p95": 51.0,
+   "max": 212.0
+  },
+  "width": {
+   "min": 3.0,
+   "p5": 25.0,
+   "p25": 27.0,
+   "median": 33.0,
+   "p75": 40.0,
+   "p95": 52.0,
+   "max": 204.0
+  },
+  "area_cells": {
+   "min": 45.0,
+   "p5": 675.0,
+   "p25": 676.0,
+   "median": 1020.0,
+   "p75": 1596.0,
+   "p95": 2550.0,
+   "max": 28611.0
+  },
+  "top15_shapes": [
+   {
+    "h": 25,
+    "w": 27,
+    "n": 18781
+   },
+   {
+    "h": 26,
+    "w": 26,
+    "n": 14366
+   },
+   {
+    "h": 30,
+    "w": 34,
+    "n": 12400
+   },
+   {
+    "h": 29,
+    "w": 26,
+    "n": 11751
+   },
+   {
+    "h": 27,
+    "w": 25,
+    "n": 10682
+   },
+   {
+    "h": 39,
+    "w": 37,
+    "n": 10173
+   },
+   {
+    "h": 33,
+    "w": 29,
+    "n": 8125
+   },
+   {
+    "h": 42,
+    "w": 44,
+    "n": 6724
+   },
+   {
+    "h": 44,
+    "w": 41,
+    "n": 6134
+   },
+   {
+    "h": 41,
+    "w": 33,
+    "n": 5091
+   },
+   {
+    "h": 35,
+    "w": 31,
+    "n": 4331
+   },
+   {
+    "h": 25,
+    "w": 26,
+    "n": 4174
+   },
+   {
+    "h": 41,
+    "w": 38,
+    "n": 4152
+   },
+   {
+    "h": 33,
+    "w": 37,
+    "n": 3729
+   },
+   {
+    "h": 29,
+    "w": 27,
+    "n": 2872
+   }
+  ],
+  "shapes_covering_50pct": 8,
+  "shapes_covering_90pct": 36,
+  "non_square_share": 0.8676264816420931,
+  "die_count": {
+   "min": 3.0,
+   "p5": 516.0,
+   "p25": 533.0,
+   "median": 776.0,
+   "p75": 1250.0,
+   "p95": 1999.0,
+   "max": 22372.0
+  }
+ },
+ "dims_by_class_median_area": {
+  "none": 1020.0,
+  "Center": 675.0,
+  "Donut": 1722.0,
+  "Edge-Loc": 1209.0,
+  "Edge-Ring": 2640.0,
+  "Loc": 1209.0,
+  "Near-full": 957.0,
+  "Random": 1400.0,
+  "Scratch": 1520.0
+ },
+ "lots_all": {
+  "n_lots": 46293,
+  "maps_per_lot": {
+   "min": 1,
+   "median": 24.0,
+   "mean": 17.52871924481023,
+   "max": 25
+  },
+  "maps_per_lot_histogram": {
+   "1": 3461,
+   "2": 1255,
+   "3": 853,
+   "4": 737,
+   "5": 1279,
+   "6": 634,
+   "7": 1053,
+   "8": 560,
+   "9": 1404,
+   "10": 1077,
+   "11": 682,
+   "12": 3032,
+   "13": 1960,
+   "14": 149,
+   "15": 246,
+   "16": 248,
+   "17": 260,
+   "18": 419,
+   "19": 243,
+   "20": 336,
+   "21": 391,
+   "22": 602,
+   "23": 991,
+   "24": 2659,
+   "25": 21762
+  }
+ },
+ "lots_labeled": {
+  "n_lots": 10762,
+  "maps_per_lot": {
+   "min": 1,
+   "median": 23.0,
+   "mean": 16.070433005017655,
+   "max": 25
+  },
+  "maps_per_lot_histogram": {
+   "1": 2441,
+   "2": 519,
+   "3": 234,
+   "4": 150,
+   "5": 111,
+   "6": 105,
+   "7": 70,
+   "8": 60,
+   "9": 47,
+   "10": 38,
+   "11": 35,
+   "12": 43,
+   "13": 39,
+   "14": 43,
+   "15": 48,
+   "16": 45,
+   "17": 49,
+   "18": 72,
+   "19": 109,
+   "20": 177,
+   "21": 320,
+   "22": 387,
+   "23": 508,
+   "24": 697,
+   "25": 4415
+  }
+ },
+ "lots_label_coverage": {
+  "lots_with_any_label": 10762,
+  "lots_fully_labeled": 4685,
+  "lots_partially_labeled": 6077
+ },
+ "distinct_classes_per_labeled_lot": {
+  "1": 6558,
+  "2": 2727,
+  "3": 1110,
+  "4": 309,
+  "5": 53,
+  "6": 3,
+  "7": 2
+ },
+ "lots_with_a_defect_label": 8047,
+ "wafer_index": {
+  "min": 1.0,
+  "max": 25.0
+ },
+ "die_size_matches_counted_dies_share": 1.0,
+ "empty_or_near_empty_labeled": {
+  "none": {
+   "n": 147431,
+   "no_dies_at_all": 0,
+   "zero_failing_dies": 1,
+   "le_5_failing_dies": 2,
+   "fail_frac_lt_1pct": 43,
+   "median_fail_frac": 0.09828674481514878
+  },
+  "Center": {
+   "n": 4294,
+   "no_dies_at_all": 0,
+   "zero_failing_dies": 0,
+   "le_5_failing_dies": 0,
+   "fail_frac_lt_1pct": 1,
+   "median_fail_frac": 0.2504854368932039
+  },
+  "Donut": {
+   "n": 555,
+   "no_dies_at_all": 0,
+   "zero_failing_dies": 0,
+   "le_5_failing_dies": 0,
+   "fail_frac_lt_1pct": 0,
+   "median_fail_frac": 0.25756186984417967
+  },
+  "Edge-Loc": {
+   "n": 5189,
+   "no_dies_at_all": 0,
+   "zero_failing_dies": 0,
+   "le_5_failing_dies": 0,
+   "fail_frac_lt_1pct": 0,
+   "median_fail_frac": 0.15572232645403378
+  },
+  "Edge-Ring": {
+   "n": 9680,
+   "no_dies_at_all": 0,
+   "zero_failing_dies": 0,
+   "le_5_failing_dies": 0,
+   "fail_frac_lt_1pct": 0,
+   "median_fail_frac": 0.14031620553359683
+  },
+  "Loc": {
+   "n": 3593,
+   "no_dies_at_all": 0,
+   "zero_failing_dies": 0,
+   "le_5_failing_dies": 2,
+   "fail_frac_lt_1pct": 46,
+   "median_fail_frac": 0.1424706943192065
+  },
+  "Near-full": {
+   "n": 149,
+   "no_dies_at_all": 0,
+   "zero_failing_dies": 0,
+   "le_5_failing_dies": 0,
+   "fail_frac_lt_1pct": 0,
+   "median_fail_frac": 0.877906976744186
+  },
+  "Random": {
+   "n": 866,
+   "no_dies_at_all": 0,
+   "zero_failing_dies": 0,
+   "le_5_failing_dies": 0,
+   "fail_frac_lt_1pct": 0,
+   "median_fail_frac": 0.4767812979956908
+  },
+  "Scratch": {
+   "n": 1193,
+   "no_dies_at_all": 0,
+   "zero_failing_dies": 0,
+   "le_5_failing_dies": 0,
+   "fail_frac_lt_1pct": 5,
+   "median_fail_frac": 0.09166666666666666
+  }
+ },
+ "empty_definitions": {
+  "zero_failing_dies": "no pixel equals 2",
+  "le_5_failing_dies": "at most 5 pixels equal 2",
+  "fail_frac_lt_1pct": "failing dies / all dies < 0.01",
+  "no_dies_at_all": "no pixel equals 1 or 2"
+ },
+ "unlabeled_fail_frac_median": 0.05254648342764753,
+ "pixel_codes": {
+  "0": "outside wafer",
+  "1": "good die",
+  "2": "failing die"
+ }
+}

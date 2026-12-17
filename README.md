@@ -1,0 +1,67 @@
+# WM-811K wafer-map triage
+
+Defect-pattern triage on the WM-811K dataset (811,457 wafer maps; 172,950 labelled: 147,431 "none" plus
+25,519 in 8 patterns). Licence and source: `SOURCE.md` (Kaggle copy, "CC0: Public Domain" as labelled by
+the uploader; accepted by the project owner).
+
+**Start with `reports/SUMMARY.pdf`** (two pages: confusion matrix, calibration curve, new-cluster figure).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `prep/` | Runs where `LSWMD.pkl` lives. `convert_lswmd.py` streams the pickle with an allow-listed unpickler into a memory-mapped `maps.bin` and never builds a DataFrame. `datacard.py` writes the data card. `resize_all.py` makes 32×32 copies of all maps. |
+| `splits/grouped_by_lot/` | Train/validation/test, grouped by lot (no lot in two splits). **The evaluation split.** |
+| `splits/LEAKED_random_rows/` | Row-level random split, kept only to measure leakage. Never report from it. |
+| `src/` | Data access (`wt_data.py`), model (`wt_model.py`), training, evaluation, attribution, unknown-pattern search, routing (`wt_infer.py`). |
+| `app/streamlit_app.py` | The triage tool. |
+| `models/final/` | Deployed CNN, temperature and auto-accept threshold (`calibration.json`), novelty-gate reference, labelled grid sizes. |
+| `reports/` | Every number and figure in the summary. `phase1/` holds the data card and the baselines. |
+
+## Reproduce (CPU only)
+
+```bash
+pip install -r requirements.txt
+# 1. data (on the machine with LSWMD.pkl; see prep/ docstrings)
+python -I prep/convert_lswmd.py LSWMD.pkl data/          # ~20 s
+python -I prep/datacard.py data/ reports/phase1/
+python -I prep/resize_all.py data/ data/maps32 0 811457  # then concatenate chunks -> data/maps32.npy
+# all_meta.npz and labeled_index.npz: lot ids tokenised (sha1 prefix), labels, die counts
+# 2. models (about 10 min each on 4 cores)
+cd src
+python train_classifier.py --out ../models/supervised_s0
+python pretrain_masked.py  --out ../models/pretext_s0
+python train_classifier.py --out ../models/semisup_s0 --init ../models/pretext_s0/pretext.pt
+python evaluate.py ../reports/eval supervised=../models/supervised_s0/model.pt semisup=../models/semisup_s0/model.pt
+cp ../models/supervised_s0/model.pt ../models/final/
+python calibrate_final.py supervised ../models/final/model.pt ../reports/eval ../models/final/calibration.json ../reports/calibration.png
+python build_novelty_gate.py ../models/final/model.pt ../models/final/novelty_ref.npz ../reports/novelty_gate.json
+python attribution.py ../models/final/model.pt ../reports/eval/test_outputs_supervised.npz ../reports/attribution
+python ablation.py ../models/final/model.pt ../reports/attribution/ablation.json
+python novel_patterns.py ../models/final/model.pt ../reports/novel
+python evaluate_routing.py ../reports/routing_test.json
+OMP_NUM_THREADS=1 taskset -c 0 python throughput.py ../data/throughput_maps.npz ../models/final ../reports/throughput.json
+python summary_figures.py && python make_summary.py
+```
+
+## Run the app
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Upload a `.npz` with one 2-D array per wafer map (0 = off-wafer, 1 = good die, 2 = failing die; any size).
+It is read with `allow_pickle=False`. A 200-map demo batch from held-out test lots is built in.
+
+Routing, in order:
+1. no failing dies → auto, "clean";
+2. grid size never seen in labels → human;
+3. unlike every labelled map (novelty gate) → human;
+4. calibrated confidence below the threshold → human;
+5. otherwise → auto.
+
+## Caveats (details in the summary)
+
+- One training seed per arm; the semi-supervised comparison does not measure seed-to-seed spread.
+- The labelled set holds almost no clean wafers, and none from 7+ products that appear unlabelled. The routing rules cover both, and the model alone does not.
+- About 2.4% of true defects in test lots are auto-routed as "none".
