@@ -1,66 +1,45 @@
 {
- "temperature": 0.773246705532074,
- "auto_accept_confidence": 0.9047957062721252,
- "auto_accept_accuracy_val": 0.9900069820212951,
- "auto_accept_coverage_val": 0.8832530352669108,
- "auto_accept_accuracy_test": 0.9902768044849334,
- "auto_accept_coverage_test": 0.880354732986312,
- "human_queue_share_test": 0.11964526701368806,
- "ece_test_raw": 0.027099945070841486,
- "ece_test_scaled": 0.0027776331818354415,
+ "temperature": 0.7685009837150574,
+ "auto_accept_confidence": 0.8995941877365112,
+ "auto_accept_accuracy_val": 0.9900222678999657,
+ "auto_accept_coverage_val": 0.9000578146078242,
+ "auto_accept_accuracy_test": 0.9902015798333836,
+ "auto_accept_coverage_test": 0.8932716406400617,
+ "human_queue_share_test": 0.10672835935993831,
+ "ece_test_raw": 0.02741621063351745,
+ "ece_test_scaled": 0.003725316270780826,
  "test_confidence_bands": [
   {
    "band": "0.50-0.80",
-   "n": 1587,
-   "mean_conf": 0.667099118232727,
-   "accuracy": 0.6767485822306238
+   "n": 1402,
+   "mean_conf": 0.6686751246452332,
+   "accuracy": 0.6626248216833096
   },
   {
    "band": "0.80-0.90",
-   "n": 1156,
-   "mean_conf": 0.8578342199325562,
-   "accuracy": 0.8650519031141869
+   "n": 1134,
+   "mean_conf": 0.8576362133026123,
+   "accuracy": 0.8659611992945326
   },
   {
    "band": "0.90-0.95",
-   "n": 1480,
-   "mean_conf": 0.9296602606773376,
-   "accuracy": 0.9310810810810811
+   "n": 1353,
+   "mean_conf": 0.9296270608901978,
+   "accuracy": 0.9349593495934959
   },
   {
    "band": "0.95-0.99",
-   "n": 5143,
-   "mean_conf": 0.9767468571662903,
-   "accuracy": 0.9813338518374489
+   "n": 5473,
+   "mean_conf": 0.9771329760551453,
+   "accuracy": 0.9813630549972593
   },
   {
    "band": "0.99-1.00",
-   "n": 16309,
-   "mean_conf": 0.9976158738136292,
-   "accuracy": 0.9977926298362867
+   "n": 16329,
+   "mean_conf": 0.9975441694259644,
+   "accuracy": 0.9979178149304918
   }
  ],
- "no_review": {
-  "defect_threshold": 0.03220176696777344,
-  "target_val_miss_rate": 0.01,
-  "val_miss_rate": 0.009924262209454165,
-  "test_miss_rate": 0.00966309741446853,
-  "test_false_alarm_rate_on_good": 0.20284085768569618,
-  "test_type_right_when_caught": 0.9224683544303798,
-  "mixedwm38_miss_rate": 0.042547033285094064,
-  "mixedwm38_false_alarm_rate": 0.537,
-  "checker": {
-   "file": "checker.pkl",
-   "sha256": "f0ca9341f24d4fe0660dcfd1de04fe96bcbbee79425f5f655c00014e9cc518d5",
-   "threshold": 0.01993434295207833,
-   "features": "9 calibrated CNN probabilities + 21 full-resolution shape features (src/wt_shape.py)",
-   "fitted_on": "validation lots; threshold from 5-fold out-of-fold scores over lots for ~1% misses",
-   "test_miss_rate": 0.0067902846696265345,
-   "test_false_alarm_rate_on_good": 0.05337917307518321,
-   "mixedwm38_miss_rate": 0.02011577424023155,
-   "mixedwm38_false_alarm_rate": 0.001
-  }
- },
  "multilabel": {
   "file": "multilabel.pt",
   "input": "52x52 nearest-neighbour resize of the native map",
@@ -78,5 +57,37 @@
   "mixedwm38_test_mean_label_f1": 0.984539428756392,
   "mixedwm38_test_exact_match": 0.9490525563103325,
   "wm811k_test_macro_f1_9class": 0.8177751203906914
- }
+ },
+ "no_review": {
+  "defect_threshold": 0.02091878652572632,
+  "target_val_miss_rate": 0.01,
+  "val_miss_rate": 0.009924262209454165,
+  "test_miss_rate": 0.00705144946461217,
+  "test_false_alarm_rate_on_good": 0.2445037546367502,
+  "checker": {
+   "file": "checker.pkl",
+   "sha256": "869a9ec6b527d8de62ce0a7ac00af80a42e2eb6c0e7abeedd6f9a8609acea1b7",
+   "threshold": 0.019603147129028584,
+   "features": "9 calibrated CNN probabilities + 21 full-resolution shape features (src/wt_shape.py)",
+   "fitted_on": "WM-811K validation lots + MixedWM38 train/validation split (balanced weight); threshold from 5-fold out-of-fold scores over WM-811K validation lots for ~1% misses (src/checker_fit.py)",
+   "test_miss_rate": 0.007834943849569079,
+   "test_false_alarm_rate_on_good": 0.056229078078349766,
+   "test_misses_by_class": {
+    "Center": 9,
+    "Donut": 0,
+    "Edge-Loc": 6,
+    "Edge-Ring": 0,
+    "Loc": 8,
+    "Near-full": 0,
+    "Random": 0,
+    "Scratch": 7
+   },
+   "mixedwm38_test_single_miss_rate": 0.0,
+   "mixedwm38_test_any_defect_miss_rate": 0.0,
+   "mixedwm38_test_edge_loc_single_miss_rate": 0.0,
+   "mixedwm38_test_normal_false_alarm_rate": 0.0,
+   "mixedwm38_test_normal_maps": 57
+  }
+ },
+ "model_source": "models/supervised_s1/model.pt"
 }

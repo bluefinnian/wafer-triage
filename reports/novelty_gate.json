@@ -1,55 +1,55 @@
 {
- "threshold": 6.085368539810182,
+ "threshold": 6.062015953063973,
  "test": {
-  "flag_rate": 0.008945440524387893,
-  "acc_flagged": 0.875,
-  "acc_not_flagged": 0.9599657627514298,
+  "flag_rate": 0.008559861191440138,
+  "acc_flagged": 0.8783783783783784,
+  "acc_not_flagged": 0.9628981449072453,
   "flagged_by_true_class": {
-   "none": 7,
-   "Center": 4,
-   "Donut": 40,
-   "Edge-Loc": 66,
-   "Edge-Ring": 16,
-   "Loc": 38,
+   "none": 4,
+   "Center": 3,
+   "Donut": 29,
+   "Edge-Loc": 60,
+   "Edge-Ring": 18,
+   "Loc": 26,
    "Near-full": 22,
-   "Random": 28,
-   "Scratch": 11
+   "Random": 42,
+   "Scratch": 18
   }
  },
  "unlabelled_clean_wafers": {
   "n": 20000,
   "pred": {
-   "none": 14387,
+   "none": 14232,
    "Center": 0,
    "Donut": 0,
    "Edge-Loc": 0,
    "Edge-Ring": 0,
-   "Loc": 5613,
+   "Loc": 5768,
    "Near-full": 0,
    "Random": 0,
    "Scratch": 0
   },
-  "mean_conf": 0.7972136735916138,
+  "mean_conf": 0.7002758979797363,
   "flag_rate": 0.0,
   "pred_defect_and_not_flagged_and_auto": 0.0
  },
  "unlabelled_maps_of_products_never_labelled": {
   "n_total": 30325,
   "n_scored": 20000,
-  "flag_rate": 0.18475,
-  "mean_conf": 0.8124677538871765,
-  "share_conf_ge_auto": 0.50165,
-  "share_auto_and_not_flagged": 0.3496,
+  "flag_rate": 0.16315,
+  "mean_conf": 0.8089150190353394,
+  "share_conf_ge_auto": 0.5032,
+  "share_auto_and_not_flagged": 0.36515,
   "pred": {
-   "none": 11867,
-   "Center": 354,
-   "Donut": 35,
-   "Edge-Loc": 1696,
-   "Edge-Ring": 1947,
-   "Loc": 1679,
-   "Near-full": 271,
-   "Random": 818,
-   "Scratch": 1333
+   "none": 11970,
+   "Center": 310,
+   "Donut": 62,
+   "Edge-Loc": 1340,
+   "Edge-Ring": 2055,
+   "Loc": 2120,
+   "Near-full": 277,
+   "Random": 705,
+   "Scratch": 1161
   }
  }
 }

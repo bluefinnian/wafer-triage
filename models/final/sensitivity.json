@@ -3,27 +3,27 @@
  "levels": {
   "strict": {
    "target_miss_rate": 0.005,
-   "checker_threshold": 0.007768809515489251,
-   "test_miss_rate": 0.0031,
-   "test_false_alarm_rate": 0.0854
+   "checker_threshold": 0.007609337906445358,
+   "test_miss_rate": 0.0044,
+   "test_false_alarm_rate": 0.0932
   },
   "default": {
    "target_miss_rate": 0.01,
-   "checker_threshold": 0.01993434295207833,
-   "test_miss_rate": 0.0068,
-   "test_false_alarm_rate": 0.0534
+   "checker_threshold": 0.019603147129028584,
+   "test_miss_rate": 0.0078,
+   "test_false_alarm_rate": 0.0562
   },
   "relaxed": {
    "target_miss_rate": 0.02,
-   "checker_threshold": 0.06996893442895262,
-   "test_miss_rate": 0.0175,
-   "test_false_alarm_rate": 0.0285
+   "checker_threshold": 0.0679273715421377,
+   "test_miss_rate": 0.0188,
+   "test_false_alarm_rate": 0.0296
   },
   "lenient": {
    "target_miss_rate": 0.05,
-   "checker_threshold": 0.3459136603940714,
-   "test_miss_rate": 0.0543,
-   "test_false_alarm_rate": 0.0109
+   "checker_threshold": 0.3916764675671607,
+   "test_miss_rate": 0.0551,
+   "test_false_alarm_rate": 0.0105
   }
  }
 }

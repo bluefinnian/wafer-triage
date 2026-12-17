@@ -1,0 +1,95 @@
+{
+ "A_wm_validation_only": {
+  "threshold": 0.01993434295207833,
+  "wm_test_miss": 0.0067902846696265345,
+  "wm_test_false_alarm": 0.05337917307518321,
+  "wm_test_misses_by_class": {
+   "Center": 5,
+   "Donut": 0,
+   "Edge-Loc": 4,
+   "Edge-Ring": 1,
+   "Loc": 8,
+   "Near-full": 0,
+   "Random": 0,
+   "Scratch": 8
+  },
+  "mwm_test_single_miss": 0.022179363548698167,
+  "mwm_test_any_miss": 0.004153873938956113,
+  "mwm_test_normal_false_alarm": 0.0,
+  "mwm_test_normal_n": 57,
+  "mwm_test_edge_loc_single_miss": 0.07333333333333333,
+  "mwm_test_edge_loc_any_miss": 0.0056410256410256415,
+  "mwm_test_single_miss_by_class": {
+   "Center": 0.0067,
+   "Donut": 0.0,
+   "Edge-Loc": 0.0733,
+   "Edge-Ring": 0.0067,
+   "Loc": 0.0333,
+   "Near-full": 0.0,
+   "Random": 0.0,
+   "Scratch": 0.0333
+  }
+ },
+ "B_plus_mixedwm38": {
+  "threshold": 0.02946279441127137,
+  "wm_test_miss": 0.009924262209454165,
+  "wm_test_false_alarm": 0.041572423776350315,
+  "wm_test_misses_by_class": {
+   "Center": 8,
+   "Donut": 0,
+   "Edge-Loc": 8,
+   "Edge-Ring": 1,
+   "Loc": 12,
+   "Near-full": 0,
+   "Random": 0,
+   "Scratch": 9
+  },
+  "mwm_test_single_miss": 0.0,
+  "mwm_test_any_miss": 0.0,
+  "mwm_test_normal_false_alarm": 0.0,
+  "mwm_test_normal_n": 57,
+  "mwm_test_edge_loc_single_miss": 0.0,
+  "mwm_test_edge_loc_any_miss": 0.0,
+  "mwm_test_single_miss_by_class": {
+   "Center": 0.0,
+   "Donut": 0.0,
+   "Edge-Loc": 0.0,
+   "Edge-Ring": 0.0,
+   "Loc": 0.0,
+   "Near-full": 0.0,
+   "Random": 0.0,
+   "Scratch": 0.0
+  }
+ },
+ "C_plus_mixedwm38_balanced": {
+  "threshold": 0.023775942040442415,
+  "wm_test_miss": 0.007312614259597806,
+  "wm_test_false_alarm": 0.051479236406405504,
+  "wm_test_misses_by_class": {
+   "Center": 6,
+   "Donut": 0,
+   "Edge-Loc": 4,
+   "Edge-Ring": 1,
+   "Loc": 12,
+   "Near-full": 0,
+   "Random": 0,
+   "Scratch": 5
+  },
+  "mwm_test_single_miss": 0.0,
+  "mwm_test_any_miss": 0.0,
+  "mwm_test_normal_false_alarm": 0.0,
+  "mwm_test_normal_n": 57,
+  "mwm_test_edge_loc_single_miss": 0.0,
+  "mwm_test_edge_loc_any_miss": 0.0,
+  "mwm_test_single_miss_by_class": {
+   "Center": 0.0,
+   "Donut": 0.0,
+   "Edge-Loc": 0.0,
+   "Edge-Ring": 0.0,
+   "Loc": 0.0,
+   "Near-full": 0.0,
+   "Random": 0.0,
+   "Scratch": 0.0
+  }
+ }
+}

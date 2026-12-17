@@ -1,26 +1,26 @@
 {
  "n": 25935,
- "auto_share": 0.873298631193368,
- "human_share": 0.12670136880663196,
- "auto_accuracy": 0.9907280674643472,
+ "auto_share": 0.8866396761133604,
+ "human_share": 0.11336032388663968,
+ "auto_accuracy": 0.9904327027614699,
  "human_reasons": {
-  "novel": 232,
-  "low_conf_only": 3054
+  "novel": 222,
+  "low_conf_only": 2718
  },
  "true_defects": 3829,
- "true_defects_auto_routed_as_none": 91,
- "true_defects_auto_routed_wrong_defect": 32,
- "true_none_auto_routed_as_defect": 87,
- "human_queue_accuracy": 0.7419354838709677,
+ "true_defects_auto_routed_as_none": 96,
+ "true_defects_auto_routed_wrong_defect": 41,
+ "true_none_auto_routed_as_defect": 83,
+ "human_queue_accuracy": 0.741156462585034,
  "per_class_auto_share": {
-  "none": 0.8977200759974667,
-  "Center": 0.8511627906976744,
-  "Donut": 0.27710843373493976,
-  "Edge-Loc": 0.5969191270860077,
-  "Edge-Ring": 0.9304407713498623,
-  "Loc": 0.4712430426716141,
+  "none": 0.9118791278385958,
+  "Center": 0.8496124031007752,
+  "Donut": 0.43373493975903615,
+  "Edge-Loc": 0.6007702182284981,
+  "Edge-Ring": 0.9414600550964187,
+  "Loc": 0.47309833024118736,
   "Near-full": 0.0,
-  "Random": 0.7384615384615385,
-  "Scratch": 0.3687150837988827
+  "Random": 0.6230769230769231,
+  "Scratch": 0.4581005586592179
  }
 }

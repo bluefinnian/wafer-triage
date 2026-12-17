@@ -7,29 +7,29 @@
  "products": 18,
  "unmodified": {
   "lots": 6727,
-  "lot_steps_with_an_alert": 220,
-  "alerts_per_100_lots": 3.2704028541697636,
+  "lot_steps_with_an_alert": 212,
+  "alerts_per_100_lots": 3.151479114018136,
   "examples": [
    {
     "defect_type": "Edge-Loc",
-    "wafers": 22,
-    "with_type": 3,
-    "rate": 0.1364,
-    "baseline_rate": 0.0051,
-    "baseline_lots": 9,
-    "p_value": 0.0006,
-    "step": 9,
+    "wafers": 4,
+    "with_type": 4,
+    "rate": 1.0,
+    "baseline_rate": 0.0174,
+    "baseline_lots": 20,
+    "p_value": 0.0,
+    "step": 280,
     "product": "26x26"
    },
    {
-    "defect_type": "Loc",
-    "wafers": 21,
+    "defect_type": "Edge-Loc",
+    "wafers": 4,
     "with_type": 4,
-    "rate": 0.1905,
-    "baseline_rate": 0.0177,
+    "rate": 1.0,
+    "baseline_rate": 0.0205,
     "baseline_lots": 20,
-    "p_value": 0.0006,
-    "step": 178,
+    "p_value": 0.0,
+    "step": 281,
     "product": "26x26"
    },
    {
@@ -59,7 +59,7 @@
     "wafers": 25,
     "with_type": 10,
     "rate": 0.4,
-    "baseline_rate": 0.0639,
+    "baseline_rate": 0.0557,
     "baseline_lots": 20,
     "p_value": 0.0,
     "step": 208,
@@ -68,11 +68,11 @@
    {
     "defect_type": "Donut",
     "wafers": 25,
-    "with_type": 4,
-    "rate": 0.16,
+    "with_type": 5,
+    "rate": 0.2,
     "baseline_rate": 0.0161,
     "baseline_lots": 20,
-    "p_value": 0.0008,
+    "p_value": 0.0001,
     "step": 210,
     "product": "35x31"
    },
@@ -103,29 +103,29 @@
  "injected": {
   "10%": {
    "trials": 120,
-   "detected_within_3_lots": 0.43333333333333335,
-   "mean_lots_to_alert": 1.5384615384615385,
-   "detected_when_lots_have_10plus_wafers": 0.5714285714285714,
+   "detected_within_3_lots": 0.4666666666666667,
+   "mean_lots_to_alert": 1.6071428571428572,
+   "detected_when_lots_have_10plus_wafers": 0.6153846153846154,
    "trials_with_10plus_wafer_lots": 91
   },
   "20%": {
    "trials": 120,
    "detected_within_3_lots": 0.7333333333333333,
-   "mean_lots_to_alert": 1.3068181818181819,
+   "mean_lots_to_alert": 1.2727272727272727,
    "detected_when_lots_have_10plus_wafers": 0.9545454545454546,
    "trials_with_10plus_wafer_lots": 88
   },
   "30%": {
    "trials": 120,
    "detected_within_3_lots": 0.775,
-   "mean_lots_to_alert": 1.1612903225806452,
+   "mean_lots_to_alert": 1.1505376344086022,
    "detected_when_lots_have_10plus_wafers": 1.0,
    "trials_with_10plus_wafer_lots": 87
   },
   "50%": {
    "trials": 120,
    "detected_within_3_lots": 0.825,
-   "mean_lots_to_alert": 1.1616161616161615,
+   "mean_lots_to_alert": 1.1717171717171717,
    "detected_when_lots_have_10plus_wafers": 1.0,
    "trials_with_10plus_wafer_lots": 87
   }

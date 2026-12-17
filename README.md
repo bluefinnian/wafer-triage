@@ -5,10 +5,11 @@ Defect-pattern triage on the WM-811K dataset (811,457 wafer maps; 172,950 labell
 the uploader; accepted by the project owner).
 
 **▶ Try it:** [live triage demo](https://huggingface.co/spaces/fjkelly12/wafer-triage) (runs in your browser; click "Use the demo batch", first load takes 20 to 40 s).
+**🎬 Watch it:** [demo/wafer_triage_demo.mp4](demo/wafer_triage_demo.mp4), an 85-second walk-through recorded automatically by `demo/record_demo.py`.
 
-**📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (two pages: confusion matrix, calibration curve, new-cluster figure).
+**📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (three pages: headline numbers with their spread over 10 training seeds, no-reviewer mode, multi-label calls, fab integration and trends, the new row-stripe pattern, calibration).
 
-**Headline:** on 1,616 held-out production lots, 87% of maps are routed automatically at 99% accuracy; the rest go to a human, ordered by need.
+**Headline:** on 1,616 held-out production lots, with no human reviewer, the tool misses 0.78% of real defects and flags 5.6% of good wafers; with a reviewer, 89% of maps are sorted automatically at 99% accuracy. Over 10 training seeds: macro-F1 0.820 ± 0.009, misses 0.75% ± 0.10%, good wafers flagged 5.5% ± 0.4%.
 
 ## Layout
 
@@ -19,7 +20,11 @@ the uploader; accepted by the project owner).
 | `splits/LEAKED_random_rows/` | Row-level random split, kept only to measure leakage. Never report from it. |
 | `src/` | Data access (`wt_data.py`), model (`wt_model.py`), training, evaluation, attribution, unknown-pattern search, routing (`wt_infer.py`). |
 | `app/streamlit_app.py` | The triage tool. |
-| `models/final/` | Deployed CNN, temperature and auto-accept threshold (`calibration.json`), novelty-gate reference, labelled grid sizes. |
+| `models/final/` | Shipped CNN (seed 1 of 10, picked on validation lots), temperature, thresholds and checker (`calibration.json`, `checker.pkl`), multi-label CNN, sensitivity levels, novelty-gate reference, labelled grid sizes, NumPy copies. |
+| `models/supervised_s*/` | Training logs of the 10 seeds (weights kept only for the shipped seed). |
+| `docs/` | `INTEGRATION.md` (setup guide for a fab), example per-product settings. |
+| `demo/` | Automatic demo recorder and the recorded video. |
+| `tests/` | End-to-end tests: synthetic STDF files to a trend alert, per-product settings. |
 | `reports/` | Every number and figure in the summary. `phase1/` holds the data card and the baselines. |
 
 ## Reproduce (CPU only)
@@ -45,6 +50,11 @@ python ablation.py ../models/final/model.pt ../reports/attribution/ablation.json
 python novel_patterns.py ../models/final/model.pt ../reports/novel
 python evaluate_routing.py ../reports/routing_test.json
 OMP_NUM_THREADS=1 taskset -c 0 python throughput.py ../data/throughput_maps.npz ../models/final ../reports/throughput.json
+# 3. ten seeds, keep the best on validation, rebuild everything that depends on it
+for s in 1 2 3 4 5 6 7 8 9; do python train_classifier.py --out ../models/supervised_s$s --seed $s; done
+python seed_study.py 0 1 2 3 4 5 6 7 8 9           # -> reports/seed_study.json (spread, best seed by validation)
+python edge_loc_fix.py ../models/final/model.pt    # checker variants for the Edge-Loc misses -> reports/edge_loc_fix.json
+python adopt_best.py ../models/supervised_s1/model.pt   # calibration, novelty gate, checker, sensitivity, NumPy copy, reports
 python summary_figures.py && python make_summary.py
 ```
 
@@ -87,6 +97,8 @@ Tests: `python -m pytest tests -q` (synthetic STDF to alert, no dataset needed).
 
 ## Caveats (details in the summary)
 
-- One training seed per arm; the semi-supervised comparison does not measure seed-to-seed spread.
+- All data is public and historical (WM-811K: one fab, pass/fail only; MixedWM38: partly simulated, no lots). A shadow-mode pilot on a fab's current STDF data is the only way to show the numbers hold in production.
+- The 10-seed study covers the defect CNN. The multi-label CNN (about 80 minutes per run on 4 CPU cores) has one seed.
+- The Edge-Loc fix is measured on MixedWM38's own test split, which comes from the same partly simulated source and holds only 57 normal wafers.
 - The labelled set holds almost no clean wafers, and none from 7+ products that appear unlabelled. The routing rules cover both, and the model alone does not.
-- About 2.4% of true defects in test lots are auto-routed as "none".
+- Attribution, unknown-pattern clustering and the semi-supervised test were run on the seed-0 model.

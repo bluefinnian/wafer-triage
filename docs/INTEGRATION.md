@@ -125,14 +125,14 @@ start-up rather than ignored.
 | `bin_names` | Names shown next to bin numbers in results and in the reviewer workspace |
 | `alerts` | Overrides for this product's trend alerts, for example `{"ratio": 1.5}` to alert at 1.5 times the usual rate |
 
-Sensitivity levels, set on WM-811K validation lots and checked on test lots (`models/final/sensitivity.json`):
+Sensitivity levels, set on WM-811K validation lots and checked on test lots (`models/final/sensitivity.json`, `src/sensitivity.py`):
 
 | Level | Target missed defects | Missed on test lots | Good wafers flagged on test lots |
 |---|---|---|---|
-| `strict` | 0.5% | 0.31% | 8.5% |
-| `default` | 1% | 0.68% | 5.3% |
-| `relaxed` | 2% | 1.75% | 2.9% |
-| `lenient` | 5% | 5.4% | 1.1% |
+| `strict` | 0.5% | 0.44% | 9.3% |
+| `default` | 1% | 0.78% | 5.6% |
+| `relaxed` | 2% | 1.88% | 3.0% |
+| `lenient` | 5% | 5.51% | 1.1% |
 
 The product field comes from the STDF MIR part type or the CSV `product` column. E142 files carry no product, so they
 use `default`.

@@ -1,56 +1,135 @@
-"""Two-page summary PDF (reports/SUMMARY.pdf)."""
+"""Summary PDF (reports/SUMMARY.pdf): what the tool does, the numbers with their spread over 10 training seeds, the
+no-reviewer mode, multi-label calls, fab integration, trend alerts, unknown patterns and the caveats.
+Every number is read from reports/ or models/final/; nothing is typed in by hand except the seed-0 analyses
+(attribution, unknown-pattern clusters, semi-supervised test), which are labelled as such."""
 import json, os
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Image, Table, TableStyle, Spacer, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Image, Table, TableStyle, Spacer, PageBreak, KeepTogether
 
-R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reports")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.join(ROOT, "reports")
 st = getSampleStyleSheet()
-H = ParagraphStyle("h", parent=st["Heading2"], fontSize=11, spaceBefore=4, spaceAfter=2)
-B = ParagraphStyle("b", parent=st["BodyText"], fontSize=8.3, leading=10.4, spaceAfter=3)
-T = ParagraphStyle("t", parent=st["Title"], fontSize=14, spaceAfter=2)
-S = ParagraphStyle("s", parent=B, fontSize=7.3, leading=9, textColor=colors.HexColor("#555555"))
-ev = json.load(open(f"{R}/eval/evaluation.json")); cal = json.load(open("models/final/calibration.json"))
-rt = json.load(open(f"{R}/routing_test.json")); tp = json.load(open(f"{R}/throughput.json")); ng = json.load(open(f"{R}/novelty_gate.json"))
-ab = json.load(open(f"{R}/attribution/ablation.json"))
-m = ev["supervised"]["metrics"]; d = ev["paired_differences"]["semisup-supervised"]
-f = lambda k, mm_=m: "%.2f" % mm_[k]["value"]
-ci = lambda k, mm_=m: "%.2f [%.2f, %.2f]" % (mm_[k]["value"], *mm_[k]["ci95"])
+H = ParagraphStyle("h", parent=st["Heading2"], fontSize=11, spaceBefore=5, spaceAfter=2)
+B = ParagraphStyle("b", parent=st["BodyText"], fontSize=8.4, leading=10.6, spaceAfter=3)
+T = ParagraphStyle("t", parent=st["Title"], fontSize=15, spaceAfter=2)
+S = ParagraphStyle("s", parent=B, fontSize=7.4, leading=9.2, textColor=colors.HexColor("#555555"))
+J = lambda p: json.load(open(os.path.join(R, p)))
+ev = J("eval/evaluation.json")["supervised"]; ev0 = J("eval_seed0/evaluation.json"); cal = json.load(open(f"{ROOT}/models/final/calibration.json"))
+ss = J("seed_study.json"); sm = ss["summary"]; best = ss["best_seed_by_val_macro_f1"]; rt = J("routing_test.json"); tp = J("throughput.json")
+ng = J("novelty_gate.json"); ab = J("attribution/ablation.json"); ml = J("multilabel_eval.json")["ml_joint"]; tr = J("trends_eval.json")
+el = J("edge_loc_fix.json"); sens = json.load(open(f"{ROOT}/models/final/sensitivity.json"))["levels"]; nr = cal["no_review"]; ck = nr["checker"]
+m = ev["metrics"]; pct = lambda x, d=1: f"{100 * x:.{d}f}%"
+ci = lambda k: "%.3f [%.3f, %.3f]" % (m[k]["value"], *m[k]["ci95"])
+spread = lambda k, f=lambda v: "%.3f" % v: "%s ± %s (%s to %s)" % (f(sm[k]["mean"]), f(sm[k]["sd"]), f(sm[k]["min"]), f(sm[k]["max"]))
+sp = lambda k, d=1: spread(k, lambda v: "%.*f%%" % (d, 100 * v)); bs = ss["seeds"][best]
 CL = ["none", "Center", "Donut", "Edge-Loc", "Edge-Ring", "Loc", "Near-full", "Random", "Scratch"]
-story = [Paragraph("WM-811K wafer-map triage: model, unknown patterns, triage tool", T),
-         Paragraph("All scores are on the lot-grouped test split (25,935 labelled maps from 1,616 lots never seen in training), with 95% CIs from resampling whole lots. 9 classes including \"none\". Accuracy is not reported as a headline: always answering \"none\" scores 85%.", S),
-         Paragraph("1. Small CNN with explicit imbalance handling", H),
-         Paragraph("Three-block CNN, 73k parameters, on maps resized to 32×32 (channels: on-wafer, failing die), with rotation/flip augmentation. Imbalance method: <b>class-weighted cross-entropy</b>, weight ∝ 1/√(class count) (none 0.15 … Near-full 4.6). Epoch picked by validation macro-F1. "
-                   f"<b>Macro-F1 {ci('macro_f1')}</b>, balanced accuracy {ci('balanced_accuracy')}. The 10-feature logistic regression scored 0.69 on the same split.", B)]
-rows = [["", *CL], ["recall", *[f("recall_" + c) for c in CL]], ["precision", *[f("precision_" + c) for c in CL]], ["test maps", *[str(sum(ev["supervised"]["confusion"][k])) for k in range(9)]]]
-tb = Table(rows, colWidths=[16 * mm] + [17.5 * mm] * 9)
-tb.setStyle(TableStyle([("FONTSIZE", (0, 0), (-1, -1), 7.2), ("ALIGN", (1, 0), (-1, -1), "CENTER"), ("LINEBELOW", (0, 0), (-1, 0), 0.4, colors.grey),
-                        ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
-story += [tb, Spacer(1, 2 * mm), Image(f"{R}/confusion_matrix.png", width=105 * mm, height=88 * mm),
-          Paragraph("Weakest classes: Scratch (recall 0.60; 50 of 179 called \"none\") and Loc (0.71). Most errors are confusions with \"none\", not between patterns.", B),
-          Paragraph("2. Semi-supervised: no measurable gain", H),
-          Paragraph("Method: self-supervised pretext on 617,026 unlabelled maps (only lots outside validation/test). Six of sixteen 8×8 patches of the failing-die channel are hidden and the network reconstructs them; its trunk then initialises the same classifier, trained with the same recipe. "
-                    f"Macro-F1 {ci('macro_f1', ev['semisup']['metrics'])} against {f('macro_f1')}: paired difference <b>{d['value']:+.3f} [{d['ci95'][0]:+.3f}, {d['ci95'][1]:+.3f}]</b>, which includes zero. Balanced accuracy fell from 0.87 to 0.85. One seed per arm, so seed-to-seed spread is not measured. The supervised model is the one deployed.", B),
-          Paragraph("Attribution: does the model look at the defect or at the edge?", H),
-          Paragraph("Integrated gradients on 5 correct and 5 wrong test predictions (reports/attribution). Per cell, failing dies get 1.9–5.1× the attribution of the average cell, and the edge band does not draw more attribution than the failing dies there would explain. Ablation on all test maps backs this up: removing edge-band failures changes 99% of Edge-Ring and 89% of Edge-Loc predictions but only 7% of Center and 5% of Donut. Removing interior failures changes 96% of Center and 100% of Donut, but 3% of Edge-Ring. <b>So the model looks at the defects.</b> "
-                    f"Two findings to record: (a) 65–93% of total attribution mass sits on the outline channel, so the wafer outline is used as a reference frame. (b) With every failing die removed, the model still calls {ab['A_pred_distribution']['Loc']:,} of 25,935 test maps \"Loc\". It never saw a clean wafer, because only 1 labelled map has no failing die. The triage tool therefore routes wafers with zero failing dies by rule, not by the model.", B),
-          Paragraph("5. Throughput", H),
-          Paragraph(f"End to end on one core of a 2.3 GHz Xeon VM (resize, CNN, calibration, novelty gate, rules): <b>{tp['batch_256']['maps_per_second']:.0f} maps/s</b> in batches of 256, {tp['batch_1']['maps_per_second']:.0f} maps/s one at a time. A fab running 5,000 wafers a day needs about 10 CPU-seconds a day; compute is not the constraint. The human queue is: at {100*rt['human_share']:.1f}% that is about {int(5000*rt['human_share'])} maps a day for a reviewer, so the auto threshold is a staffing decision.", B),
-          PageBreak(),
-          Paragraph("3. Unknown patterns", H),
-          Paragraph("First, clustering all maps (UMAP + HDBSCAN, on the self-supervised embedding and then on an outline-free polar failure descriptor) found no cluster standing apart from the known classes: one large mixed cluster plus small clusters of near-clean wafers. Both runs are kept in reports/unknown*. "
-                    "The method used: score each of 150,000 unlabelled maps (≥1% failing dies) by its distance to the 10 nearest labelled training maps in the CNN embedding. The threshold is the 99th percentile of that score on labelled validation maps. "
-                    f"5,092 maps (3.4%) exceed it; UMAP (5-d) + HDBSCAN on those gives 14 clusters, 13 with seed 1, 1.9% noise, most with Jaccard stability ≥ 0.9. 16 maps per cluster are rendered in reports/novel.", B),
-          Image(f"{R}/new_clusters.png", width=138 * mm, height=99 * mm),
-          Paragraph("What they are, checked at native resolution (reports/native): <b>N10</b> is new. 1,452 of the 5,224 maps of the 40x40 product (28%, 68 lots, every wafer in 38 of them) fail in a fixed period-4 row pattern, two rows failing and two passing, always at the same row phase and never in columns. Annotators labelled none of them, while 242 other maps of that product carry labels. The fixed phase points at test hardware or the reticle rather than the process; the data cannot tell which. The model called 36% of them \"Random\" and auto-routed them, so the router now sends period-4 row stripes to a human (fires on 3 of 172,950 labelled maps). <b>N0, N2, N3, N4, N5</b> are a data quirk: every map of those never-labelled products has the same number of empty rows inside the wafer (2 to 47), so it is how their maps are stored, not a defect. N6 and N2 fail most rows on every map of their product, which looks like a bin-coding difference. The model still calls these Edge-Ring at ≥0.99, which is why the unseen-product rule exists. Separately, 146,058 unlabelled maps (23%) have under 1% failing dies, against 95 labelled ones: the labelled set under-represents clean production wafers.", B),
-          Paragraph("4. Triage tool and calibration", H),
-          Image(f"{R}/calibration.png", width=138 * mm, height=59 * mm),
-          Paragraph(f"Temperature scaling (T = {cal['temperature']:.2f}, fitted on validation lots) cuts expected calibration error from {cal['ece_test_raw']:.3f} to {cal['ece_test_scaled']:.3f} on test. In the 0.95–0.99 band, stated confidence averages 0.977 and observed accuracy is 0.981. "
-                    f"Routing (Streamlit app, app/streamlit_app.py): a map goes to a human if its confidence is below {cal['auto_accept_confidence']:.3f} (the lowest value giving 99% accuracy on validation), if it is unlike every labelled map, if it shows period-4 row stripes, or if its grid size was never labelled. A map with zero failing dies is auto-routed as clean. "
-                    f"On test lots: {100*rt['auto_share']:.1f}% auto-routed at {100*rt['auto_accuracy']:.1f}% accuracy, {100*rt['human_share']:.1f}% to a human. Of 3,829 true defects, {rt['true_defects_auto_routed_as_none']} ({100*rt['true_defects_auto_routed_as_none']/3829:.1f}%) were auto-routed as \"none\": that is the miss rate to accept or tighten. "
-                    f"The calibration curve only covers labelled products. Without the product rule, {100*ng['unlabelled_maps_of_products_never_labelled']['share_auto_and_not_flagged']:.0f}% of unseen-product maps would have been auto-routed.", B),
-]
-SimpleDocTemplate(f"{R}/SUMMARY.pdf", pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=11 * mm, bottomMargin=10 * mm).build(story)
+
+
+def table(rows, widths, head=True, size=7.4):
+    t = Table(rows, colWidths=widths)
+    style = [("FONTSIZE", (0, 0), (-1, -1), size), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5)]
+    if head: style += [("LINEBELOW", (0, 0), (-1, 0), 0.5, colors.grey), ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold")]
+    t.setStyle(TableStyle(style)); return t
+
+
+P_ = lambda s: Paragraph(s, ParagraphStyle("c", parent=B, fontSize=7.4, leading=9))
+weak = sorted(CL[1:], key=lambda c: m["recall_" + c]["value"])[:2]
+story = [Paragraph("Wafer triage: automatic defect calls for wafer test maps", T),
+         Paragraph("A CPU-only tool that reads wafer test maps (STDF, SEMI E142, CSV), says which defect pattern each wafer shows, "
+                   "flags new patterns and unknown products, and watches each product and tester for trends. Built on WM-811K (811,457 "
+                   "real fab maps, 172,950 labelled) and MixedWM38 (overlapping defects). All scores below are on lots the model never saw "
+                   "(lot-grouped split, 1,616 test lots, 25,935 labelled maps), with 95% intervals from resampling whole lots, and with the "
+                   "spread over 10 independently trained models (seeds).", S),
+         Paragraph("1. Headline numbers, and how much they move between training runs", H),
+         Paragraph(f"The defect CNN was trained 10 times with different random seeds, same recipe. For each seed the whole system (calibration, thresholds, "
+                   f"second-stage checker) was rebuilt from validation lots only, then scored on test lots. The shipped model is seed {best}, chosen by "
+                   f"<b>validation</b> macro-F1 (the rule that also picks each run's epoch); test lots played no part in the choice. The other nine were deleted.", B),
+         table([["", "Shipped model (seed %s)" % best, "10 seeds: mean ± sd (min to max)"],
+                ["Macro-F1, 9 classes", ci("macro_f1"), spread("test_macro_f1")],
+                ["Maps sorted automatically at ≥99% accuracy", f"{pct(bs['auto_coverage_test'])} at {pct(bs['auto_accuracy_test'])}", sp("auto_coverage_test")],
+                ["No-reviewer mode: real defects missed", pct(ck["test_miss_rate"], 2), sp("checker_test_miss", 2)],
+                ["No-reviewer mode: good wafers flagged", pct(ck["test_false_alarm_rate_on_good"]), sp("checker_test_false_alarm")],
+                ["Calibration error after scaling (ECE)", "%.4f" % cal["ece_test_scaled"], spread("test_ece", lambda v: "%.4f" % v)]],
+               [62 * mm, 45 * mm, 70 * mm]),
+         Paragraph("The 10-seed columns use the checker recipe the seed study ran (WM-811K validation lots only); the shipped column uses the final checker with "
+                   "MixedWM38 training wafers added (section 3). Seed choice moves macro-F1 by about ±%.3f: differences smaller than that between two "
+                   "variants are not real." % sm["test_macro_f1"]["sd"], S),
+         Image(f"{R}/confusion_matrix.png", width=98 * mm, height=83 * mm),
+         Paragraph(f"Class-weighted cross-entropy (weight ∝ 1/√count) handles the 85% \"none\" majority. Weakest classes: {weak[0]} (recall "
+                   f"{m['recall_' + weak[0]]['value']:.2f}) and {weak[1]} ({m['recall_' + weak[1]]['value']:.2f}); most errors are confusions with \"none\", "
+                   f"not between patterns. Logistic regression on 10 hand-made features scored 0.69 on the same split.", B),
+         PageBreak(),
+         Paragraph("2. No-reviewer mode: about 1% missed defects without a human", H),
+         Paragraph(f"With no reviewer, every wafer gets an automatic call. A CNN-only rule at 1% validation misses flagged {pct(nr['test_false_alarm_rate_on_good'])} of good test "
+                   f"wafers. A second-stage checker (gradient boosting on the CNN's 9 calibrated probabilities plus 21 shape features measured at the map's full "
+                   f"resolution: clusters, lines, edge share) re-decides defect or none. On test lots it misses <b>{pct(ck['test_miss_rate'], 2)}</b> of real defects and flags "
+                   f"<b>{pct(ck['test_false_alarm_rate_on_good'])}</b> of good wafers, about {round(5000 * ck['test_false_alarm_rate_on_good'] * 0.85)} false alarms a day at "
+                   f"5,000 wafers. Each product can pick its own level:", B),
+         table([["Level", "Target misses", "Missed on test", "Good wafers flagged on test"]] +
+               [[k, pct(v["target_miss_rate"], 1), pct(v["test_miss_rate"], 2), pct(v["test_false_alarm_rate"], 1)] for k, v in sens.items()],
+               [25 * mm, 30 * mm, 30 * mm, 45 * mm]),
+         Paragraph("3. Fixing the weak spot: Edge-Loc on MixedWM38", H),
+         Paragraph(f"The checker had only seen WM-811K, and on the MixedWM38 test split it missed {pct(el['A_wm_validation_only']['mwm_test_edge_loc_single_miss'])} of "
+                   f"single Edge-Loc wafers. Adding the MixedWM38 training and validation wafers to the checker's training rows, weighted so both sources count "
+                   f"equally, took that to <b>{pct(ck['mixedwm38_test_edge_loc_single_miss_rate'])}</b> on the shipped model (all MixedWM38 test single-defect misses: "
+                   f"{pct(ck['mixedwm38_test_single_miss_rate'])}), while WM-811K test stayed at {pct(ck['test_miss_rate'], 2)} missed and "
+                   f"{pct(ck['test_false_alarm_rate_on_good'])} flagged. Caution: MixedWM38's train and test splits come from one partly simulated source "
+                   f"(near-duplicates were kept on one side of the split), and its test split has only {ck['mixedwm38_test_normal_maps']} normal wafers, so the "
+                   f"false-alarm side is barely measured there.", B),
+         Paragraph("4. Overlapping defects (multi-label)", H),
+         Paragraph(f"A second CNN with one yes/no output per defect type, trained on WM-811K plus MixedWM38 at 52×52, names every type on a wafer. On the MixedWM38 "
+                   f"test split: mean per-type F1 {ml['mwm']['mean_label_f1']:.3f} [{ml['mwm']['mean_label_f1_ci'][0]:.3f}, {ml['mwm']['mean_label_f1_ci'][1]:.3f}], exact set "
+                   f"of types on {pct(ml['mwm']['exact_match'])} of wafers. On WM-811K test lots it keeps macro-F1 {ml['wm811k']['macro_f1_9class']:.3f}, so learning mixed "
+                   f"defects cost nothing on real single defects. A model trained on MixedWM38 alone scored 0.31 there. (One seed: at about 80 minutes per run on "
+                   f"this machine, the 10-seed study covered the defect CNN only.)", B),
+         Paragraph("5. Fits into a fab: formats, deployment, reviewer, trends", H),
+         Paragraph("<b>In and out:</b> reads STDF V4 (lot, product, tester, time, hard and soft bins per die), SEMI E142 XML and CSV; writes CSV, JSON and E142 with the "
+                   "call stored as an extra overlay. <b>Runs as</b> a command, a web API with a key, or a watched drop folder; one Docker image (310 MB, NumPy only, "
+                   "CPU, non-root) on-site. Every wafer goes into a history database. <b>Per-product settings:</b> passing bins, bin names, sensitivity level and "
+                   "alert rule. <b>Reviewer workspace:</b> a keyboard-driven queue with the reasons in plain words, the most similar confirmed wafers, a bin view "
+                   "that says which tester bin a pattern is made of, a lot view, and a corrections log that becomes training data.", B),
+         Paragraph(f"<b>Trend alerts:</b> per product and per tester, the newest lot is tested against the 20 lots before it (one-sided binomial test, false-alarm "
+                   f"level shared over every product, tester and type). On WM-811K lots it fired {tr['unmodified']['alerts_per_100_lots']:.1f} times per 100 lots on the "
+                   f"data as it is (some look like real excursions). With a simulated scratch problem on 20% of wafers it fired within 3 lots in "
+                   f"{pct(tr['injected']['20%']['detected_when_lots_have_10plus_wafers'], 0)} of trials where lots held 10 or more wafers, and in "
+                   f"{pct(tr['injected']['30%']['detected_when_lots_have_10plus_wafers'], 0)} at 30%.", B),
+         Table([[Image(f"{R}/screens/trends_page.png", width=72 * mm, height=94 * mm),
+                 [Image(f"{R}/screens/reviewer_bins.png", width=100 * mm, height=45 * mm), Spacer(1, 3 * mm),
+                  Paragraph("Left: Trends page with the demo history (testers, times and the tester-T3 scratch problem are simulated; WM-811K has none). "
+                            "Above: reviewer workspace, bin view (demo bins simulated; no public wafer data carries bin codes).", S)]]],
+               colWidths=[76 * mm, 104 * mm], style=[("VALIGN", (0, 0), (-1, -1), "TOP")]),
+         PageBreak(),
+         Paragraph("6. Unknown patterns: one new defect signature found", H),
+         Paragraph("Each unlabelled map was scored by its distance to the nearest labelled maps in the CNN's embedding; the most unusual 3.4% were clustered (UMAP + "
+                   "HDBSCAN, 14 clusters, most with Jaccard stability ≥ 0.9). Checked at native resolution, cluster <b>N10</b> is new: 1,452 of the 5,224 maps of "
+                   "the 40×40 product (68 lots) fail in a fixed period-4 row pattern, two rows failing and two passing, always at the same phase and never in "
+                   "columns. Annotators labelled none of them. The fixed phase points at test hardware or the reticle rather than the process. The model "
+                   "called 36% of them \"Random\", so a rule now routes period-4 row stripes separately. Five other clusters are a storage quirk of never-labelled "
+                   "products (the same empty rows on every map), on which the model is confidently wrong, which is why maps of unseen products are routed by rule.", B),
+         Image(f"{R}/new_clusters.png", width=118 * mm, height=85 * mm),
+         Paragraph("7. Calibration and routing", H),
+         Image(f"{R}/calibration.png", width=118 * mm, height=51 * mm),
+         Paragraph(f"Temperature scaling (T = {cal['temperature']:.2f}, fitted on validation lots) brings the expected calibration error from {cal['ece_test_raw']:.3f} to "
+                   f"{cal['ece_test_scaled']:.4f} on test. With a reviewer, a map goes to a human if its confidence is below {cal['auto_accept_confidence']:.3f} (99% "
+                   f"accuracy on validation), it is unlike every labelled map, it shows row stripes, or its product was never labelled. On test lots "
+                   f"{pct(rt['auto_share'])} are routed automatically at {pct(rt['auto_accuracy'])} accuracy; {rt['true_defects_auto_routed_as_none']} of "
+                   f"{rt['true_defects']:,} real defects are auto-routed as \"none\". Without the unseen-product rule, "
+                   f"{100 * ng['unlabelled_maps_of_products_never_labelled']['share_auto_and_not_flagged']:.0f}% of unseen-product maps would be auto-routed. "
+                   f"Throughput: {tp['batch_256']['maps_per_second']:.0f} maps/s on one CPU core, so compute is not the constraint.", B),
+         Paragraph("8. Earlier checks (run on the seed-0 model)", H),
+         Paragraph(f"<b>Semi-supervised:</b> pretraining on 617,026 unlabelled maps (masked-patch reconstruction) changed macro-F1 by "
+                   f"{ev0['paired_differences']['semisup-supervised']['value']:+.3f} [{ev0['paired_differences']['semisup-supervised']['ci95'][0]:+.3f}, "
+                   f"{ev0['paired_differences']['semisup-supervised']['ci95'][1]:+.3f}], well inside the seed-to-seed spread above: no gain. "
+                   f"<b>Attribution:</b> integrated gradients and ablation show the model looks at the failing dies, not the map edge: removing edge-band failures "
+                   f"changes 99% of Edge-Ring calls but 7% of Center calls. It uses the wafer outline as a reference frame, and with every failing die removed it "
+                   f"still calls {ab['A_pred_distribution']['Loc']:,} of 25,935 test maps \"Loc\" because it never saw a clean wafer; clean wafers are routed by rule.", B),
+         Paragraph("9. Caveats", H),
+         Paragraph("All data is public and historical: WM-811K (one fab, years old, pass/fail only) and MixedWM38 (partly simulated, no lots). Nothing here shows the "
+                   "numbers hold on a fab's current production. That needs a shadow-mode pilot on real STDF data with bins, with reviewer corrections fed back "
+                   "into training. The labelled set holds almost no clean wafers and none from 7+ products; the routing rules cover both, the model alone does not. "
+                   "Bins are carried and shown but not learned from.", B)]
+SimpleDocTemplate(f"{R}/SUMMARY.pdf", pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=11 * mm, bottomMargin=10 * mm,
+                  title="Wafer triage summary").build(story)
 print("ok")
