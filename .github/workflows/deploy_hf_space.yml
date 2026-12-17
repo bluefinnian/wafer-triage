@@ -20,7 +20,7 @@ jobs:
           cp hf_space/index.html hf_space/README.md build/
           cp app/streamlit_app.py app/demo_batch.npz build/app/
           cp src/wt_infer_np.py src/wt_shape_np.py build/src/
-          cp models/final/model_np.npz models/final/checker_np.npz models/final/calibration.json models/final/known_shapes.json models/final/novelty_ref.npz build/models/final/
+          cp models/final/model_np.npz models/final/checker_np.npz models/final/multilabel_np.npz models/final/calibration.json models/final/known_shapes.json models/final/novelty_ref.npz build/models/final/
           cp reports/calibration.png build/reports/
           find build -type f | sort
       - name: Upload to the Space

@@ -16,13 +16,14 @@ for no_review in (False, True):
            "same_route": sum(x["route"] == y["route"] for x, y in zip(a, b)),
            "same_reason": sum(x["reason"] == y["reason"] for x, y in zip(a, b)),
            "same_prediction": sum(x["predicted"] == y["predicted"] for x, y in zip(a, b)),
+           "same_defect_types": sum(x.get("defect_types") == y.get("defect_types") for x, y in zip(a, b)),
            "max_abs_conf_diff": max(abs(x["confidence"] - y["confidence"]) for x, y in zip(a, b)),
            "max_abs_p_defect_diff": max(abs(x["p_any_defect"] - y["p_any_defect"]) for x, y in zip(a, b)),
            "max_abs_novelty_diff": max(abs(x["novelty"] - y["novelty"]) for x, y in zip(a, b)),
            "routed_to_human": sum(x["route"] == "human" for x in a),
            "called_defect": sum(x["predicted"] not in ("none", "clean") for x in a)}
     out["no_review" if no_review else "review"] = res
-    ok &= res["same_route"] == res["same_prediction"] == res["same_reason"] == len(a)
+    ok &= res["same_route"] == res["same_prediction"] == res["same_reason"] == res["same_defect_types"] == len(a)
 # checker parts on their own: shape features and checker scores
 F0 = np.stack([wt_shape.features(m) for m in maps]); F1 = np.stack([wt_shape_np.features(m) for m in maps])
 tri = wt_infer.Triage(md, no_review=True)
@@ -33,5 +34,9 @@ if tri.checker is not None:
     out["checker"] = {"shape_features_identical": bool(np.array_equal(F0, F1)), "max_abs_score_diff": float(np.abs(s0 - s1).max()),
                       "same_side_of_threshold": int(((s0 >= tri.checker_threshold) == (s1 >= tri.checker_threshold)).sum())}
     ok &= out["checker"]["shape_features_identical"] and out["checker"]["same_side_of_threshold"] == len(maps)
+Qa, _ = wt_infer.Triage(md).defect_types(maps); Qb, _ = wt_infer_np.Triage(md).defect_types(maps)
+if Qa is not None:
+    out["multilabel"] = {"max_abs_prob_diff": float(np.abs(Qa - Qb).max()),
+                         "maps_with_2plus_types": int(((Qa >= wt_infer.Triage(md).ml_thr).sum(1) >= 2).sum())}
 print(json.dumps(out, indent=1))
 sys.exit(0 if ok else 1)

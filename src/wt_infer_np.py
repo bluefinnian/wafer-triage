@@ -15,6 +15,13 @@ def resize32(m):
     return m[np.ix_(ri, ci)].astype(np.uint8)
 
 
+def resize_ml(m, s=52):
+    """Same as ml_data.resize: nearest-neighbour resize to the multi-label model's 52x52 grid."""
+    m = np.asarray(m); h, w = m.shape
+    ri = np.minimum((np.arange(s) + 0.5) * h / s, h - 1).astype(int); ci = np.minimum((np.arange(s) + 0.5) * w / s, w - 1).astype(int)
+    return m[np.ix_(ri, ci)]
+
+
 def to_array(maps_u8):
     a = np.asarray(maps_u8)
     return np.stack([(a > 0), (a == 2)], axis=1).astype(np.float32)
@@ -60,6 +67,10 @@ class Triage:
         self.p = self.members[0]   # embedding for the novelty gate comes from the first member
         self.no_review = no_review
         self.defect_threshold = float(c["no_review"]["defect_threshold"]) if no_review else None
+        self.ml = None
+        if "multilabel" in c:   # multi-label model (optional): every defect type present on a wafer
+            mc = c["multilabel"]; self.ml = dict(np.load(os.path.join(model_dir, np_weights_name(mc["file"]))))
+            self.ml_thr = np.array([mc["thresholds"][k] for k in CLASSES[1:]])
         self.checker = None
         if no_review and "checker" in c["no_review"] and os.path.exists(os.path.join(model_dir, "checker_np.npz")):
             from wt_shape_np import Checker   # NumPy export of checker.pkl (export_checker_numpy.py)
@@ -94,15 +105,31 @@ class Triage:
         nov = np.sqrt(np.sort(d2, 1)[:, :10]).mean(1)
         return P, nov
 
+    def defect_types(self, raw_maps, bs=128):
+        """Per-type probabilities from the multi-label model (None if not installed) and the types over threshold."""
+        if self.ml is None: return None, None
+        x = to_array(np.stack([resize_ml(m) for m in raw_maps]))
+        Q = np.concatenate([self.embed(x[i:i + bs], self.ml) @ self.ml["head_w"].T + self.ml["head_b"] for i in range(0, len(x), bs)])
+        Q = 1 / (1 + np.exp(-Q))
+        return Q, Q >= self.ml_thr
+
+    @staticmethod
+    def _types(Q, over, i):
+        if Q is None: return None
+        return [CLASSES[1 + j] for j in np.argsort(-Q[i]) if over[i, j]]
+
     def triage(self, raw_maps):
         m32 = np.stack([resize32(m) for m in raw_maps])
         P, nov = self.score(m32); pred = P.argmax(1); conf = P.max(1)
+        Q, over = self.defect_types(raw_maps)
         if self.no_review:
-            return self._triage_no_review(raw_maps, m32, P, nov)
+            return self._triage_no_review(raw_maps, m32, P, nov, Q, over)
         rows = []
         for i, m in enumerate(raw_maps):
             r = {"index": i, "predicted": CLASSES[pred[i]], "confidence": float(conf[i]), "p_any_defect": float(1 - P[i, 0]),
                  "novelty": float(nov[i]), "needs_human": float(1 - conf[i])}
+            t = self._types(Q, over, i)
+            if t is not None: r["defect_types"] = " + ".join(t) if t else "none"
             if not (np.asarray(m) == 2).any():
                 r.update(route="auto", reason="clean: no failing dies", predicted="clean", needs_human=0.0)
             elif row_stripe_gap(m) >= STRIPE_GAP:
@@ -118,7 +145,7 @@ class Triage:
             rows.append(r)
         return sorted(rows, key=lambda r: (r["route"] != "human", -r["needs_human"])), m32
 
-    def _triage_no_review(self, raw_maps, m32, P, nov):
+    def _triage_no_review(self, raw_maps, m32, P, nov, Q=None, over=None):
         p_def = 1 - P[:, 0]
         if self.checker is not None:
             from wt_shape_np import features
@@ -132,6 +159,11 @@ class Triage:
             c = int(pred[i])
             r = {"index": i, "route": "auto", "predicted": CLASSES[c], "confidence": float(P[i, c]),
                  "p_any_defect": float(p_def[i]), "novelty": float(nov[i]), "needs_human": 0.0, "reason": "model"}
+            t = self._types(Q, over, i)
+            if t is not None:
+                # the checker decides defect or none; the multi-label model names every type present
+                r["defect_types"] = (" + ".join(t) if t else CLASSES[c]) if c > 0 else "none"
+                if c > 0 and len(t) > 1: r["predicted"] = r["defect_types"]
             if not (np.asarray(m) == 2).any():
                 r.update(predicted="clean", reason="clean: no failing dies")
             elif row_stripe_gap(m) >= STRIPE_GAP:

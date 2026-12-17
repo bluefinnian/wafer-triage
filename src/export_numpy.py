@@ -1,6 +1,6 @@
 """Export the deployed CNN to plain NumPy arrays (batch norm folded into the convolutions) so the triage
 app can run without PyTorch, e.g. in the browser.
-Usage: python export_numpy.py ../models/final            (every member in calibration.json -> <name>_np.npz)
+Usage: python export_numpy.py ../models/final            (every member and the multi-label model in calibration.json -> <name>_np.npz)
        python export_numpy.py model.pt model_np.npz      (one file)"""
 import json, os
 import sys
@@ -26,7 +26,8 @@ def main(src, dst):
 if __name__ == "__main__":
     if len(sys.argv) == 2:
         d = sys.argv[1]
-        for f in json.load(open(os.path.join(d, "calibration.json"))).get("members", ["model.pt"]):
+        c = json.load(open(os.path.join(d, "calibration.json")))
+        for f in c.get("members", ["model.pt"]) + ([c["multilabel"]["file"]] if "multilabel" in c else []):
             main(os.path.join(d, f), os.path.join(d, f[:-3] + "_np.npz")); print("wrote", f[:-3] + "_np.npz")
     else:
         main(*sys.argv[1:3])
