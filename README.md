@@ -4,6 +4,8 @@ Defect-pattern triage on the WM-811K dataset (811,457 wafer maps; 172,950 labell
 25,519 in 8 patterns). Licence and source: `SOURCE.md` (Kaggle copy, "CC0: Public Domain" as labelled by
 the uploader; accepted by the project owner).
 
+**▶ Try it:** [live triage demo](https://huggingface.co/spaces/fjkelly12/wafer-triage) (runs in your browser; click "Use the demo batch", first load takes 20 to 40 s).
+
 **📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (two pages: confusion matrix, calibration curve, new-cluster figure).
 
 **Headline:** on 1,616 held-out production lots, 87% of maps are routed automatically at 99% accuracy; the rest go to a human, ordered by need.
