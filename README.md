@@ -4,7 +4,9 @@ Defect-pattern triage on the WM-811K dataset (811,457 wafer maps; 172,950 labell
 25,519 in 8 patterns). Licence and source: `SOURCE.md` (Kaggle copy, "CC0: Public Domain" as labelled by
 the uploader; accepted by the project owner).
 
-**Start with `reports/SUMMARY.pdf`** (two pages: confusion matrix, calibration curve, new-cluster figure).
+**📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (two pages: confusion matrix, calibration curve, new-cluster figure).
+
+**Headline:** on 1,616 held-out production lots, 87% of maps are routed automatically at 99% accuracy; the rest go to a human, ordered by need.
 
 ## Layout
 
@@ -47,8 +49,11 @@ python summary_figures.py && python make_summary.py
 ## Run the app
 
 ```bash
+pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
+
+`app/requirements.txt` is the slimmer, CPU-only set used for hosting (Streamlit Community Cloud reads it because it sits next to the app).
 
 Upload a `.npz` with one 2-D array per wafer map (0 = off-wafer, 1 = good die, 2 = failing die; any size).
 It is read with `allow_pickle=False`. A 200-map demo batch from held-out test lots is built in.
