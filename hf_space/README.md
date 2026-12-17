@@ -20,7 +20,10 @@ and route for every map (largest confidence difference about 1e-6, `src/check_nu
 of its threshold for every demo map.
 
 The **Reviewer workspace** page (sidebar) walks through flagged wafers with reasons, similar confirmed wafers and a lot view.
+It also reads STDF, SEMI E142 XML and CSV files; try the demo lots with (simulated) bin codes.
 In the browser, saved reviews last only while the tab is open; download them as CSV from the Corrections log tab.
+The **Trends** page shows defect-rate alerts by product and tester on a WM-811K demo history (testers and times simulated).
+The scoring API, drop folder and Docker setup in the repo are for a local or fab install, not this demo (see docs/INTEGRATION.md).
 
 Code, evaluation and the two-page summary: https://github.com/bluefinnian/wafer-triage
 
