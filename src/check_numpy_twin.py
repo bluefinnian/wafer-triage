@@ -1,7 +1,7 @@
 """Check the NumPy twin against PyTorch on the demo batch. Usage: python check_numpy_twin.py"""
 import json, os, sys
 import numpy as np
-import wt_infer, wt_infer_np
+import wt_infer, wt_infer_np, wt_shape, wt_shape_np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 z = np.load(os.path.join(ROOT, "app", "demo_batch.npz"), allow_pickle=False)
@@ -23,5 +23,15 @@ for no_review in (False, True):
            "called_defect": sum(x["predicted"] not in ("none", "clean") for x in a)}
     out["no_review" if no_review else "review"] = res
     ok &= res["same_route"] == res["same_prediction"] == res["same_reason"] == len(a)
+# checker parts on their own: shape features and checker scores
+F0 = np.stack([wt_shape.features(m) for m in maps]); F1 = np.stack([wt_shape_np.features(m) for m in maps])
+tri = wt_infer.Triage(md, no_review=True)
+if tri.checker is not None:
+    P, _ = tri.score(np.stack([wt_infer.resize32(m) for m in maps]))
+    X = np.hstack([P, F0]); s0 = tri.checker.predict_proba(X)[:, 1]
+    s1 = wt_shape_np.Checker(os.path.join(md, "checker_np.npz")).proba(X)
+    out["checker"] = {"shape_features_identical": bool(np.array_equal(F0, F1)), "max_abs_score_diff": float(np.abs(s0 - s1).max()),
+                      "same_side_of_threshold": int(((s0 >= tri.checker_threshold) == (s1 >= tri.checker_threshold)).sum())}
+    ok &= out["checker"]["shape_features_identical"] and out["checker"]["same_side_of_threshold"] == len(maps)
 print(json.dumps(out, indent=1))
 sys.exit(0 if ok else 1)

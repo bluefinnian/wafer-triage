@@ -60,6 +60,11 @@ class Triage:
         self.p = self.members[0]   # embedding for the novelty gate comes from the first member
         self.no_review = no_review
         self.defect_threshold = float(c["no_review"]["defect_threshold"]) if no_review else None
+        self.checker = None
+        if no_review and "checker" in c["no_review"] and os.path.exists(os.path.join(model_dir, "checker_np.npz")):
+            from wt_shape_np import Checker   # NumPy export of checker.pkl (export_checker_numpy.py)
+            self.checker = Checker(os.path.join(model_dir, "checker_np.npz"))
+            self.checker_threshold = float(c["no_review"]["checker"]["threshold"])
         self.T, self.auto_threshold = float(c["temperature"]), float(c["auto_accept_confidence"])
         self.calib = c
         g = np.load(os.path.join(model_dir, "novelty_ref.npz"))
@@ -115,7 +120,13 @@ class Triage:
 
     def _triage_no_review(self, raw_maps, m32, P, nov):
         p_def = 1 - P[:, 0]
-        pred = np.where(p_def >= self.defect_threshold, 1 + P[:, 1:].argmax(1), 0)
+        if self.checker is not None:
+            from wt_shape_np import features
+            F = np.stack([features(m) for m in raw_maps])
+            s = self.checker.proba(np.hstack([P, F]))
+            pred = np.where(s >= self.checker_threshold, 1 + P[:, 1:].argmax(1), 0)
+        else:
+            pred = np.where(p_def >= self.defect_threshold, 1 + P[:, 1:].argmax(1), 0)
         rows = []
         for i, m in enumerate(raw_maps):
             c = int(pred[i])

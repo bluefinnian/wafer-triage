@@ -15,7 +15,9 @@ Maps the model can't call confidently, or that look unlike anything it was train
 
 The app runs entirely in your browser ([stlite](https://github.com/whitphx/stlite): Streamlit on Pyodide), so the first load
 takes 20 to 40 seconds. The CNN runs as a NumPy copy of the PyTorch model; on the 200 demo maps it gives the same prediction
-and route for every map (largest confidence difference about 1e-6, `src/check_numpy_twin.py`).
+and route for every map (largest confidence difference about 1e-6, `src/check_numpy_twin.py`). The no-reviewer second-stage checker
+(gradient boosting on CNN scores plus full-resolution shape features) also runs as a NumPy export and lands on the same side
+of its threshold for every demo map.
 
 Code, evaluation and the two-page summary: https://github.com/bluefinnian/wafer-triage
 
