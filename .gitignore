@@ -9,3 +9,6 @@ data/mixedwm38/
 reviews/
 runs/
 .pytest_cache/
+data/synth/
+data/synth_heldout/
+data/wm/

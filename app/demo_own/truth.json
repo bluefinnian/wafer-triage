@@ -1,0 +1,46 @@
+{
+ "SYN-LOT1/01": [
+  "none"
+ ],
+ "SYN-LOT1/02": [
+  "Edge-Ring"
+ ],
+ "SYN-LOT1/03": [
+  "none"
+ ],
+ "SYN-LOT1/04": [
+  "Scratch"
+ ],
+ "SYN-LOT1/05": [
+  "Edge-Loc"
+ ],
+ "SYN-LOT1/06": [
+  "none"
+ ],
+ "SYN-LOT1/07": [
+  "Center"
+ ],
+ "SYN-LOT1/08": [
+  "Loc",
+  "Scratch"
+ ],
+ "SYN-LOT1/09": [
+  "none"
+ ],
+ "SYN-LOT1/10": [
+  "Donut"
+ ],
+ "SYN-LOT2/03": [
+  "Edge-Loc"
+ ],
+ "SYN-LOT3/07": [
+  "Center",
+  "Edge-Ring"
+ ],
+ "scratch_plot.png": [
+  "Scratch"
+ ],
+ "donut_screenshot.jpg": [
+  "Donut"
+ ]
+}

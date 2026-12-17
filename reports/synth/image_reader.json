@@ -1,0 +1,38 @@
+{
+ "all": {
+  "n": 500,
+  "grid_right": 0.912,
+  "die_accuracy_when_grid_right": 0.9893,
+  "all_dies_right": 0.816
+ },
+ "png_plots": {
+  "n": 150,
+  "grid_right": 0.907,
+  "die_accuracy_when_grid_right": 0.991,
+  "all_dies_right": 0.793
+ },
+ "jpeg_plots": {
+  "n": 150,
+  "grid_right": 0.813,
+  "die_accuracy_when_grid_right": 0.9728,
+  "all_dies_right": 0.647
+ },
+ "raster_exports": {
+  "n": 200,
+  "grid_right": 0.99,
+  "die_accuracy_when_grid_right": 0.9984,
+  "all_dies_right": 0.96
+ },
+ "flagged_uncertain(conf<0.4)": {
+  "n": 20,
+  "grid_right": 0.6,
+  "die_accuracy_when_grid_right": 0.737,
+  "all_dies_right": 0.0
+ },
+ "not_flagged(conf>=0.4)": {
+  "n": 480,
+  "grid_right": 0.925,
+  "die_accuracy_when_grid_right": 0.9962,
+  "all_dies_right": 0.85
+ }
+}
