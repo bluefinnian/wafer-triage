@@ -43,8 +43,13 @@ if no_review:
         st.caption("No-reviewer mode: an automatic second check (the CNN's scores plus the map's full-resolution shape: lines, clusters, edge position) "
                    "decides defect or none, set for a 1%% miss rate. "
                    "On held-out test lots: %.1f%% of real defects called \"none\", %.1f%% of good wafers called a defect. "
-                   "On outside data (MixedWM38): %.1f%% of defects missed, %.1f%% of good wafers flagged."
-                   % (100 * ck["test_miss_rate"], 100 * ck["test_false_alarm_rate_on_good"], 100 * ck["mixedwm38_miss_rate"], 100 * ck["mixedwm38_false_alarm_rate"]))
+                   "%s"
+                   % (100 * ck["test_miss_rate"], 100 * ck["test_false_alarm_rate_on_good"],
+                      ("On held-out MixedWM38 test maps (its train split was used to fit the check): %.1f%% of defects missed, %.1f%% of normal wafers flagged."
+                       % (100 * ck["mixedwm38_test_any_defect_miss_rate"], 100 * ck["mixedwm38_test_normal_false_alarm_rate"])
+                       if "mixedwm38_test_any_defect_miss_rate" in ck else
+                       "On outside data (MixedWM38): %.1f%% of defects missed, %.1f%% of good wafers flagged."
+                       % (100 * ck["mixedwm38_miss_rate"], 100 * ck["mixedwm38_false_alarm_rate"]) if "mixedwm38_miss_rate" in ck else "")))
     else:
         st.caption("No-reviewer mode (CNN score only, no second check): a map is called a defect when P(any defect) is at least %.3f. "
                    "On held-out test lots: %.1f%% of real defects called \"none\", %.0f%% of good wafers called a defect."
