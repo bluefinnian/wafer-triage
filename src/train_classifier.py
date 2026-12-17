@@ -15,7 +15,7 @@ p.add_argument("--out", required=True); p.add_argument("--epochs", type=int, def
 p.add_argument("--init", default=None); p.add_argument("--seed", type=int, default=0)
 p.add_argument("--bs", type=int, default=256); p.add_argument("--lr", type=float, default=2e-3)
 a = p.parse_args()
-torch.manual_seed(a.seed); np.random.seed(a.seed); torch.set_num_threads(4)
+torch.manual_seed(a.seed); np.random.seed(a.seed); torch.set_num_threads(int(os.environ.get("NTHREADS", 4)))
 D = WaferData(); S = D.split()
 ytr = D.y_all[S["train"]]
 cnt = np.bincount(ytr, minlength=9)

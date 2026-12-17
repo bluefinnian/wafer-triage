@@ -20,13 +20,23 @@ CMAP = ListedColormap(["#f2f2f2", "#7fa7d9", "#c0392b"])
 
 
 @st.cache_resource
-def load():
-    return Triage(os.path.join(ROOT, "models", "final"))
+def load(no_review):
+    return Triage(os.path.join(ROOT, "models", "final"), no_review=no_review)
 
 
-tri = load()
 st.title("Wafer map triage")
-st.caption("Human-routed maps come first, ordered by needs-a-human = 1 − calibrated confidence. A map goes to a human if its "
+no_review = st.toggle("No reviewers (every map gets an automatic label)", value=True)
+tri = load(no_review)
+nr = tri.calib["no_review"]
+if no_review:
+    st.caption("No-reviewer mode: a map is called a defect when P(any defect) is at least %.3f, set on validation lots for a 1%% miss rate. "
+               "On held-out test lots: %.1f%% of real defects called \"none\", %.0f%% of good wafers called a defect. "
+               "On outside data (MixedWM38): %.1f%% of defects missed, %.0f%% of good wafers flagged. "
+               "Maps unlike any labelled map are marked \"unverified\"; never-labelled products are marked \"Unknown product\"."
+               % (nr["defect_threshold"], 100 * nr["test_miss_rate"], 100 * nr["test_false_alarm_rate_on_good"],
+                  100 * nr["mixedwm38_miss_rate"], 100 * nr["mixedwm38_false_alarm_rate"]))
+else:
+  st.caption("Human-routed maps come first, ordered by needs-a-human = 1 − calibrated confidence. A map goes to a human if its "
            "confidence is below %.1f%%, if it is unlike every labelled map, or if its product (grid size) was never labelled. "
            "On held-out test lots, auto-routed maps were %.1f%% correct." % (100 * tri.auto_threshold, 100 * tri.calib["auto_accept_accuracy_test"]))
 
@@ -48,11 +58,15 @@ rows, m32 = tri.triage(maps)
 for r in rows: r["name"] = names[r["index"]]
 n_h = sum(r["route"] == "human" for r in rows)
 c1, c2, c3 = st.columns(3)
-c1.metric("Maps", len(rows)); c2.metric("Need a human", n_h); c3.metric("Auto-routed", len(rows) - n_h)
+if no_review:
+    n_d = sum(r["predicted"] not in ("none", "clean") for r in rows)
+    c1.metric("Maps", len(rows)); c2.metric("Called a defect", n_d); c3.metric("Unverified or unknown", sum(r["reason"] != "model" and r["predicted"] not in ("clean",) for r in rows))
+else:
+    c1.metric("Maps", len(rows)); c2.metric("Need a human", n_h); c3.metric("Auto-routed", len(rows) - n_h)
 st.dataframe([{k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items() if k != "index"} for r in rows],
              width="stretch", hide_index=True)
 
-k = st.slider("Show the top N maps needing a human", 4, 48, 16, 4)
+k = st.slider("Show the top N maps (most likely defective first)" if no_review else "Show the top N maps needing a human", 4, 48, 16, 4)
 cols = st.columns(8)
 for j, r in enumerate(rows[:k]):
     fig, ax = plt.subplots(figsize=(2, 2))

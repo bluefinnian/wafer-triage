@@ -1,0 +1,37 @@
+{
+ "n": 7910,
+ "defects": 6910,
+ "normal": 1000,
+ "s0": {
+  "defect_threshold": 0.03161954879760742,
+  "miss_rate": 0.042547033285094064,
+  "false_alarm_rate": 0.537,
+  "miss_rate_by_class": {
+   "Center": 0.017,
+   "Donut": 0.0,
+   "Edge-Loc": 0.046,
+   "Edge-Ring": 0.0,
+   "Loc": 0.002,
+   "Near-full": 0.0,
+   "Random": 0.0,
+   "Scratch": 0.229
+  },
+  "type_right_when_caught": 0.6813784764207981
+ },
+ "s0+s1+s2+semi": {
+  "defect_threshold": 0.024421215057373047,
+  "miss_rate": 0.04500723589001447,
+  "false_alarm_rate": 0.41,
+  "miss_rate_by_class": {
+   "Center": 0.018,
+   "Donut": 0.0,
+   "Edge-Loc": 0.058,
+   "Edge-Ring": 0.0,
+   "Loc": 0.006,
+   "Near-full": 0.0,
+   "Random": 0.0,
+   "Scratch": 0.229
+  },
+  "type_right_when_caught": 0.6920745567510229
+ }
+}
