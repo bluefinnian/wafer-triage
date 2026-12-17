@@ -1,0 +1,11 @@
+{
+  "default": {
+    "good_bins": [1],
+    "sensitivity": "default",
+    "bin_names": {"1": "Pass", "5": "Leakage", "6": "Functional", "7": "Continuity", "8": "Speed"}
+  },
+  "products": {
+    "AUTO-MCU-28": {"sensitivity": "strict", "alerts": {"ratio": 1.5}},
+    "CONSUMER-PMIC": {"good_bins": [1, 2], "sensitivity": "relaxed", "bin_names": {"2": "Pass (grade B)"}}
+  }
+}

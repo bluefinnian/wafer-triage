@@ -1,8 +1,9 @@
 """Reviewer workspace: go through flagged wafers one at a time, see why each was flagged and the most similar
 confirmed wafers, accept or correct the call with the keyboard, look at whole lots, and keep every correction
 (reviews/corrections.csv plus the map itself) as labelled data for retraining.
-Input: .npz with one 2-D map per array (values 0/1/2). Name arrays LOT__WAFER to get the lot view."""
-import os, sys, io, csv, json, hashlib, datetime
+Input: tester files (STDF, SEMI E142 XML, CSV), or .npz with one 2-D map per array (values 0/1/2, arrays named
+LOT__WAFER). Files with bin codes also get a bin view: which bins the flagged pattern is made of."""
+import os, sys, io, csv, json, hashlib, datetime, tempfile
 import numpy as np
 import streamlit as st
 
@@ -17,12 +18,16 @@ except ImportError:  # in-browser demo: NumPy twins, checked by src/check_numpy_
     from wt_infer_np import Triage, CLASSES
     from wt_shape_np import features, explain
 IN_BROWSER = sys.platform == "emscripten"
+from fab_io import read_any
+from product_config import ProductConfig, apply_good_bins
+from bin_pattern import pattern_bins, pattern_mask
 
 st.set_page_config(page_title="Reviewer workspace", layout="wide")
 TYPES = CLASSES[1:]; CHOICES = TYPES + ["none", "New pattern"]
 REV = os.path.join(ROOT, "reviews"); LOG = os.path.join(REV, "corrections.csv")
 FIELDS = ["time_utc", "reviewer", "batch", "wafer", "lot", "map_sha1", "model_call", "model_types", "reviewer_types", "agreed", "note"]
 COL = np.array([[242, 242, 242], [127, 167, 217], [192, 57, 43]], np.uint8)
+BIN_COL = np.array([[192, 57, 43], [230, 126, 34], [142, 68, 173], [22, 160, 133], [241, 196, 15], [52, 73, 94]], np.uint8)  # top bins, then "other"
 
 
 @st.cache_resource
@@ -35,6 +40,35 @@ def picture(m, px=360, frame=None):
     if frame is not None:   # coloured frame marks a flagged wafer in the lot view
         b = max(3, px // 40); img = np.pad(img, ((b, b), (b, b), (0, 0)), constant_values=0); img[:b], img[-b:], img[:, :b], img[:, -b:] = frame, frame, frame, frame
     return img
+
+
+def bin_picture(m, b, px=360):
+    """Failing dies coloured by bin (the pattern's bins first, up to 5 bins, then dark grey for the rest); passing dies pale."""
+    m = np.asarray(m); f = m == 2; pm = pattern_mask(m) & f; top = []
+    for sel in (pm, f):   # the pattern's own bins first, so its main bin gets the strongest colour
+        u, c = np.unique(b[sel], return_counts=True); top += [int(x) for x in u[np.argsort(-c, kind="stable")] if int(x) not in top]
+    top = top[:5]
+    img = COL[np.clip(m, 0, 2)].copy(); img[m == 1] = [214, 226, 240]
+    for i, v in enumerate(top): img[f & (b == v)] = BIN_COL[i]
+    img[f & ~np.isin(b, top)] = BIN_COL[5]
+    s_ = max(1, px // max(m.shape)); return np.repeat(np.repeat(img, s_, 0), s_, 1), top
+
+
+def hexc(c): return "#%02x%02x%02x" % tuple(int(v) for v in c)
+
+
+def load_files(files, pc):
+    """Tester files -> names, maps, bins (None when the file has pass/fail only), products."""
+    names, maps, bins, prods = [], [], [], []
+    for name, data in files:
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, os.path.basename(name)); open(p, "wb").write(data)
+            for w in read_any(p):
+                apply_good_bins(w, pc.good_bins(w.meta.get("product")))
+                names.append("%s__%s" % (w.meta.get("lot") or os.path.splitext(os.path.basename(name))[0], w.meta.get("wafer") or len(names) + 1))
+                maps.append(w.map); prods.append(w.meta.get("product", ""))
+                bins.append(None if w.meta.get("bin_kind") == "pass_fail" else w.bins)
+    return names, maps, bins, prods
 
 
 def lot_of(name): return name.split("__")[0] if "__" in name else "(no lot)"
@@ -70,15 +104,27 @@ with st.sidebar:
     scope = st.radio("Queue", ["Flagged wafers only", "All wafers"], help="Flagged: called defective, unverified, unknown product or row stripes.")
     st.caption("Keys: A accept, S save correction, J next, K back.")
 
-up = st.file_uploader("Batch of wafer maps (.npz; name arrays LOT__WAFER for the lot view)", type=["npz"])
-if up is not None and ss.get("batch_name") != up.name:
-    z = np.load(io.BytesIO(up.getvalue()), allow_pickle=False); ss.batch_name = up.name; ss.names = list(z.files); ss.maps = [z[k] for k in ss.names]; ss.pop("rows", None)
-elif up is None and "maps" not in ss:
-    if st.button("Load the demo batch (3 WM-811K test lots)"):
-        z = np.load(os.path.join(ROOT, "app", "demo_review.npz"), allow_pickle=False)
-        ss.batch_name = "demo_review.npz"; ss.names = list(z.files); ss.maps = [z[k] for k in ss.names]; ss.pop("rows", None)
-    else:
-        st.info("Upload a batch or load the demo batch."); st.stop()
+PC_PATH = os.environ.get("WT_PRODUCT_CONFIG"); DEMO_PC = os.path.join(ROOT, "app", "demo_product_config.json")
+ups = st.file_uploader("Wafer files: STDF, SEMI E142 XML, CSV, or .npz maps (name arrays LOT__WAFER for the lot view)",
+                       type=["stdf", "std", "xml", "csv", "npz"], accept_multiple_files=True)
+key = tuple(sorted(u.name for u in ups)) if ups else None
+if ups and ss.get("batch_key") != key:
+    try:
+        ss.pc = ProductConfig(PC_PATH or "", os.path.join(ROOT, "models", "final"))
+        ss.names, ss.maps, ss.bins, ss.prods = load_files([(u.name, u.getvalue()) for u in ups], ss.pc)
+    except ValueError as e: st.error("Could not read the files: %s" % e); st.stop()
+    ss.batch_key = key; ss.batch_name = ", ".join(key)[:120]; ss.pop("rows", None)
+elif not ups and "maps" not in ss:
+    d1, d2 = st.columns(2)
+    if d1.button("Load the demo batch (3 WM-811K test lots)"):
+        z = np.load(os.path.join(ROOT, "app", "demo_review.npz"), allow_pickle=False); ss.pc = ProductConfig("", None)
+        ss.batch_name = "demo_review.npz"; ss.names = list(z.files); ss.maps = [z[k] for k in ss.names]; ss.bins = [None] * len(ss.maps)
+        ss.prods = [""] * len(ss.maps); ss.pop("rows", None); st.rerun()
+    if d2.button("Load the demo lots with bin codes (STDF, bins simulated)"):
+        dd = os.path.join(ROOT, "app", "demo_bins"); ss.pc = ProductConfig(DEMO_PC, os.path.join(ROOT, "models", "final"))
+        ss.names, ss.maps, ss.bins, ss.prods = load_files([(f, open(os.path.join(dd, f), "rb").read()) for f in sorted(os.listdir(dd))], ss.pc)
+        ss.batch_name = "demo_bins (STDF)"; ss.pop("rows", None); st.rerun()
+    st.info("Upload files or load a demo batch."); st.stop()
 
 bad = [n for n, m in zip(ss.names, ss.maps) if m.ndim != 2 or not np.isin(np.unique(m), [0, 1, 2]).all()]
 if bad: st.error("Not 2-D maps with values 0/1/2: %s" % ", ".join(bad[:10])); st.stop()
@@ -105,12 +151,26 @@ with tab_q:
     with left:
         st.subheader(r["name"].replace("__", " / "))
         st.caption("Wafer %d of %d in the queue" % (ss.pos + 1, len(queue)))
-        st.image(picture(m), caption="%dx%d dies. Red: failing, blue: passing" % m.shape)
+        b = ss.bins[r["index"]] if ss.get("bins") else None
+        view = st.radio("Colour", ["Pass / fail", "Bins"], horizontal=True, key="view", label_visibility="collapsed") if b is not None else "Pass / fail"
+        if view == "Bins":
+            img, top = bin_picture(m, b); st.image(img)
+            prod = ss.prods[r["index"]]
+            st.markdown(" ".join("<span style='color:%s'>■</span> %s" % (hexc(BIN_COL[i]), ("bin %d %s" % (v, ss.pc.bin_name(prod, v))).strip())
+                                 for i, v in enumerate(top)) + (" <span style='color:%s'>■</span> other" % hexc(BIN_COL[5])), unsafe_allow_html=True)
+        else:
+            st.image(picture(m), caption="%dx%d dies. Red: failing, blue: passing" % m.shape)
     with mid:
         call = r.get("defect_types", r["predicted"])
         st.markdown("**Model call:** %s" % call)
         if r["reason"] != "model": st.warning(r["reason"])
         st.markdown("**Why:**\n" + "\n".join("- " + s for s in explain(features(m))))
+        if b is not None and (m == 2).any():
+            prod = ss.prods[r["index"]]; pb = pattern_bins(m, b, lambda v: ss.pc.bin_name(prod, v))
+            st.markdown("**Bins:** " + pb["sentence"])
+            st.dataframe([{"Bin": ("%d %s" % (x["bin"], x["name"])).strip(), "In pattern": "%d (%.0f%%)" % (x["in_pattern"], 100 * x["share_of_pattern"]),
+                           "Scattered": "-" if x["share_of_scattered"] is None else "%d (%.0f%%)" % (x["scattered"], 100 * x["share_of_scattered"])}
+                          for x in pb["rows"]], hide_index=True, width="stretch")
         Q, _ = tri.defect_types([m])
         if Q is not None:
             st.markdown("**Type scores** (multi-label model)")

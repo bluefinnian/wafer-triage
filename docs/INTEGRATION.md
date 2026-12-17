@@ -17,8 +17,10 @@ server, on the CPU, with no internet connection and no cloud account. Nothing le
 A file can hold one wafer or many (one STDF per lot is normal).
 
 **Out:** for every wafer, a row with lot, wafer, product, tester, time, the call (`none` or the defect types found,
-for example `Edge-Loc + Scratch`), the reason in plain words, the probability of any defect, and the bins the failing
-dies carry. Results are written as CSV and JSON, and optionally as one E142 XML per wafer with the tool's call stored
+for example `Edge-Loc + Scratch`), the reason in plain words, the probability of any defect, the hard and soft bins
+the failing dies carry, and for a flagged wafer one sentence on which bins make up the pattern (`bin_note`, for
+example "The pattern is mostly bin 7 (Continuity): 40 of its 44 failing dies (91%), against 12% of the scattered
+fails elsewhere."). Results are written as CSV and JSON, and optionally as one E142 XML per wafer with the tool's call stored
 as an extra overlay, so map viewers and MES systems that read E142 can show it. Every scored wafer is also added to a
 history database, which the trend alerts and the Trends page read.
 
@@ -94,8 +96,50 @@ All are environment variables and all are optional.
 | `WT_NO_REVIEW` | `1` | `1`: no-reviewer mode (about 1% missed defects, second-stage checker on). `0`: route uncertain wafers to a person |
 | `WT_DB` | `runs/history.sqlite` (`/data/history.sqlite` in Docker) | History database |
 | `WT_GOOD_BINS` | STDF pass flag, else bin 1 | Hard bins counted as passing, for example `1,2` |
+| `WT_PRODUCT_CONFIG` | none | JSON file with per-product settings (next section) |
 | `WT_API_KEY` | none | Key the API asks for |
 | `WT_MAX_UPLOAD_MB` | `200` | Largest upload the API accepts |
+
+## Per-product settings and bin codes
+
+Products differ: which bins count as good, what each bin means, and how many missed defects a product can afford.
+Put these in a JSON file and point `WT_PRODUCT_CONFIG` at it (example: `docs/product_config.example.json`).
+`default` applies to every product; a product's own entry overrides it key by key. A typo in a key is refused at
+start-up rather than ignored.
+
+```json
+{
+  "default": {"good_bins": [1], "sensitivity": "default",
+              "bin_names": {"1": "Pass", "5": "Leakage", "6": "Functional", "7": "Continuity", "8": "Speed"}},
+  "products": {
+    "AUTO-MCU-28":   {"sensitivity": "strict", "alerts": {"ratio": 1.5}},
+    "CONSUMER-PMIC": {"good_bins": [1, 2], "sensitivity": "relaxed", "bin_names": {"2": "Pass (grade B)"}}
+  }
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `good_bins` | Bins counted as passing for this product. Applied after the file is read, so pass/fail follows the product's own bin list |
+| `sensitivity` | How hard the tool looks for defects (table below), or a number (the second-stage checker's threshold) |
+| `bin_names` | Names shown next to bin numbers in results and in the reviewer workspace |
+| `alerts` | Overrides for this product's trend alerts, for example `{"ratio": 1.5}` to alert at 1.5 times the usual rate |
+
+Sensitivity levels, set on WM-811K validation lots and checked on test lots (`models/final/sensitivity.json`):
+
+| Level | Target missed defects | Missed on test lots | Good wafers flagged on test lots |
+|---|---|---|---|
+| `strict` | 0.5% | 0.31% | 8.5% |
+| `default` | 1% | 0.68% | 5.3% |
+| `relaxed` | 2% | 1.75% | 2.9% |
+| `lenient` | 5% | 5.4% | 1.1% |
+
+The product field comes from the STDF MIR part type or the CSV `product` column. E142 files carry no product, so they
+use `default`.
+
+What bins can and cannot tell: the model looks at where dies fail, not at their bins, because no public wafer data
+has bin codes to learn from. Bins are kept through scoring and shown next to the call so an engineer can see
+whether a pattern is one failure mechanism. A model that uses bins needs a fab's own labelled data.
 
 ## Trend alerts
 

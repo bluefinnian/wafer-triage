@@ -1,0 +1,29 @@
+{
+ "about": "Second-stage checker thresholds by target defect-miss rate, set on WM-811K validation lots; test_* are WM-811K test lots.",
+ "levels": {
+  "strict": {
+   "target_miss_rate": 0.005,
+   "checker_threshold": 0.007768809515489251,
+   "test_miss_rate": 0.0031,
+   "test_false_alarm_rate": 0.0854
+  },
+  "default": {
+   "target_miss_rate": 0.01,
+   "checker_threshold": 0.01993434295207833,
+   "test_miss_rate": 0.0068,
+   "test_false_alarm_rate": 0.0534
+  },
+  "relaxed": {
+   "target_miss_rate": 0.02,
+   "checker_threshold": 0.06996893442895262,
+   "test_miss_rate": 0.0175,
+   "test_false_alarm_rate": 0.0285
+  },
+  "lenient": {
+   "target_miss_rate": 0.05,
+   "checker_threshold": 0.3459136603940714,
+   "test_miss_rate": 0.0543,
+   "test_false_alarm_rate": 0.0109
+  }
+ }
+}

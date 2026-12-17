@@ -63,10 +63,12 @@ def groups(rows):
     return g
 
 
-def compute_alerts(rows, cfg=CFG):
+def compute_alerts(rows, cfg=CFG, product_cfg=None):
+    """product_cfg(product) -> settings for that product's own alerts (per-product settings); others use cfg."""
     G = groups(rows); n_tests = max(1, len(G) * len(TYPES)); alerts = []
     for (kind, val), rs in G.items():
-        for a in check_group(_lots(rs), cfg, n_tests): alerts.append(dict(a, group=kind, value=val))
+        c = product_cfg(val) if product_cfg and kind == "product" else cfg
+        for a in check_group(_lots(rs), c, n_tests): alerts.append(dict(a, group=kind, value=val))
     recent = [r for _, ws in _lots(rows)[-cfg["baseline"]:] for r in ws]
     cand = [r for r in recent if (r.get("reason") or "").startswith(("unverified", "row stripes", "grid size never")) or "New pattern" in (r.get("defect_types") or "")]
     return {"alerts": sorted(alerts, key=lambda a: a["p_value"]), "lots_in_history": len(_lots(rows)),

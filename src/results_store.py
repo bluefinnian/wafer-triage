@@ -22,7 +22,8 @@ class Store:
             c.executemany("INSERT INTO wafers (scored_utc,start_time,lot,wafer,product,tester,source,grid,n_die,n_fail,call,defect_types,reason,p_any_defect,novelty,model_version,extra) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                           [(now, r.get("start_time") or now, r.get("lot", ""), r.get("wafer", ""), r.get("product", ""), r.get("tester", ""), r.get("source", ""),
                             r.get("grid", ""), r.get("n_die", 0), r.get("n_fail", 0), r.get("predicted", ""), r.get("defect_types", ""), r.get("reason", ""),
-                            r.get("p_any_defect"), r.get("novelty"), model_version, json.dumps(r.get("bin_summary") or {})) for r in results])
+                            r.get("p_any_defect"), r.get("novelty"), model_version, json.dumps({"bins": r.get("bin_summary") or {}, "soft_bins": r.get("soft_bin_summary") or {},
+                                                                    "sensitivity": r.get("sensitivity", "default"), "bin_note": r.get("bin_note", "")})) for r in results])
 
     def rows(self, since=None):
         with self._c() as c:

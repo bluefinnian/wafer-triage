@@ -46,7 +46,9 @@ async def score(file: UploadFile = File(...), e142: bool = False, x_api_key: str
 def alerts(x_api_key: str | None = Header(default=None)):
     _auth(x_api_key)
     from trends import compute_alerts
-    return compute_alerts(Store(ts.settings()["db"]).rows())
+    from trends import CFG
+    s = ts.settings(); pc = ts.product_config(s)
+    return compute_alerts(Store(s["db"]).rows(), CFG, lambda p: pc.alert_cfg(p, CFG))
 
 
 @app.get("/v1/history")

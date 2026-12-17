@@ -7,9 +7,11 @@ services:
     environment:
       - WT_API_KEY=${WT_API_KEY:-}
       - WT_GOOD_BINS=${WT_GOOD_BINS:-}
+      - WT_PRODUCT_CONFIG=${WT_PRODUCT_CONFIG:-}   # e.g. /data/product_config.json
   dropfolder:
     build: .
     command: ["python", "drop_folder.py", "--in", "/data/in", "--out", "/data/out"]
     volumes: ["./data:/data"]
     environment:
       - WT_GOOD_BINS=${WT_GOOD_BINS:-}
+      - WT_PRODUCT_CONFIG=${WT_PRODUCT_CONFIG:-}   # e.g. /data/product_config.json

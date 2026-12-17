@@ -8,11 +8,13 @@ Settings come from environment variables (all optional):
   WT_MODEL_DIR   model folder (default models/final)          WT_NO_REVIEW  1 = no-reviewer mode (default 1)
   WT_DB          history database (default runs/history.sqlite) WT_GOOD_BINS  e.g. "1,2" = hard bins counted as pass
   WT_PRODUCT_CONFIG  JSON with per-product settings (see product_config.py)"""
-import os, sys, json, csv, hashlib
+import os, sys, json, csv, hashlib, threading
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fab_io import read_any, write_e142
 from results_store import Store
+from product_config import ProductConfig, apply_good_bins
+from bin_pattern import pattern_bins
 
 
 def _engine():
@@ -28,7 +30,7 @@ def _engine():
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELDS = ["lot", "wafer", "product", "tester", "start_time", "source", "grid", "n_die", "n_fail", "predicted", "defect_types", "reason",
-          "p_any_defect", "confidence", "novelty", "route", "bin_summary"]
+          "p_any_defect", "confidence", "novelty", "route", "sensitivity", "bin_note", "bin_summary", "soft_bin_summary"]
 _TRI = {}
 
 
@@ -36,7 +38,16 @@ def settings():
     gb = os.environ.get("WT_GOOD_BINS")
     return {"model_dir": os.environ.get("WT_MODEL_DIR", os.path.join(ROOT, "models", "final")),
             "no_review": os.environ.get("WT_NO_REVIEW", "1") == "1", "db": os.environ.get("WT_DB", os.path.join(ROOT, "runs", "history.sqlite")),
-            "good_bins": {int(b) for b in gb.split(",")} if gb else None}
+            "good_bins": {int(b) for b in gb.split(",")} if gb else None, "product_config": os.environ.get("WT_PRODUCT_CONFIG")}
+
+
+_PC = {}; _LOCK = threading.Lock()
+
+
+def product_config(s=None):
+    s = s or settings(); k = (s.get("product_config"), s["model_dir"])
+    if k not in _PC: _PC[k] = ProductConfig(s.get("product_config") or "", s["model_dir"])
+    return _PC[k]
 
 
 def triage_model(s=None):
@@ -52,24 +63,59 @@ def model_version(s=None):
     return h.hexdigest()[:12]
 
 
-def bin_summary(w):
-    """Which bins the failing dies carry (top 5), so a reviewer can tell e.g. a continuity fail from a functional fail."""
+def bin_summary(w, pc=None):
+    """Which bins the failing dies carry (top 5), so a reviewer can tell e.g. a continuity fail from a functional fail.
+    Keys are bin numbers, with the product's bin name when the product config gives one ("7 Continuity").
+    Empty for pass/fail-only inputs, which carry no bins."""
+    if w.meta.get("bin_kind") == "pass_fail": return {}
     b = w.bins[w.map == 2]
+    if b.size == 0: return {}
+    u, c = np.unique(b, return_counts=True); o = np.argsort(-c)[:5]
+    name = (lambda v: (str(v) + " " + pc.bin_name(w.meta.get("product"), v)).strip()) if pc else str
+    return {name(int(u[i])): int(c[i]) for i in o}
+
+
+def soft_bin_summary(w):
+    sb = getattr(w, "soft_bins", None)
+    if sb is None: return {}
+    b = sb[w.map == 2]
     if b.size == 0: return {}
     u, c = np.unique(b, return_counts=True); o = np.argsort(-c)[:5]
     return {str(int(u[i])): int(c[i]) for i in o}
 
 
+def _triage_by_product(tri, wafers, pc):
+    """Score wafers, using each product's checker threshold (its sensitivity) where the config sets one."""
+    rows = [None] * len(wafers); groups = {}
+    for i, w in enumerate(wafers): groups.setdefault(pc.checker_threshold(w.meta.get("product")), []).append(i)
+    with _LOCK:
+        own = getattr(tri, "checker_threshold", None)
+        try:
+            for thr, idx in groups.items():
+                if thr is not None and own is None: raise ValueError("a sensitivity setting needs no-reviewer mode with the checker")
+                tri.checker_threshold = own if thr is None else thr
+                got, _ = tri.triage([wafers[i].map for i in idx])
+                for r in got: r["index"] = idx[r["index"]]; rows[r["index"]] = r
+        finally:
+            if own is not None: tri.checker_threshold = own
+    return rows
+
+
 def score_wafers(wafers, s=None, store=True):
-    s = s or settings(); tri = triage_model(s)
+    s = s or settings(); tri = triage_model(s); pc = product_config(s)
     if not wafers: return []
-    rows, _ = tri.triage([w.map for w in wafers]); rows = sorted(rows, key=lambda r: r["index"])
+    for w in wafers: apply_good_bins(w, pc.good_bins(w.meta.get("product")))
+    rows = _triage_by_product(tri, wafers, pc)
     out = []
     for w, r in zip(wafers, rows):
         m = w.map; res = {k: w.meta.get(k, "") for k in ["lot", "wafer", "product", "tester", "start_time", "source"]}
-        res.update(grid="%dx%d" % m.shape, n_die=int((m > 0).sum()), n_fail=int((m == 2).sum()), bin_summary=bin_summary(w))
+        res.update(grid="%dx%d" % m.shape, n_die=int((m > 0).sum()), n_fail=int((m == 2).sum()), bin_summary=bin_summary(w, pc),
+                   soft_bin_summary=soft_bin_summary(w), sensitivity=pc.get(w.meta.get("product")).get("sensitivity", "default"))
         res.update({k: r.get(k) for k in ["predicted", "defect_types", "reason", "p_any_defect", "confidence", "novelty", "route"]})
         if res["defect_types"] is None: res["defect_types"] = res["predicted"]
+        res["bin_note"] = ""
+        if res["predicted"] not in ("none", "clean") and w.meta.get("bin_kind") != "pass_fail":
+            prod = w.meta.get("product"); res["bin_note"] = pattern_bins(m, w.bins, lambda b: pc.bin_name(prod, b))["sentence"]
         out.append(res)
     if store and s["db"]: Store(s["db"]).add(out, model_version(s))
     return out
@@ -88,7 +134,7 @@ def write_results(results, out_dir, stem, wafers=None, e142=False):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, stem + ".csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS); w.writeheader()
-        for r in results: w.writerow({k: (json.dumps(r[k]) if k == "bin_summary" else r.get(k)) for k in FIELDS})
+        for r in results: w.writerow({k: (json.dumps(r.get(k) or {}) if k.endswith("bin_summary") else r.get(k)) for k in FIELDS})
     json.dump(results, open(os.path.join(out_dir, stem + ".json"), "w"), indent=1, default=float)
     if e142 and wafers:
         for wf, r in zip(wafers, results):
