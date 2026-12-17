@@ -32,6 +32,11 @@ st.title("Wafer map triage")
 no_review = st.toggle("No reviewers (every map gets an automatic label)", value=True)
 tri = load(no_review)
 nr = tri.calib["no_review"]
+if getattr(tri, "ml", None) is not None:
+    mlc = tri.calib["multilabel"]
+    st.caption("The defect_types column lists every defect type found on a wafer, so overlapping signatures such as Scratch + Edge-Loc are named together "
+               "(multi-label model trained on WM-811K and MixedWM38: on held-out MixedWM38 maps, %.1f%% of wafers get exactly the right set of types)."
+               % (100 * mlc["mixedwm38_test_exact_match"]))
 if no_review:
     if getattr(tri, "checker", None) is not None:
         ck = nr["checker"]

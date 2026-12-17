@@ -5,3 +5,4 @@ data/*.pkl
 __pycache__/
 *.log
 data/native/
+data/mixedwm38/

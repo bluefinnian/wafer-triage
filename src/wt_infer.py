@@ -55,6 +55,13 @@ class Triage:
         self.model = self.members[0]   # embedding for the novelty gate comes from the first member
         self.no_review = no_review
         self.defect_threshold = float(c["no_review"]["defect_threshold"]) if no_review else None
+        # multi-label model (optional): every defect type present on a wafer, for overlapping signatures
+        self.ml = None
+        if "multilabel" in c:
+            from ml_data import resize as resize_ml
+            mc = c["multilabel"]; self.ml = Classifier(n_classes=8)
+            self.ml.load_state_dict(torch.load(os.path.join(model_dir, mc["file"]), weights_only=True)); self.ml.eval()
+            self.ml_thr = np.array([mc["thresholds"][k] for k in CLASSES[1:]]); self._resize_ml = resize_ml
         self.checker = None
         if no_review and "checker" in c["no_review"]:
             # second-stage checker (sklearn gradient boosting). It is a pickle, so it is loaded only if its hash
@@ -83,15 +90,30 @@ class Triage:
         nov = self.nn.kneighbors((E - self.mu) / self.sd)[0].mean(1)
         return P, nov
 
+    def defect_types(self, raw_maps):
+        """Per-type probabilities from the multi-label model (None if not installed) and the types over threshold."""
+        if self.ml is None: return None, None
+        x = to_tensor(np.stack([self._resize_ml(np.asarray(m)) for m in raw_maps]))
+        with torch.no_grad(): Q = torch.sigmoid(torch.cat([self.ml(x[i:i + 1024]) for i in range(0, len(x), 1024)])).numpy()
+        return Q, Q >= self.ml_thr
+
+    @staticmethod
+    def _types(Q, over, i):
+        if Q is None: return None
+        return [CLASSES[1 + j] for j in np.argsort(-Q[i]) if over[i, j]]
+
     def triage(self, raw_maps):
         m32 = np.stack([resize32(m) for m in raw_maps])
         P, nov = self.score(m32); pred = P.argmax(1); conf = P.max(1)
+        Q, over = self.defect_types(raw_maps)
         if self.no_review:
-            return self._triage_no_review(raw_maps, m32, P, nov)
+            return self._triage_no_review(raw_maps, m32, P, nov, Q, over)
         rows = []
         for i, m in enumerate(raw_maps):
             r = {"index": i, "predicted": CLASSES[pred[i]], "confidence": float(conf[i]), "p_any_defect": float(1 - P[i, 0]),
                  "novelty": float(nov[i]), "needs_human": float(1 - conf[i])}
+            t = self._types(Q, over, i)
+            if t is not None: r["defect_types"] = " + ".join(t) if t else "none"
             if not (np.asarray(m) == 2).any():
                 r.update(route="auto", reason="clean: no failing dies", predicted="clean", needs_human=0.0)
             elif row_stripe_gap(m) >= STRIPE_GAP:
@@ -107,7 +129,7 @@ class Triage:
             rows.append(r)
         return sorted(rows, key=lambda r: (r["route"] != "human", -r["needs_human"])), m32
 
-    def _triage_no_review(self, raw_maps, m32, P, nov):
+    def _triage_no_review(self, raw_maps, m32, P, nov, Q=None, over=None):
         p_def = 1 - P[:, 0]
         if self.checker is not None:
             from wt_shape import features
@@ -121,6 +143,11 @@ class Triage:
             c = int(pred[i])
             r = {"index": i, "route": "auto", "predicted": CLASSES[c], "confidence": float(P[i, c]),
                  "p_any_defect": float(p_def[i]), "novelty": float(nov[i]), "needs_human": 0.0, "reason": "model"}
+            t = self._types(Q, over, i)
+            if t is not None:
+                # the checker decides defect or none; the multi-label model names every type present
+                r["defect_types"] = (" + ".join(t) if t else CLASSES[c]) if c > 0 else "none"
+                if c > 0 and len(t) > 1: r["predicted"] = r["defect_types"]
             if not (np.asarray(m) == 2).any():
                 r.update(predicted="clean", reason="clean: no failing dies")
             elif row_stripe_gap(m) >= STRIPE_GAP:

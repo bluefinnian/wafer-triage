@@ -1,0 +1,198 @@
+{
+ "ml_mwm": {
+  "thresholds": {
+   "Center": 0.15,
+   "Donut": 0.05,
+   "Edge-Loc": 0.45,
+   "Edge-Ring": 0.9,
+   "Loc": 0.525,
+   "Near-full": 0.85,
+   "Random": 0.8,
+   "Scratch": 0.425
+  },
+  "mwm": {
+   "label_f1": {
+    "Center": 0.999,
+    "Donut": 1.0,
+    "Edge-Loc": 0.991,
+    "Edge-Ring": 0.995,
+    "Loc": 0.99,
+    "Near-full": 0.974,
+    "Random": 0.992,
+    "Scratch": 0.983
+   },
+   "mean_label_f1": 0.9904141589131463,
+   "mean_label_f1_ci": [
+    0.981,
+    0.995
+   ],
+   "exact_match": 0.9660350375402217,
+   "exact_match_by_n_defects": {
+    "0": 1.0,
+    "1": 0.98,
+    "2": 0.968,
+    "3": 0.958,
+    "4": 0.958
+   },
+   "n_maps_by_n_defects": {
+    "0": 57,
+    "1": 1037,
+    "2": 1950,
+    "3": 1950,
+    "4": 600
+   },
+   "missed_any_defect_type": 0.022394798627415568,
+   "called_clean_but_defective": 0.0012513407222023596,
+   "extra_type_called": 0.015731140507686807,
+   "pairs": {
+    "Scratch+Edge-Loc": {
+     "maps": 1050,
+     "both_found": 0.969,
+     "exact": 0.964
+    },
+    "Scratch+Loc": {
+     "maps": 1350,
+     "both_found": 0.957,
+     "exact": 0.95
+    },
+    "Scratch+Center": {
+     "maps": 1050,
+     "both_found": 0.985,
+     "exact": 0.97
+    },
+    "Edge-Ring+Loc": {
+     "maps": 900,
+     "both_found": 0.968,
+     "exact": 0.94
+    },
+    "Donut+Scratch": {
+     "maps": 900,
+     "both_found": 0.988,
+     "exact": 0.967
+    },
+    "Edge-Loc+Loc": {
+     "maps": 900,
+     "both_found": 0.983,
+     "exact": 0.956
+    }
+   }
+  },
+  "wm811k": {
+   "macro_f1_9class": 0.3103548286503097,
+   "macro_f1_ci": [
+    0.276,
+    0.335
+   ],
+   "recall": {
+    "none": 0.453,
+    "Center": 0.002,
+    "Donut": 0.41,
+    "Edge-Loc": 0.279,
+    "Edge-Ring": 0.751,
+    "Loc": 0.069,
+    "Near-full": 0.545,
+    "Random": 0.269,
+    "Scratch": 0.006
+   },
+   "maps_with_2plus_types_called": 1848
+  }
+ },
+ "ml_joint": {
+  "thresholds": {
+   "Center": 0.75,
+   "Donut": 0.825,
+   "Edge-Loc": 0.6,
+   "Edge-Ring": 0.575,
+   "Loc": 0.625,
+   "Near-full": 0.65,
+   "Random": 0.875,
+   "Scratch": 0.8
+  },
+  "mwm": {
+   "label_f1": {
+    "Center": 1.0,
+    "Donut": 1.0,
+    "Edge-Loc": 0.984,
+    "Edge-Ring": 0.993,
+    "Loc": 0.984,
+    "Near-full": 0.976,
+    "Random": 0.961,
+    "Scratch": 0.978
+   },
+   "mean_label_f1": 0.984539428756392,
+   "mean_label_f1_ci": [
+    0.976,
+    0.99
+   ],
+   "exact_match": 0.9490525563103325,
+   "exact_match_by_n_defects": {
+    "0": 1.0,
+    "1": 0.973,
+    "2": 0.967,
+    "3": 0.927,
+    "4": 0.917
+   },
+   "n_maps_by_n_defects": {
+    "0": 57,
+    "1": 1037,
+    "2": 1950,
+    "3": 1950,
+    "4": 600
+   },
+   "missed_any_defect_type": 0.039732707242188914,
+   "called_clean_but_defective": 0.0023239184840900965,
+   "extra_type_called": 0.014479799785484448,
+   "pairs": {
+    "Scratch+Edge-Loc": {
+     "maps": 1050,
+     "both_found": 0.942,
+     "exact": 0.928
+    },
+    "Scratch+Loc": {
+     "maps": 1350,
+     "both_found": 0.919,
+     "exact": 0.905
+    },
+    "Scratch+Center": {
+     "maps": 1050,
+     "both_found": 0.969,
+     "exact": 0.947
+    },
+    "Edge-Ring+Loc": {
+     "maps": 900,
+     "both_found": 0.959,
+     "exact": 0.922
+    },
+    "Donut+Scratch": {
+     "maps": 900,
+     "both_found": 0.959,
+     "exact": 0.928
+    },
+    "Edge-Loc+Loc": {
+     "maps": 900,
+     "both_found": 0.966,
+     "exact": 0.926
+    }
+   }
+  },
+  "wm811k": {
+   "macro_f1_9class": 0.8177751203906914,
+   "macro_f1_ci": [
+    0.788,
+    0.837
+   ],
+   "recall": {
+    "none": 0.994,
+    "Center": 0.873,
+    "Donut": 0.663,
+    "Edge-Loc": 0.728,
+    "Edge-Ring": 0.939,
+    "Loc": 0.492,
+    "Near-full": 0.864,
+    "Random": 0.892,
+    "Scratch": 0.514
+   },
+   "maps_with_2plus_types_called": 178
+  }
+ }
+}
