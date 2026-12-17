@@ -22,10 +22,10 @@ fig.tight_layout(); fig.savefig(os.path.join(R, "confusion_matrix.png"), dpi=150
 D = WaferData(); rng = np.random.default_rng(3); cmap = ListedColormap(["#f2f2f2", "#7fa7d9", "#c0392b"])
 meta = np.load(os.path.join(R, "..", "data", "all_meta.npz")); h, w = meta["height"], meta["width"]
 nc = json.load(open(os.path.join(R, "novel", "novel_clusters.json")))["clusters"]
-show = [(10, "N10: row stripes on a labelled product (40x40). Model says Random, 1.00"),
+show = [(10, "N10: period-4 row stripes, 40x40 product. Model says Random"),
         (0, "N0: product 58x52, never labelled. Model says Edge-Ring, 1.00"),
         (3, "N3: product 55x51, never labelled. Model says Edge-Ring, 0.99"),
-        (5, "N5: product 68x64, never labelled. near-identical maps across lots. Model says Edge-Ring, 1.00"),
+        (5, "N5: product 68x64, never labelled, empty rows are storage. Model says Edge-Ring, 1.00"),
         (4, "N4: product 68x65, never labelled. Model says Edge-Ring, 0.99")]
 fig, ax = plt.subplots(len(show), 8, figsize=(10, 7.2))
 for r, (k, title) in enumerate(show):

@@ -1,0 +1,12 @@
+{
+ "part": "labelled",
+ "maps": 172950,
+ "fired": 3,
+ "fired_by_label": {
+  "Random": 1,
+  "none": 2
+ },
+ "fired_by_grid": {
+  "41x45": 3
+ }
+}

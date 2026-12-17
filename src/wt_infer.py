@@ -1,11 +1,12 @@
 """Inference used by the triage app and the throughput benchmark: raw map -> 32x32 -> calibrated probabilities,
 plus the routing rules. Routing, in order:
   1. no failing dies at all            -> auto, "clean"   (the model never saw clean wafers; see summary)
-  2. grid size never seen in labels    -> human, "unknown product"
-  3. novelty above gate threshold      -> human, "unlike any labelled map"
-  4. calibrated confidence < threshold -> human, "low confidence"
-  5. otherwise                         -> auto
-needs_human = 1 - calibrated confidence (1.0 for rules 2 and 3); the batch is returned sorted by route
+  2. period-4 row stripes             -> human, "row stripes" (found on the 40x40 product, never labelled; see reports/native)
+  3. grid size never seen in labels    -> human, "unknown product"
+  4. novelty above gate threshold      -> human, "unlike any labelled map"
+  5. calibrated confidence < threshold -> human, "low confidence"
+  6. otherwise                         -> auto
+needs_human = 1 - calibrated confidence (1.0 for rules 2, 3 and 4); the batch is returned sorted by route
 (human first) and then by needs_human, highest first."""
 import json, os
 import numpy as np
@@ -23,6 +24,22 @@ def resize32(m):
     ri = np.minimum((np.arange(S) + 0.5) * h / S, h - 1).astype(int)
     ci = np.minimum((np.arange(S) + 0.5) * w / S, w - 1).astype(int)
     return m[np.ix_(ri, ci)].astype(np.uint8)
+
+
+STRIPE_GAP = 0.4
+
+
+def row_stripe_gap(m):
+    """Largest gap in failing share between rows (y+phase) % 4 in {0,1} and the other rows, over the 4 phases.
+    Striped maps of the 40x40 product score 0.5-0.9; other maps of that product almost all score under 0.2."""
+    m = np.asarray(m); w = (m > 0).sum(1); f = (m == 2).sum(1); r = np.flatnonzero(w > 0)
+    if len(r) < 8: return 0.0
+    fr = f[r] / w[r]; best = 0.0
+    for ph in range(4):
+        a = ((r + ph) % 4) < 2
+        if a.all() or (~a).all(): continue
+        best = max(best, float(fr[a].mean() - fr[~a].mean()))
+    return best
 
 
 class Triage:
@@ -57,6 +74,8 @@ class Triage:
                  "novelty": float(nov[i]), "needs_human": float(1 - conf[i])}
             if not (np.asarray(m) == 2).any():
                 r.update(route="auto", reason="clean: no failing dies", predicted="clean", needs_human=0.0)
+            elif row_stripe_gap(m) >= STRIPE_GAP:
+                r.update(route="human", reason="row stripes: 2 rows fail, 2 pass (pattern not in the label set)", needs_human=1.0)
             elif tuple(np.asarray(m).shape) not in self.known:
                 r.update(route="human", reason="unknown product (grid size never labelled)", needs_human=1.0)
             elif nov[i] > self.nov_thr:

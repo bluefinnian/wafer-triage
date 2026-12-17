@@ -1,0 +1,155 @@
+{
+ "N10": {
+  "maps": 305,
+  "grid": [
+   40,
+   40
+  ],
+  "product_maps": 5224,
+  "product_labelled": 242,
+  "cluster_mean_empty_rows_inside_wafer": 0.0,
+  "cluster_rows_inside": 40.501639344262294,
+  "product_mean_empty_rows_inside_wafer": 0.0,
+  "product_share_maps_with_empty_rows": 0.0,
+  "cluster_mean_rows_90pct_failing": 17.668852459016392,
+  "cluster_rows_with_dies": 40.501639344262294,
+  "product_mean_rows_90pct_failing": 7.2075,
+  "distinct_maps_in_cluster": 304
+ },
+ "N0": {
+  "maps": 444,
+  "grid": [
+   58,
+   52
+  ],
+  "product_maps": 1281,
+  "product_labelled": 0,
+  "cluster_mean_empty_rows_inside_wafer": 20.283783783783782,
+  "cluster_rows_inside": 60.054054054054056,
+  "product_mean_empty_rows_inside_wafer": 18.0,
+  "product_share_maps_with_empty_rows": 1.0,
+  "cluster_mean_rows_90pct_failing": 0.40765765765765766,
+  "cluster_rows_with_dies": 39.770270270270274,
+  "product_mean_rows_90pct_failing": 0.3375,
+  "distinct_maps_in_cluster": 443
+ },
+ "N1": {
+  "maps": 56,
+  "grid": [
+   47,
+   43
+  ],
+  "product_maps": 326,
+  "product_labelled": 5,
+  "cluster_mean_empty_rows_inside_wafer": 8.071428571428571,
+  "cluster_rows_inside": 49.017857142857146,
+  "product_mean_empty_rows_inside_wafer": 3.2024539877300615,
+  "product_share_maps_with_empty_rows": 0.5337423312883436,
+  "cluster_mean_rows_90pct_failing": 9.5,
+  "cluster_rows_with_dies": 40.94642857142857,
+  "product_mean_rows_90pct_failing": 5.368098159509202,
+  "distinct_maps_in_cluster": 53
+ },
+ "N2": {
+  "maps": 46,
+  "grid": [
+   119,
+   116
+  ],
+  "product_maps": 174,
+  "product_labelled": 0,
+  "cluster_mean_empty_rows_inside_wafer": 47.0,
+  "cluster_rows_inside": 119.0,
+  "product_mean_empty_rows_inside_wafer": 47.0,
+  "product_share_maps_with_empty_rows": 1.0,
+  "cluster_mean_rows_90pct_failing": 56.108695652173914,
+  "cluster_rows_with_dies": 72.0,
+  "product_mean_rows_90pct_failing": 56.10919540229885,
+  "distinct_maps_in_cluster": 46
+ },
+ "N3": {
+  "maps": 210,
+  "grid": [
+   55,
+   51
+  ],
+  "product_maps": 612,
+  "product_labelled": 0,
+  "cluster_mean_empty_rows_inside_wafer": 22.14761904761905,
+  "cluster_rows_inside": 56.904761904761905,
+  "product_mean_empty_rows_inside_wafer": 21.0,
+  "product_share_maps_with_empty_rows": 1.0,
+  "cluster_mean_rows_90pct_failing": 3.1666666666666665,
+  "cluster_rows_with_dies": 34.75714285714286,
+  "product_mean_rows_90pct_failing": 1.9,
+  "distinct_maps_in_cluster": 206
+ },
+ "N4": {
+  "maps": 94,
+  "grid": [
+   68,
+   65
+  ],
+  "product_maps": 313,
+  "product_labelled": 0,
+  "cluster_mean_empty_rows_inside_wafer": 2.2872340425531914,
+  "cluster_rows_inside": 67.04255319148936,
+  "product_mean_empty_rows_inside_wafer": 2.0,
+  "product_share_maps_with_empty_rows": 1.0,
+  "cluster_mean_rows_90pct_failing": 13.5,
+  "cluster_rows_with_dies": 64.75531914893617,
+  "product_mean_rows_90pct_failing": 14.466453674121405,
+  "distinct_maps_in_cluster": 94
+ },
+ "N5": {
+  "maps": 97,
+  "grid": [
+   68,
+   64
+  ],
+  "product_maps": 342,
+  "product_labelled": 0,
+  "cluster_mean_empty_rows_inside_wafer": 13.876288659793815,
+  "cluster_rows_inside": 68.0,
+  "product_mean_empty_rows_inside_wafer": 14.0,
+  "product_share_maps_with_empty_rows": 1.0,
+  "cluster_mean_rows_90pct_failing": 0.4020618556701031,
+  "cluster_rows_with_dies": 54.123711340206185,
+  "product_mean_rows_90pct_failing": 0.5233918128654971,
+  "distinct_maps_in_cluster": 97
+ },
+ "N6": {
+  "maps": 335,
+  "grid": [
+   122,
+   102
+  ],
+  "product_maps": 1227,
+  "product_labelled": 1,
+  "cluster_mean_empty_rows_inside_wafer": 0.0,
+  "cluster_rows_inside": 121.97611940298508,
+  "product_mean_empty_rows_inside_wafer": 0.0,
+  "product_share_maps_with_empty_rows": 0.0,
+  "cluster_mean_rows_90pct_failing": 85.65074626865672,
+  "cluster_rows_with_dies": 121.97611940298508,
+  "product_mean_rows_90pct_failing": 84.615,
+  "distinct_maps_in_cluster": 335
+ },
+ "N9": {
+  "maps": 53,
+  "grid": [
+   132,
+   136
+  ],
+  "product_maps": 177,
+  "product_labelled": 0,
+  "cluster_mean_empty_rows_inside_wafer": 0.0,
+  "cluster_rows_inside": 124.9245283018868,
+  "product_mean_empty_rows_inside_wafer": 0.0,
+  "product_share_maps_with_empty_rows": 0.0,
+  "cluster_mean_rows_90pct_failing": 0.4528301886792453,
+  "cluster_rows_with_dies": 124.9245283018868,
+  "product_mean_rows_90pct_failing": 0.04519774011299435,
+  "distinct_maps_in_cluster": 53
+ }
+}
