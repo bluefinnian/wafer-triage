@@ -55,7 +55,9 @@ pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
 
-`app/requirements.txt` is a slimmer, CPU-only set for server hosting. Without PyTorch installed, the app falls back to `src/wt_infer_np.py`, a NumPy copy of the same model (`src/export_numpy.py` writes its weights; `src/check_numpy_twin.py` checks it matches). The no-reviewer checker runs there too, from `models/final/checker_np.npz` (`src/export_checker_numpy.py`) with scipy-free shape features in `src/wt_shape_np.py`, and so does the multi-label model that names every defect type on a wafer (`multilabel_np.npz`). The hosted demo uses that copy to run in the browser.
+`app/requirements.txt` is a slimmer, CPU-only set for server hosting. Without PyTorch installed, the app falls back to `src/wt_infer_np.py`, a NumPy copy of the same model (`src/export_numpy.py` writes its weights; `src/check_numpy_twin.py` checks it matches). The no-reviewer checker runs there too, from `models/final/checker_np.npz` (`src/export_checker_numpy.py`) with scipy-free shape features in `src/wt_shape_np.py`, and so does the multi-label model that names every defect type on a wafer (`multilabel_np.npz`). The hosted demo uses that copy to run in the browser, including the Reviewer workspace page (there, corrections are kept only as a CSV download).
+
+The public repo's `similar_bank.npz` and `app/demo_review.npz` hold WM-811K maps only. `src/build_review_assets.py` also adds MixedWM38 maps; those are left out here because the re-upload we used is labelled CC BY 4.0 by its uploader while the original publisher only says "Data files © Original Authors", so redistributing the maps is not clearly allowed.
 
 Upload a `.npz` with one 2-D array per wafer map (0 = off-wafer, 1 = good die, 2 = failing die; any size).
 It is read with `allow_pickle=False`. A 200-map demo batch from held-out test lots is built in.

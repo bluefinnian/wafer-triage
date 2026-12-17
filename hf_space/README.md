@@ -19,6 +19,9 @@ and route for every map (largest confidence difference about 1e-6, `src/check_nu
 (gradient boosting on CNN scores plus full-resolution shape features) also runs as a NumPy export and lands on the same side
 of its threshold for every demo map.
 
+The **Reviewer workspace** page (sidebar) walks through flagged wafers with reasons, similar confirmed wafers and a lot view.
+In the browser, saved reviews last only while the tab is open; download them as CSV from the Corrections log tab.
+
 Code, evaluation and the two-page summary: https://github.com/bluefinnian/wafer-triage
 
 This Space is built from that repo by `.github/workflows/deploy_hf_space.yml`; edit there, not here.

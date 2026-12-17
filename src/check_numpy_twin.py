@@ -38,5 +38,14 @@ Qa, _ = wt_infer.Triage(md).defect_types(maps); Qb, _ = wt_infer_np.Triage(md).d
 if Qa is not None:
     out["multilabel"] = {"max_abs_prob_diff": float(np.abs(Qa - Qb).max()),
                          "maps_with_2plus_types": int(((Qa >= wt_infer.Triage(md).ml_thr).sum(1) >= 2).sum())}
+ta, tb = wt_infer.Triage(md), wt_infer_np.Triage(md)
+if ta.bank is not None:
+    same_sim = same_exp = 0
+    for m in maps:
+        sa, sb = ta.similar(m), tb.similar(m)
+        same_sim += [x["labels"] for x in sa] == [x["labels"] for x in sb] and all(np.array_equal(x["map"], y["map"]) for x, y in zip(sa, sb))
+        same_exp += wt_shape.explain(wt_shape.features(m)) == wt_shape_np.explain(wt_shape_np.features(m))
+    out["reviewer"] = {"same_similar_wafers": int(same_sim), "same_explanations": int(same_exp)}
+    ok &= same_sim == same_exp == len(maps)
 print(json.dumps(out, indent=1))
 sys.exit(0 if ok else 1)

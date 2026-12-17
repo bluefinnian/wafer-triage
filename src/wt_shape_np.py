@@ -74,6 +74,26 @@ def features(m):
     return np.array([out[k] for k in NAMES], np.float32)
 
 
+def explain(f):
+    """Plain-language reasons from a features() vector, for the reviewer workspace."""
+    v = dict(zip(NAMES, f)); out = []
+    if v["n_fail"] == 0: return ["no failing dies"]
+    if v["fail_frac"] >= 0.5: out.append("%.0f%% of dies fail" % (100 * v["fail_frac"]))
+    if v["longest_line_rel"] >= 0.25 and v["line_elong"] >= 4:
+        out.append("a line of failing dies across %.0f%% of the wafer diameter (scratch-like)" % (100 * v["longest_line_rel"]))
+    if v["largest_frac_of_wafer"] >= 0.01:
+        where = "centre" if v["largest_r"] < 0.3 else ("edge" if v["largest_r"] > 0.75 else "mid-radius")
+        out.append("a cluster of %d failing dies near the %s" % (round(v["largest_frac_of_wafer"] * v["n_die"]), where))
+    if v["second_frac_of_fails"] * v["n_fail"] >= max(8, 0.005 * v["n_die"]):
+        out.append("a second cluster of %d failing dies" % round(v["second_frac_of_fails"] * v["n_fail"]))
+    if v["sector_max_outer"] >= 0.35: out.append("edge failures bunched on one side (%.0f%% in one eighth of the rim)" % (100 * v["sector_max_outer"]))
+    elif v["outer_share"] >= 0.6: out.append("failures spread all round the rim (ring-like)")
+    if v["center_share"] >= 0.4: out.append("%.0f%% of failures in the centre" % (100 * v["center_share"]))
+    if v["neigh2_excess"] >= 0.15: out.append("failing dies clump together more than chance would give")
+    if not out: out.append("%d scattered failing dies (%.1f%%) with no clear shape" % (v["n_fail"], 100 * v["fail_frac"]))
+    return out
+
+
 class Checker:
     """predict_proba(X)[:, 1] of the exported HistGradientBoostingClassifier (binary, numeric splits)."""
     def __init__(self, path):

@@ -71,6 +71,11 @@ class Triage:
         if "multilabel" in c:   # multi-label model (optional): every defect type present on a wafer
             mc = c["multilabel"]; self.ml = dict(np.load(os.path.join(model_dir, np_weights_name(mc["file"]))))
             self.ml_thr = np.array([mc["thresholds"][k] for k in CLASSES[1:]])
+        self.bank = None
+        bp = os.path.join(model_dir, "similar_bank.npz")
+        if self.ml is not None and os.path.exists(bp):
+            b = np.load(bp, allow_pickle=False); self.bank = {k: b[k] for k in b.files}
+            self.bank_sq = (self.bank["E"].astype(np.float64) ** 2).sum(1)
         self.checker = None
         if no_review and "checker" in c["no_review"] and os.path.exists(os.path.join(model_dir, "checker_np.npz")):
             from wt_shape_np import Checker   # NumPy export of checker.pkl (export_checker_numpy.py)
@@ -112,6 +117,17 @@ class Triage:
         Q = np.concatenate([self.embed(x[i:i + bs], self.ml) @ self.ml["head_w"].T + self.ml["head_b"] for i in range(0, len(x), bs)])
         Q = 1 / (1 + np.exp(-Q))
         return Q, Q >= self.ml_thr
+
+    def similar(self, raw_map, k=6):
+        """Same as wt_infer.Triage.similar: the k most similar reference wafers (brute-force Euclidean kNN)."""
+        if self.bank is None: return []
+        x = to_array(resize_ml(raw_map)[None])
+        e = self.embed(x, self.ml).astype(np.float64)
+        d2 = np.maximum(self.bank_sq - 2 * self.bank["E"].astype(np.float64) @ e[0] + (e[0] ** 2).sum(), 0)
+        I = np.argsort(d2, kind="stable")[:k]
+        L = self.bank["labels"]
+        return [{"map": self.bank["X"][j], "labels": [str(L[t]) for t in np.flatnonzero(self.bank["Y"][j])] or ["none"],
+                 "source": str(self.bank["source"][j]), "distance": float(np.sqrt(d2[j]))} for j in I]
 
     @staticmethod
     def _types(Q, over, i):

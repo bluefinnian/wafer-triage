@@ -62,6 +62,11 @@ class Triage:
             mc = c["multilabel"]; self.ml = Classifier(n_classes=8)
             self.ml.load_state_dict(torch.load(os.path.join(model_dir, mc["file"]), weights_only=True)); self.ml.eval()
             self.ml_thr = np.array([mc["thresholds"][k] for k in CLASSES[1:]]); self._resize_ml = resize_ml
+        self.bank = None
+        bp = os.path.join(model_dir, "similar_bank.npz")
+        if self.ml is not None and os.path.exists(bp):
+            b = np.load(bp, allow_pickle=False); self.bank = {k: b[k] for k in b.files}
+            self.bank_nn = NearestNeighbors(n_neighbors=6).fit(self.bank["E"])
         self.checker = None
         if no_review and "checker" in c["no_review"]:
             # second-stage checker (sklearn gradient boosting). It is a pickle, so it is loaded only if its hash
@@ -96,6 +101,16 @@ class Triage:
         x = to_tensor(np.stack([self._resize_ml(np.asarray(m)) for m in raw_maps]))
         with torch.no_grad(): Q = torch.sigmoid(torch.cat([self.ml(x[i:i + 1024]) for i in range(0, len(x), 1024)])).numpy()
         return Q, Q >= self.ml_thr
+
+    def similar(self, raw_map, k=6):
+        """The k most similar reference wafers with confirmed labels (multi-label model embedding)."""
+        if self.bank is None: return []
+        x = to_tensor(self._resize_ml(np.asarray(raw_map))[None])
+        with torch.no_grad(): e = self.ml.embed(x).numpy()
+        d, I = self.bank_nn.kneighbors(e, n_neighbors=k)
+        L = self.bank["labels"]
+        return [{"map": self.bank["X"][j], "labels": [str(L[t]) for t in np.flatnonzero(self.bank["Y"][j])] or ["none"],
+                 "source": str(self.bank["source"][j]), "distance": float(dd)} for dd, j in zip(d[0], I[0])]
 
     @staticmethod
     def _types(Q, over, i):
