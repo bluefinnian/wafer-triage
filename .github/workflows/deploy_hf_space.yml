@@ -1,6 +1,6 @@
 # Builds the demo app into a Hugging Face Space (Docker + Streamlit) and uploads it.
 # Needs repository secret HF_TOKEN (a Hugging Face write token) and repository variable
-# HF_SPACE (e.g. your-hf-username/wafer-triage). The Space is created on the first run.
+# HF_SPACE (defaults to fjkelly12/wafer-triage). The Space is created on the first run.
 name: Deploy demo to Hugging Face Spaces
 on:
   push:
@@ -27,7 +27,7 @@ jobs:
       - name: Upload to the Space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_SPACE: ${{ vars.HF_SPACE }}
+          HF_SPACE: ${{ vars.HF_SPACE || 'fjkelly12/wafer-triage' }}
         run: |
           test -n "$HF_TOKEN" || { echo "Add repository secret HF_TOKEN"; exit 1; }
           test -n "$HF_SPACE" || { echo "Add repository variable HF_SPACE"; exit 1; }
