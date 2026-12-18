@@ -45,6 +45,19 @@
   "input": "52x52 nearest-neighbour resize of the native map",
   "trained_on": "WM-811K train lots + MixedWM38 train groups (near-duplicates grouped)",
   "thresholds": {
+   "Center": 0.675,
+   "Donut": 0.675,
+   "Edge-Loc": 0.6,
+   "Edge-Ring": 0.5,
+   "Loc": 0.575,
+   "Near-full": 0.85,
+   "Random": 0.725,
+   "Scratch": 0.6
+  },
+  "mixedwm38_test_mean_label_f1": 0.9816606631643253,
+  "mixedwm38_test_exact_match": 0.9504826599928495,
+  "wm811k_test_macro_f1_9class": 0.8392736337361286,
+  "single_model_thresholds": {
    "Center": 0.75,
    "Donut": 0.825,
    "Edge-Loc": 0.6,
@@ -54,9 +67,16 @@
    "Random": 0.875,
    "Scratch": 0.8
   },
-  "mixedwm38_test_mean_label_f1": 0.984539428756392,
-  "mixedwm38_test_exact_match": 0.9490525563103325,
-  "wm811k_test_macro_f1_9class": 0.8177751203906914
+  "single_model_mixedwm38_test_exact_match": 0.9490525563103325,
+  "ensemble": {
+   "file": "multilabel_synth.pt",
+   "weight": 0.6,
+   "what": "same recipe plus 66,000 synthetic maps (models/synth_exp/ml_joint_synth_s0); probabilities averaged with weight w on this model",
+   "chosen_by": "largest synthetic-validation mixed exact among weights whose MixedWM38 validation exact is within 0.2 pts of the shipped model",
+   "report": "reports/synth/eval_multilabel_ensemble.json"
+  },
+  "synthetic_test_mixed_exact_match": 0.30933333333333335,
+  "single_model_synthetic_test_mixed_exact_match": 0.09766666666666667
  },
  "no_review": {
   "defect_threshold": 0.02091878652572632,

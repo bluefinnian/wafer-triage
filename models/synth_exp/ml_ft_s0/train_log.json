@@ -1,0 +1,78 @@
+{
+ "args": {
+  "out": "models/synth_exp/ml_ft_s0",
+  "epochs": 3,
+  "seed": 0,
+  "bs": 256,
+  "lr": 0.0003,
+  "distill": 1.0,
+  "synth_frac": 0.25,
+  "init": "/home/user/wafer-triage/models/final/multilabel.pt"
+ },
+ "labels": [
+  "Center",
+  "Donut",
+  "Edge-Loc",
+  "Edge-Ring",
+  "Loc",
+  "Near-full",
+  "Random",
+  "Scratch"
+ ],
+ "n_train": {
+  "real": 147793,
+  "synthetic": 66000
+ },
+ "pos_weight": [
+  2.9000000953674316,
+  3.190000057220459,
+  2.859999895095825,
+  2.7100000381469727,
+  2.569999933242798,
+  5.78000020980835,
+  5.380000114440918,
+  2.619999885559082
+ ],
+ "log": [
+  {
+   "epoch": -1,
+   "val": {
+    "wm": 0.7641933552426061,
+    "mwm": 0.982942794126833,
+    "synth_val_mixed_exact_at_0.5": 0.138
+   }
+  },
+  {
+   "epoch": 0,
+   "loss": 0.16897288716652176,
+   "val": {
+    "wm": 0.7215170494832974,
+    "mwm": 0.9745448448095063,
+    "synth_val_mixed_exact_at_0.5": 0.2755
+   },
+   "sec": 371.1
+  },
+  {
+   "epoch": 1,
+   "loss": 0.13631758665690175,
+   "val": {
+    "wm": 0.7410085490756031,
+    "mwm": 0.9780422603749763,
+    "synth_val_mixed_exact_at_0.5": 0.3035
+   },
+   "sec": 335.0
+  },
+  {
+   "epoch": 2,
+   "loss": 0.13166917637958156,
+   "val": {
+    "wm": 0.7325597562255929,
+    "mwm": 0.9782134155975455,
+    "synth_val_mixed_exact_at_0.5": 0.3075
+   },
+   "sec": 287.7
+  }
+ ],
+ "picked_epoch": null,
+ "pick_rule": "real-data val F1 within 0.002 of shipped; then best synthetic-val mixed exact"
+}

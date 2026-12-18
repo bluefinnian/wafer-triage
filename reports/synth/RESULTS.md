@@ -62,6 +62,30 @@ Adding synthetic maps doubles the exact-type rate on held-out synthetic wafers a
 (one seed each, so part of that may be noise). It is the only place synthetic data clearly changes behaviour; whether
 that transfers to real fab wafers can only be checked on real mixed-defect maps from a fab.
 
+## 3b. Shipped since: average of both type models (`eval_multilabel_ensemble.py`, `eval_multilabel_ensemble.json`)
+
+The project owner kept the single type model because the synthetic-trained one lost 1.2 points on MixedWM38. Averaging
+their probabilities avoids that trade. The weight on the synthetic-trained model (0.6) and the per-type thresholds were
+chosen on validation sets only (WM-811K + MixedWM38 validation for thresholds; among weights whose MixedWM38 validation
+exact-set rate stays within 0.2 points of the single model, the best synthetic-validation mixed exact, seed 202).
+
+| Type model | WM-811K macro-F1 | MixedWM38 exact set | Synthetic exact set | Synthetic **mixed** exact |
+|---|---:|---:|---:|---:|
+| single model (before) | 0.818 | 94.9% | 38.9% | 9.8% |
+| synthetic-trained alone | 0.817 | 93.7% | 82.6% | 45.8% |
+| **average, w = 0.6 (shipped)** | **0.839** | **95.0%** | **70.1%** | **30.9%** |
+
+Paired against the single model on the same maps: MixedWM38 exact +0.1 points [-0.2, +0.6]; synthetic mixed exact
++21.2 points [+19.6, +22.7]. Full no-reviewer pipeline on the synthetic test set (`pipeline_eval.json`): mixed wafers
+named exactly 9.8% -> 30.9%, all wafers 46.1% -> 73.3%; misses and false alarms unchanged (the type models do not
+decide defect or none). The synthetic test comes from the generator the second model trained on, so part of the gain is
+learning the generator. One seed each.
+
+Also tried, not shipped: fine-tuning the single model on real + synthetic maps at a low learning rate, with a term
+keeping its outputs on real maps close to the old ones (`finetune_multilabel_synth.py`, `models/synth_exp/ml_ft_s0/`).
+After 3 epochs WM-811K validation label-F1 fell 0.764 -> 0.733 and synthetic-validation mixed exact only reached 31%
+(0.5 thresholds), so no epoch passed the rule fixed before training.
+
 ## 4. Picture reader (`image_reader.json`, 500 synthetic wafers rendered as pictures)
 
 Die grid read exactly: raster exports 99%, PNG plots 91%, JPEG plots 81%. When the grid is right, 99% of dies are read

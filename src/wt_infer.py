@@ -62,6 +62,11 @@ class Triage:
             mc = c["multilabel"]; self.ml = Classifier(n_classes=8)
             self.ml.load_state_dict(torch.load(os.path.join(model_dir, mc["file"]), weights_only=True)); self.ml.eval()
             self.ml_thr = np.array([mc["thresholds"][k] for k in CLASSES[1:]]); self._resize_ml = resize_ml
+            # optional second type model averaged in (weight w): names mixed defects drawn in other styles
+            self.ml2, self.ml2_w = None, 0.0
+            if "ensemble" in mc:
+                self.ml2 = Classifier(n_classes=8); self.ml2_w = float(mc["ensemble"]["weight"])
+                self.ml2.load_state_dict(torch.load(os.path.join(model_dir, mc["ensemble"]["file"]), weights_only=True)); self.ml2.eval()
         self.bank = None
         bp = os.path.join(model_dir, "similar_bank.npz")
         if self.ml is not None and os.path.exists(bp):
@@ -99,7 +104,11 @@ class Triage:
         """Per-type probabilities from the multi-label model (None if not installed) and the types over threshold."""
         if self.ml is None: return None, None
         x = to_tensor(np.stack([self._resize_ml(np.asarray(m)) for m in raw_maps]))
-        with torch.no_grad(): Q = torch.sigmoid(torch.cat([self.ml(x[i:i + 1024]) for i in range(0, len(x), 1024)])).numpy()
+        with torch.no_grad():
+            Q = torch.sigmoid(torch.cat([self.ml(x[i:i + 1024]) for i in range(0, len(x), 1024)])).numpy()
+            if self.ml2 is not None:
+                Q2 = torch.sigmoid(torch.cat([self.ml2(x[i:i + 1024]) for i in range(0, len(x), 1024)])).numpy()
+                Q = (1 - self.ml2_w) * Q + self.ml2_w * Q2
         return Q, Q >= self.ml_thr
 
     def similar(self, raw_map, k=6):

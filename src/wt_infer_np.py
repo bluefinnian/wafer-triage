@@ -71,6 +71,10 @@ class Triage:
         if "multilabel" in c:   # multi-label model (optional): every defect type present on a wafer
             mc = c["multilabel"]; self.ml = dict(np.load(os.path.join(model_dir, np_weights_name(mc["file"]))))
             self.ml_thr = np.array([mc["thresholds"][k] for k in CLASSES[1:]])
+            self.ml2, self.ml2_w = None, 0.0
+            if "ensemble" in mc:   # second type model averaged in with weight w (see wt_infer.py)
+                self.ml2 = dict(np.load(os.path.join(model_dir, np_weights_name(mc["ensemble"]["file"]))))
+                self.ml2_w = float(mc["ensemble"]["weight"])
         self.bank = None
         bp = os.path.join(model_dir, "similar_bank.npz")
         if self.ml is not None and os.path.exists(bp):
@@ -116,6 +120,9 @@ class Triage:
         x = to_array(np.stack([resize_ml(m) for m in raw_maps]))
         Q = np.concatenate([self.embed(x[i:i + bs], self.ml) @ self.ml["head_w"].T + self.ml["head_b"] for i in range(0, len(x), bs)])
         Q = 1 / (1 + np.exp(-Q))
+        if self.ml2 is not None:
+            Q2 = np.concatenate([self.embed(x[i:i + bs], self.ml2) @ self.ml2["head_w"].T + self.ml2["head_b"] for i in range(0, len(x), bs)])
+            Q = (1 - self.ml2_w) * Q + self.ml2_w / (1 + np.exp(-Q2))
         return Q, Q >= self.ml_thr
 
     def similar(self, raw_map, k=6):

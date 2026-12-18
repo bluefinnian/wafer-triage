@@ -36,7 +36,11 @@ if getattr(tri, "ml", None) is not None:
     mlc = tri.calib["multilabel"]
     st.caption("The defect_types column lists every defect type found on a wafer, so overlapping signatures such as Scratch + Edge-Loc are named together "
                "(multi-label model trained on WM-811K and MixedWM38: on held-out MixedWM38 maps, %.1f%% of wafers get exactly the right set of types)."
-               % (100 * mlc["mixedwm38_test_exact_match"]))
+               % (100 * mlc["mixedwm38_test_exact_match"])
+               + (" A second type model, also trained on synthetic wafers, is averaged in so mixed defects drawn in other styles are named too "
+                  "(held-out synthetic mixed wafers named exactly: %.0f%%, up from %.0f%%)."
+                  % (100 * mlc["synthetic_test_mixed_exact_match"], 100 * mlc["single_model_synthetic_test_mixed_exact_match"])
+                  if "ensemble" in mlc else ""))
 if no_review:
     if getattr(tri, "checker", None) is not None:
         ck = nr["checker"]
