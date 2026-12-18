@@ -1,0 +1,279 @@
+{
+  "note": "Normal/abnormal models for the raw Olszewski wafer etch-sensor data. Run datacard.py first.",
+  "schemes": {
+    "grouped_by_run": {
+      "models": {
+        "length_only_logistic": {
+          "roc_auc": {
+            "value": 0.8466,
+            "ci95": [
+              0.8082,
+              0.8813
+            ]
+          },
+          "pr_auc": {
+            "value": 0.3926,
+            "ci95": [
+              0.3174,
+              0.4826
+            ]
+          },
+          "ber": {
+            "value": 0.1961,
+            "ci95": [
+              0.1612,
+              0.2352
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.3228,
+            "ci95": [
+              0.2377,
+              0.4159
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.4067,
+            "ci95": [
+              0.2093,
+              0.6305
+            ]
+          },
+          "n": 1194,
+          "n_bad": 127,
+          "prevalence": 0.1064
+        },
+        "logistic_l2": {
+          "roc_auc": {
+            "value": 0.9851,
+            "ci95": [
+              0.9689,
+              0.9982
+            ]
+          },
+          "pr_auc": {
+            "value": 0.9698,
+            "ci95": [
+              0.9459,
+              0.9914
+            ]
+          },
+          "ber": {
+            "value": 0.0299,
+            "ci95": [
+              0.0113,
+              0.0517
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.9685,
+            "ci95": [
+              0.936,
+              0.9928
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.0009,
+            "ci95": [
+              0.0,
+              0.0047
+            ]
+          },
+          "n": 1194,
+          "n_bad": 127,
+          "prevalence": 0.1064
+        },
+        "gradient_boosting": {
+          "roc_auc": {
+            "value": 0.9959,
+            "ci95": [
+              0.9923,
+              0.9984
+            ]
+          },
+          "pr_auc": {
+            "value": 0.9748,
+            "ci95": [
+              0.9562,
+              0.9879
+            ]
+          },
+          "ber": {
+            "value": 0.0361,
+            "ci95": [
+              0.0205,
+              0.0545
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.9843,
+            "ci95": [
+              0.96,
+              1.0
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.0094,
+            "ci95": [
+              0.0037,
+              0.0197
+            ]
+          },
+          "n": 1194,
+          "n_bad": 127,
+          "prevalence": 0.1064,
+          "recall_by_fault_at_chosen_threshold": {
+            "Oxide dummy": "50/51",
+            "Double etched": "16/16",
+            "Resist, no poly": "15/15",
+            "Nitride": "15/15",
+            "5000A poly, no resist": "7/7",
+            "unknown": "6/7",
+            "Poly, no resist": "4/6",
+            "Missed endpoint 1": "4/5",
+            "5000A normal poly": "3/3",
+            "Early endpoint 1": "2/2"
+          },
+          "normal_flagged_at_chosen_threshold": "35/1067"
+        }
+      }
+    },
+    "LEAKED_shuffled": {
+      "models": {
+        "length_only_logistic": {
+          "roc_auc": {
+            "value": 0.8487,
+            "ci95": [
+              0.8099,
+              0.8839
+            ]
+          },
+          "pr_auc": {
+            "value": 0.3929,
+            "ci95": [
+              0.3193,
+              0.4812
+            ]
+          },
+          "ber": {
+            "value": 0.196,
+            "ci95": [
+              0.1613,
+              0.2317
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.3465,
+            "ci95": [
+              0.2483,
+              0.4444
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.4349,
+            "ci95": [
+              0.2158,
+              0.6166
+            ]
+          },
+          "n": 1194,
+          "n_bad": 127,
+          "prevalence": 0.1064
+        },
+        "logistic_l2": {
+          "roc_auc": {
+            "value": 0.9851,
+            "ci95": [
+              0.9669,
+              0.9992
+            ]
+          },
+          "pr_auc": {
+            "value": 0.976,
+            "ci95": [
+              0.9502,
+              0.9961
+            ]
+          },
+          "ber": {
+            "value": 0.0322,
+            "ci95": [
+              0.0143,
+              0.0553
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.9685,
+            "ci95": [
+              0.9355,
+              0.9932
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0038
+            ]
+          },
+          "n": 1194,
+          "n_bad": 127,
+          "prevalence": 0.1064
+        },
+        "gradient_boosting": {
+          "roc_auc": {
+            "value": 0.9959,
+            "ci95": [
+              0.9907,
+              0.9999
+            ]
+          },
+          "pr_auc": {
+            "value": 0.9849,
+            "ci95": [
+              0.9657,
+              0.999
+            ]
+          },
+          "ber": {
+            "value": 0.0195,
+            "ci95": [
+              0.0062,
+              0.0365
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.9764,
+            "ci95": [
+              0.9465,
+              1.0
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0019
+            ]
+          },
+          "n": 1194,
+          "n_bad": 127,
+          "prevalence": 0.1064,
+          "recall_by_fault_at_chosen_threshold": {
+            "Oxide dummy": "51/51",
+            "Double etched": "16/16",
+            "Resist, no poly": "15/15",
+            "Nitride": "15/15",
+            "5000A poly, no resist": "7/7",
+            "unknown": "7/7",
+            "Poly, no resist": "3/6",
+            "Missed endpoint 1": "4/5",
+            "5000A normal poly": "3/3",
+            "Early endpoint 1": "2/2"
+          },
+          "normal_flagged_at_chosen_threshold": "8/1067"
+        }
+      }
+    }
+  }
+}

@@ -24,6 +24,7 @@ the uploader; accepted by the project owner).
 | `models/supervised_s*/` | Training logs of the 10 seeds (weights kept only for the shipped seed). |
 | `docs/` | `INTEGRATION.md` (setup guide for a fab), example per-product settings. |
 | `demo/` | Automatic demo recorder and the recorded video. |
+| `process/` | Separate pass/fail models on process sensor data (SECOM, Olszewski etch Wafer), with data cards and honest vs leaked splits. Not wafer maps; see `process/README.md`. |
 | `tests/` | End-to-end tests: synthetic STDF files to a trend alert, per-product settings. |
 | `reports/` | Every number and figure in the summary. `phase1/` holds the data card and the baselines. |
 
