@@ -1,0 +1,84 @@
+{
+  "dataset": "Olszewski wafer etch-sensor database (raw release, Carnegie Mellon University)",
+  "citation": "Olszewski, R. T. (2001). Generalized Feature Extraction for Structural Pattern Recognition in Time-Series Data. PhD thesis, Carnegie Mellon University.",
+  "licence": "None stated in the raw release's README. CC BY 4.0 copies exist only for the cut-down UCR univariate version (Zenodo 11198387). Finn chose on 2026-12-18 to use the raw release anyway; the raw files are not redistributed in this repository.",
+  "what_a_row_is": "one wafer passing through a plasma etch chamber: 6 sensor time series sampled during the etch, labelled normal or abnormal by the fab",
+  "wafers": 1194,
+  "normal": 1067,
+  "abnormal": 127,
+  "abnormal_rate": 0.1064,
+  "sensors": [
+    "rf_forward",
+    "rf_reflected",
+    "pressure",
+    "emission_405",
+    "emission_520",
+    "dc_bias"
+  ],
+  "series_length": {
+    "min": 104,
+    "median": 137,
+    "max": 198,
+    "same_length_across_sensors_of_a_wafer": true
+  },
+  "length_by_class": {
+    "normal_median": 136,
+    "abnormal_median": 144
+  },
+  "runs": 104,
+  "runs_normal_only": 78,
+  "runs_abnormal_only": 22,
+  "runs_mixed": 4,
+  "abnormal_fault_notes": {
+    "Oxide dummy": 51,
+    "Double etched": 16,
+    "Resist, no poly": 15,
+    "Nitride": 15,
+    "5000A poly, no resist": 7,
+    "unknown": 7,
+    "Poly, no resist": 6,
+    "Missed endpoint 1": 5,
+    "5000A normal poly": 3,
+    "Early endpoint 1": 2
+  },
+  "sensor_value_ranges": {
+    "rf_forward": {
+      "min": -7.0,
+      "max": 624.0,
+      "mean": 368.203
+    },
+    "rf_reflected": {
+      "min": -275.0,
+      "max": 1884.0,
+      "mean": -36.675
+    },
+    "pressure": {
+      "min": 0.0,
+      "max": 2493.0,
+      "mean": 1273.924
+    },
+    "emission_405": {
+      "min": -2.0,
+      "max": 2047.0,
+      "mean": 885.304
+    },
+    "emission_520": {
+      "min": -12.0,
+      "max": 1396.0,
+      "mean": 589.486
+    },
+    "dc_bias": {
+      "min": -128.0,
+      "max": 65.0,
+      "mean": -61.393
+    }
+  },
+  "missing_values": 0,
+  "group_ids": "run (batch) number from the file name. 22 of 104 runs hold only abnormal wafers, so run identity nearly gives the label away: splits are grouped by run; a shuffled split is reported as the leaked baseline.",
+  "caveats": [
+    "Collected in the late 1990s on one etch tool type: old process, one fab.",
+    "Many abnormal wafers are deliberately odd test wafers (e.g. 'Oxide dummy', 'Nitride', 'Resist, no poly'), not ordinary in-process faults.",
+    "No link to wafer maps or yield: it flags an odd etch, not a defect pattern.",
+    "No timestamps, so drift over time cannot be tested."
+  ]
+}
