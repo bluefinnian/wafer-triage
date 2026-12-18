@@ -27,7 +27,8 @@ if __name__ == "__main__":
     if len(sys.argv) == 2:
         d = sys.argv[1]
         c = json.load(open(os.path.join(d, "calibration.json")))
-        for f in c.get("members", ["model.pt"]) + ([c["multilabel"]["file"]] if "multilabel" in c else []):
+        for f in c.get("members", ["model.pt"]) + ([c["multilabel"]["file"]] if "multilabel" in c else []) + \
+                ([c["multilabel"]["ensemble"]["file"]] if "ensemble" in c.get("multilabel", {}) else []):
             main(os.path.join(d, f), os.path.join(d, f[:-3] + "_np.npz")); print("wrote", f[:-3] + "_np.npz")
     else:
         main(*sys.argv[1:3])

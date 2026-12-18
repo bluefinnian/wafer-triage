@@ -1,15 +1,24 @@
-# WM-811K wafer-map triage
+# Wafer triage: wafer maps and process sensors
 
-Defect-pattern triage on the WM-811K dataset (811,457 wafer maps; 172,950 labelled: 147,431 "none" plus
-25,519 in 8 patterns). Licence and source: `SOURCE.md` (Kaggle copy, "CC0: Public Domain" as labelled by
-the uploader; accepted by the project owner).
+Automatic calls on three kinds of public semiconductor data, each tested on held-out groups (lots, runs or later time):
 
-**▶ Try it:** [live triage demo](https://huggingface.co/spaces/fjkelly12/wafer-triage) (runs in your browser; click "Use the demo batch", first load takes 20 to 40 s).
+| Data | What it is | Model | Honest test | Result |
+|---|---|---|---|---|
+| **Wafer maps**: WM-811K (+ MixedWM38) | 811,457 test maps, 172,950 labelled in 9 classes; 38k mixed-defect maps | CNN + shape checker + multi-label type CNN | 1,616 held-out lots | 0.78% of defects missed, 5.6% of good wafers flagged, no reviewer |
+| **Etch sensors**: Olszewski "Wafer" (CMU 2001) | 1,194 wafers, 6 plasma-etch sensor traces each | gradient boosting on resampled traces | whole production runs held out | ROC AUC 0.996; 122/127 abnormal caught, 35/1,067 normal flagged |
+| **Line sensors**: SECOM (UCI) | 1,567 units, 590 anonymised sensors, pass/fail | logistic, gradient boosting | train on earlier units, test on later | ROC AUC 0.58: **does not work**, see [why](reports/process/secom/WHY_SECOM_FAILS.md) |
+
+The map tool is the main product; the etch model is a separate page in the demo; SECOM is kept as a write-up on
+drift and leakage. Licences and sources: `SOURCE.md` (WM-811K: Kaggle copy, "CC0: Public Domain" as labelled by
+the uploader; accepted by the project owner) and `process/README.md` (SECOM CC BY 4.0; the raw etch data states no
+licence and is not redistributed).
+
+**▶ Try it:** [live triage demo](https://huggingface.co/spaces/fjkelly12/wafer-triage) (runs in your browser; click "Use the demo batch", first load takes 20 to 40 s). Pages: map triage, Try your own maps, Reviewer workspace, Trends, **Etch sensors**.
 **🎬 Watch it:** [demo/wafer_triage_demo.mp4](demo/wafer_triage_demo.mp4), an 85-second walk-through recorded automatically by `demo/record_demo.py`.
 
-**📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (three pages: headline numbers with their spread over 10 training seeds, no-reviewer mode, multi-label calls, fab integration and trends, the new row-stripe pattern, calibration).
+**📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (headline numbers with their spread over 10 training seeds, no-reviewer mode, multi-label calls, fab integration and trends, the new row-stripe pattern, calibration, the synthetic stress test, and the two sensor datasets).
 
-**Headline:** on 1,616 held-out production lots, with no human reviewer, the tool misses 0.78% of real defects and flags 5.6% of good wafers; with a reviewer, 89% of maps are sorted automatically at 99% accuracy. Over 10 training seeds: macro-F1 0.820 ± 0.009, misses 0.75% ± 0.10%, good wafers flagged 5.5% ± 0.4%.
+**Map headline:** on 1,616 held-out production lots, with no human reviewer, the tool misses 0.78% of real defects and flags 5.6% of good wafers; with a reviewer, 89% of maps are sorted automatically at 99% accuracy. Over 10 training seeds: macro-F1 0.820 ± 0.009, misses 0.75% ± 0.10%, good wafers flagged 5.5% ± 0.4%.
 
 ## Layout
 
@@ -24,7 +33,9 @@ the uploader; accepted by the project owner).
 | `models/supervised_s*/` | Training logs of the 10 seeds (weights kept only for the shipped seed). |
 | `docs/` | `INTEGRATION.md` (setup guide for a fab), example per-product settings. |
 | `demo/` | Automatic demo recorder and the recorded video. |
-| `process/` | Separate pass/fail models on process sensor data (SECOM, Olszewski etch Wafer), with data cards and honest vs leaked splits. Not wafer maps; see `process/README.md`. |
+| `process/` | Separate pass/fail models on process sensor data (SECOM, Olszewski etch Wafer), with data cards, honest vs leaked splits, the SECOM drift study (`secom/drift.py`) and the etch-model export for the demo (`wafer/export_model.py`). Not wafer maps; see `process/README.md`. |
+| `models/process/` | Shipped etch-sensor model as NumPy arrays (`etch_np.npz`, scored by `src/etch_np.py`, checked by `src/check_etch_twin.py`), its threshold and metrics, and synthetic example wafers. |
+| `app/pages/3_Etch_sensors.py` | Demo page: score one wafer's six etch-sensor traces (synthetic examples or your own files). |
 | `tests/` | End-to-end tests: synthetic STDF files to a trend alert, per-product settings. |
 | `reports/` | Every number and figure in the summary. `phase1/` holds the data card and the baselines. |
 

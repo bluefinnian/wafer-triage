@@ -1,0 +1,305 @@
+{
+ "note": "Can two type models together name mixed defects better without losing real wafers?",
+ "selection_on_validation": [
+  {
+   "w": 0.0,
+   "thresholds": [
+    0.75,
+    0.825,
+    0.6,
+    0.575,
+    0.625,
+    0.65,
+    0.875,
+    0.8
+   ],
+   "mwm_val_exact": 0.9558,
+   "synth_val_mixed_exact": 0.1035
+  },
+  {
+   "w": 0.25,
+   "thresholds": [
+    0.675,
+    0.8,
+    0.625,
+    0.275,
+    0.475,
+    0.725,
+    0.85,
+    0.7
+   ],
+   "mwm_val_exact": 0.9567,
+   "synth_val_mixed_exact": 0.147
+  },
+  {
+   "w": 0.4,
+   "thresholds": [
+    0.575,
+    0.65,
+    0.55,
+    0.4,
+    0.475,
+    0.775,
+    0.875,
+    0.625
+   ],
+   "mwm_val_exact": 0.9596,
+   "synth_val_mixed_exact": 0.2075
+  },
+  {
+   "w": 0.5,
+   "thresholds": [
+    0.625,
+    0.675,
+    0.625,
+    0.5,
+    0.525,
+    0.825,
+    0.825,
+    0.55
+   ],
+   "mwm_val_exact": 0.9598,
+   "synth_val_mixed_exact": 0.2455
+  },
+  {
+   "w": 0.6,
+   "thresholds": [
+    0.675,
+    0.675,
+    0.6,
+    0.5,
+    0.575,
+    0.85,
+    0.725,
+    0.6
+   ],
+   "mwm_val_exact": 0.9583,
+   "synth_val_mixed_exact": 0.312
+  },
+  {
+   "w": 0.75,
+   "thresholds": [
+    0.775,
+    0.725,
+    0.525,
+    0.575,
+    0.575,
+    0.825,
+    0.725,
+    0.625
+   ],
+   "mwm_val_exact": 0.9533,
+   "synth_val_mixed_exact": 0.401
+  },
+  {
+   "w": 1.0,
+   "thresholds": [
+    0.775,
+    0.875,
+    0.725,
+    0.8,
+    0.725,
+    0.825,
+    0.9,
+    0.55
+   ],
+   "mwm_val_exact": 0.9448,
+   "synth_val_mixed_exact": 0.4565
+  }
+ ],
+ "picked_w": 0.6,
+ "rule": "largest synthetic-validation mixed exact among weights whose MixedWM38 validation exact is within 0.2 pts of the shipped model",
+ "test": {
+  "shipped": {
+   "w": 0.0,
+   "mixedwm38_test": {
+    "mean_label_f1": 0.984539428756392,
+    "label_f1": {
+     "Center": 1.0,
+     "Donut": 1.0,
+     "Edge-Loc": 0.984,
+     "Edge-Ring": 0.993,
+     "Loc": 0.984,
+     "Near-full": 0.976,
+     "Random": 0.961,
+     "Scratch": 0.978
+    },
+    "exact_set": 0.9490525563103325,
+    "exact_set_by_n_types": {
+     "0": 1.0,
+     "1": 0.973,
+     "2": 0.967,
+     "3": 0.927,
+     "4": 0.917
+    },
+    "missed_a_type": 0.039732707242188914,
+    "extra_type_called": 0.014479799785484448,
+    "defect_called_clean": 0.0023478417915838903
+   },
+   "wm811k_test_macro_f1_9class": 0.8177751203906914,
+   "synthetic_test": {
+    "mean_label_f1": 0.6326264501424136,
+    "label_f1": {
+     "Center": 0.622,
+     "Donut": 0.865,
+     "Edge-Loc": 0.505,
+     "Edge-Ring": 0.761,
+     "Loc": 0.443,
+     "Near-full": 0.855,
+     "Random": 0.626,
+     "Scratch": 0.386
+    },
+    "exact_set": 0.38884848484848483,
+    "exact_set_by_n_types": {
+     "0": 0.987,
+     "1": 0.387,
+     "2": 0.162,
+     "3": 0.048,
+     "4": 0.011
+    },
+    "missed_a_type": 0.46886666666666665,
+    "extra_type_called": 0.3335757575757576,
+    "defect_called_clean": 0.20333333333333334
+   },
+   "synthetic_test_mixed_exact": 0.09766666666666667
+  },
+  "ensemble": {
+   "w": 0.6,
+   "mixedwm38_test": {
+    "mean_label_f1": 0.9816606631643253,
+    "label_f1": {
+     "Center": 1.0,
+     "Donut": 0.999,
+     "Edge-Loc": 0.986,
+     "Edge-Ring": 0.988,
+     "Loc": 0.986,
+     "Near-full": 0.95,
+     "Random": 0.965,
+     "Scratch": 0.979
+    },
+    "exact_set": 0.9504826599928495,
+    "exact_set_by_n_types": {
+     "0": 1.0,
+     "1": 0.971,
+     "2": 0.969,
+     "3": 0.93,
+     "4": 0.917
+    },
+    "missed_a_type": 0.03702365902113058,
+    "extra_type_called": 0.017518770110833037,
+    "defect_called_clean": 0.002167238576846668
+   },
+   "wm811k_test_macro_f1_9class": 0.8392736337361286,
+   "synthetic_test": {
+    "mean_label_f1": 0.8345053006136604,
+    "label_f1": {
+     "Center": 0.841,
+     "Donut": 0.954,
+     "Edge-Loc": 0.878,
+     "Edge-Ring": 0.997,
+     "Loc": 0.728,
+     "Near-full": 0.857,
+     "Random": 0.764,
+     "Scratch": 0.657
+    },
+    "exact_set": 0.7012727272727273,
+    "exact_set_by_n_types": {
+     "0": 0.993,
+     "1": 0.763,
+     "2": 0.443,
+     "3": 0.218,
+     "4": 0.11
+    },
+    "missed_a_type": 0.2822,
+    "extra_type_called": 0.06818181818181818,
+    "defect_called_clean": 0.14306666666666668
+   },
+   "synthetic_test_mixed_exact": 0.30933333333333335,
+   "vs_shipped": {
+    "mixedwm38_exact": {
+     "diff": 0.0014,
+     "ci95": [
+      -0.0025,
+      0.0057
+     ]
+    },
+    "synthetic_mixed_exact": {
+     "diff": 0.2117,
+     "ci95": [
+      0.1963,
+      0.2273
+     ]
+    }
+   }
+  },
+  "synthetic_model_alone": {
+   "w": 1.0,
+   "mixedwm38_test": {
+    "mean_label_f1": 0.9744979820763541,
+    "label_f1": {
+     "Center": 0.998,
+     "Donut": 1.0,
+     "Edge-Loc": 0.976,
+     "Edge-Ring": 0.99,
+     "Loc": 0.983,
+     "Near-full": 0.927,
+     "Random": 0.951,
+     "Scratch": 0.973
+    },
+    "exact_set": 0.9372542009295673,
+    "exact_set_by_n_types": {
+     "0": 0.982,
+     "1": 0.96,
+     "2": 0.957,
+     "3": 0.912,
+     "4": 0.908
+    },
+    "missed_a_type": 0.047679248690626695,
+    "extra_type_called": 0.023775473721844832,
+    "defect_called_clean": 0.0023478417915838903
+   },
+   "wm811k_test_macro_f1_9class": 0.8168391191874975,
+   "synthetic_test": {
+    "mean_label_f1": 0.9243587667220443,
+    "label_f1": {
+     "Center": 0.946,
+     "Donut": 0.981,
+     "Edge-Loc": 0.927,
+     "Edge-Ring": 0.997,
+     "Loc": 0.779,
+     "Near-full": 1.0,
+     "Random": 0.975,
+     "Scratch": 0.79
+    },
+    "exact_set": 0.825939393939394,
+    "exact_set_by_n_types": {
+     "0": 0.952,
+     "1": 0.902,
+     "2": 0.545,
+     "3": 0.32,
+     "4": 0.48
+    },
+    "missed_a_type": 0.14213333333333333,
+    "extra_type_called": 0.062,
+    "defect_called_clean": 0.049933333333333337
+   },
+   "synthetic_test_mixed_exact": 0.4583333333333333,
+   "vs_shipped": {
+    "mixedwm38_exact": {
+     "diff": -0.0118,
+     "ci95": [
+      -0.0168,
+      -0.0063
+     ]
+    },
+    "synthetic_mixed_exact": {
+     "diff": 0.3607,
+     "ci95": [
+      0.342,
+      0.3797
+     ]
+    }
+   }
+  }
+ }
+}
