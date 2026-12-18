@@ -5,3 +5,4 @@ torch>=2.5
 umap-learn>=0.5
 matplotlib>=3.9
 streamlit>=1.40
+pillow>=10

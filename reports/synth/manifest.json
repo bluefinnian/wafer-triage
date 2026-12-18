@@ -1,0 +1,70 @@
+{
+ "train": {
+  "path": "data/synth/train.npz",
+  "maps": 66000,
+  "sha256": "94b28ab91234c9fef374c594f98529b6d3ae00a90655bd4f6af90b862ae04ea7",
+  "per_class_single": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "mixed": 12000
+ },
+ "validation": {
+  "path": "data/synth/validation.npz",
+  "maps": 11000,
+  "sha256": "e262c1f199a718dfcc1df644a06fb1c4d5a7131e2efa25dc708fc2a840f4cebb",
+  "per_class_single": [
+   1000,
+   1000,
+   1000,
+   1000,
+   1000,
+   1000,
+   1000,
+   1000,
+   1000
+  ],
+  "mixed": 2000
+ },
+ "test": {
+  "path": "data/synth_heldout/test.npz",
+  "maps": 16500,
+  "sha256": "630195654d12ae2feb3fbbbb05b1466c7113a3707c604a7bf8eec873962c93d8",
+  "per_class_single": [
+   1500,
+   1500,
+   1500,
+   1500,
+   1500,
+   1500,
+   1500,
+   1500,
+   1500
+  ],
+  "mixed": 3000
+ },
+ "stress": {
+  "path": "data/synth_heldout/stress.npz",
+  "maps": 18144,
+  "sha256": "623dfe7da837e088e790906fb6b0de3e6aa6a25b9be468655bb7c2592d04b135",
+  "per_class_single": [
+   2016,
+   2016,
+   2016,
+   2016,
+   2016,
+   2016,
+   2016,
+   2016,
+   2016
+  ],
+  "mixed": 0
+ }
+}

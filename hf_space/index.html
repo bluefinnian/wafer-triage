@@ -11,7 +11,10 @@
   <script type="module">
     import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
     const files = [
-      "app/streamlit_app.py", "app/demo_batch.npz", "app/pages/1_Reviewer_workspace.py", "app/demo_review.npz",
+      "app/streamlit_app.py", "app/demo_batch.npz",
+      "app/pages/0_Try_your_own_maps.py", "src/image_map.py",
+      "app/demo_own/SYN-LOT1.stdf", "app/demo_own/SYN-LOT2_w03.e142.xml", "app/demo_own/SYN-LOT3_w07.csv",
+      "app/demo_own/scratch_plot.png", "app/demo_own/donut_screenshot.jpg", "app/demo_own/truth.json", "app/pages/1_Reviewer_workspace.py", "app/demo_review.npz",
       "app/pages/2_Trends.py", "app/demo_history.sqlite", "app/demo_product_config.json",
       "app/demo_bins/LOT1-5e0dbd.stdf", "app/demo_bins/LOT2-872b72.stdf", "app/demo_bins/LOT3-3bb7e4.stdf",
       "src/fab_io.py", "src/product_config.py", "src/bin_pattern.py", "src/trends.py", "src/results_store.py",
@@ -22,7 +25,7 @@
     ];
     mount(
       {
-        requirements: ["matplotlib"],
+        requirements: ["matplotlib", "pillow"],
         entrypoint: "app/streamlit_app.py",
         files: Object.fromEntries(files.map((f) => [f, { url: "./" + f }])),
       },
