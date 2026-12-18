@@ -14,9 +14,12 @@ def far_at_recall(y, p, recall=0.9):
 
 
 def recall_at_far(y, p, far=0.05):
-    """Share of bad units caught when `far` of good units are flagged."""
+    """Share of bad units caught when `far` of good units are flagged.
+
+    Like every metric here, a unit counts as flagged when its score is >= the threshold.
+    """
     thr = np.quantile(p[y == 0], 1 - far)
-    return float((p[y == 1] > thr).mean())
+    return float((p[y == 1] >= thr).mean())
 
 
 def ber(y, pred):
