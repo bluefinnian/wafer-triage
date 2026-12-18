@@ -1,0 +1,285 @@
+{
+  "note": "SECOM pass/fail models. Run datacard.py first.",
+  "schemes": {
+    "time_ordered": {
+      "test_units": 1305,
+      "test_fails": 65,
+      "models": {
+        "logistic_l2": {
+          "roc_auc": {
+            "value": 0.5754,
+            "ci95": [
+              0.5064,
+              0.6401
+            ]
+          },
+          "pr_auc": {
+            "value": 0.0691,
+            "ci95": [
+              0.0487,
+              0.1172
+            ]
+          },
+          "ber": {
+            "value": 0.4559,
+            "ci95": [
+              0.3952,
+              0.5173
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.0769,
+            "ci95": [
+              0.0172,
+              0.1569
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.7815,
+            "ci95": [
+              0.7133,
+              0.8277
+            ]
+          },
+          "n": 1305,
+          "n_bad": 65,
+          "prevalence": 0.0498
+        },
+        "gradient_boosting": {
+          "roc_auc": {
+            "value": 0.5739,
+            "ci95": [
+              0.505,
+              0.6384
+            ]
+          },
+          "pr_auc": {
+            "value": 0.0834,
+            "ci95": [
+              0.0507,
+              0.1396
+            ]
+          },
+          "ber": {
+            "value": 0.4611,
+            "ci95": [
+              0.3964,
+              0.5284
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.0769,
+            "ci95": [
+              0.0249,
+              0.1803
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.7379,
+            "ci95": [
+              0.6667,
+              0.8953
+            ]
+          },
+          "n": 1305,
+          "n_bad": 65,
+          "prevalence": 0.0498
+        }
+      }
+    },
+    "LEAKED_shuffled": {
+      "test_units": 1567,
+      "test_fails": 104,
+      "models": {
+        "logistic_l2": {
+          "roc_auc": {
+            "value": 0.6821,
+            "ci95": [
+              0.6262,
+              0.7386
+            ]
+          },
+          "pr_auc": {
+            "value": 0.1482,
+            "ci95": [
+              0.109,
+              0.2149
+            ]
+          },
+          "ber": {
+            "value": 0.3729,
+            "ci95": [
+              0.326,
+              0.4185
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.2115,
+            "ci95": [
+              0.1236,
+              0.2936
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.771,
+            "ci95": [
+              0.6014,
+              0.8273
+            ]
+          },
+          "n": 1567,
+          "n_bad": 104,
+          "prevalence": 0.0664
+        },
+        "gradient_boosting": {
+          "roc_auc": {
+            "value": 0.7363,
+            "ci95": [
+              0.6891,
+              0.7797
+            ]
+          },
+          "pr_auc": {
+            "value": 0.1967,
+            "ci95": [
+              0.1429,
+              0.2704
+            ]
+          },
+          "ber": {
+            "value": 0.3512,
+            "ci95": [
+              0.3082,
+              0.3993
+            ]
+          },
+          "recall_at_5pct_far": {
+            "value": 0.1827,
+            "ci95": [
+              0.1037,
+              0.2685
+            ]
+          },
+          "far_at_90pct_recall": {
+            "value": 0.6097,
+            "ci95": [
+              0.5153,
+              0.8029
+            ]
+          },
+          "n": 1567,
+          "n_bad": 104,
+          "prevalence": 0.0664
+        }
+      }
+    }
+  },
+  "time_folds": [
+    {
+      "fold": 0,
+      "train_units": 262,
+      "test_from": "2008-08-18",
+      "test_to": "2008-08-29",
+      "test_fails": 22,
+      "train_fail_rate": 0.149
+    },
+    {
+      "fold": 1,
+      "train_units": 523,
+      "test_from": "2008-08-29",
+      "test_to": "2008-09-11",
+      "test_fails": 6,
+      "train_fail_rate": 0.117
+    },
+    {
+      "fold": 2,
+      "train_units": 784,
+      "test_from": "2008-09-11",
+      "test_to": "2008-09-23",
+      "test_fails": 10,
+      "train_fail_rate": 0.085
+    },
+    {
+      "fold": 3,
+      "train_units": 1045,
+      "test_from": "2008-09-23",
+      "test_to": "2008-10-05",
+      "test_fails": 13,
+      "train_fail_rate": 0.074
+    },
+    {
+      "fold": 4,
+      "train_units": 1306,
+      "test_from": "2008-10-05",
+      "test_to": "2008-10-17",
+      "test_fails": 14,
+      "train_fail_rate": 0.069
+    }
+  ],
+  "top_features_logistic_all_data": [
+    {
+      "column": 59,
+      "coef": 0.4006
+    },
+    {
+      "column": 129,
+      "coef": 0.3107
+    },
+    {
+      "column": 132,
+      "coef": -0.2389
+    },
+    {
+      "column": 56,
+      "coef": 0.2104
+    },
+    {
+      "column": 511,
+      "coef": 0.1879
+    },
+    {
+      "column": 488,
+      "coef": -0.1798
+    },
+    {
+      "column": 423,
+      "coef": 0.1775
+    },
+    {
+      "column": 14,
+      "coef": -0.1773
+    },
+    {
+      "column": 460,
+      "coef": 0.157
+    },
+    {
+      "column": 32,
+      "coef": 0.1488
+    },
+    {
+      "column": 131,
+      "coef": 0.1466
+    },
+    {
+      "column": 58,
+      "coef": 0.1459
+    },
+    {
+      "column": 40,
+      "coef": -0.1447
+    },
+    {
+      "column": 21,
+      "coef": 0.1393
+    },
+    {
+      "column": 31,
+      "coef": -0.1374
+    }
+  ],
+  "uci_baselines_ber_10fold_random": {
+    "best (Ftest, 40 features)": 0.335,
+    "worst (Relief)": 0.401
+  }
+}

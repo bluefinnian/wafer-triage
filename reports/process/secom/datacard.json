@@ -1,0 +1,51 @@
+{
+  "dataset": "SECOM (UCI Machine Learning Repository id 179)",
+  "citation": "McCann, M. & Johnston, A. (2008). SECOM [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C54305",
+  "licence": "CC BY 4.0 (stated on the UCI dataset page)",
+  "what_a_row_is": "one production entity (the source does not say wafer or lot) with 590 anonymised process sensor / measurement values and an in-house line-test pass/fail",
+  "units": 1567,
+  "features": 590,
+  "features_note": "UCI lists 591 attributes: the 590 columns in secom.data plus the label",
+  "fails": 104,
+  "pass_": 1463,
+  "fail_rate": 0.0664,
+  "time_range": [
+    "2008-07-19 11:55:00",
+    "2008-10-17 06:07:00"
+  ],
+  "timestamps_sorted": true,
+  "duplicate_timestamps": 33,
+  "median_gap_hours": 0.62,
+  "max_gap_hours": 48.6,
+  "by_month": {
+    "2008-07": {
+      "units": 63,
+      "fails": 14
+    },
+    "2008-08": {
+      "units": 555,
+      "fails": 51
+    },
+    "2008-09": {
+      "units": 590,
+      "fails": 17
+    },
+    "2008-10": {
+      "units": 359,
+      "fails": 22
+    }
+  },
+  "missing_share_overall": 0.0454,
+  "features_with_any_missing": 538,
+  "features_over_50pct_missing": 28,
+  "constant_features": 116,
+  "max_missing_share_in_a_row": 0.258,
+  "duplicate_rows": 0,
+  "group_ids": "none: no lot, wafer, tool or product ids. Splits are by time instead (train on earlier units, test on later ones); a shuffled split is reported as the leaked baseline.",
+  "caveats": [
+    "Sensor names are anonymised, so results can rank features but not explain them physically.",
+    "Fail rate moves a lot by month (22% in July, 3% in September), so a time split also tests drift.",
+    "1,567 units and 104 fails: every test-set number has a wide interval.",
+    "Not wafer maps: cannot be joined to WM-811K or MixedWM38 (different fab, no shared ids)."
+  ]
+}
