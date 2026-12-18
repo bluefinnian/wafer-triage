@@ -63,22 +63,28 @@ card = dict(
 )
 (out / "datacard.json").write_text(json.dumps(card, indent=2))
 
+# Plot only class summaries (median and 10-90% band on a normalised time axis), never
+# individual wafers' traces: the raw release has no licence, so no raw series is redistributed.
+GRID = np.linspace(0, 1, 100)
+
+
+def resampled(k, cls):
+    return np.stack([np.interp(GRID, np.linspace(0, 1, len(r["series"][k])), r["series"][k])
+                     for r, yy in zip(W, y) if yy == cls])
+
+
 fig, axes = plt.subplots(2, 3, figsize=(11, 5.2), sharex=True)
-rng = np.random.default_rng(0)
-idx0 = rng.choice(np.flatnonzero(y == 0), 25, replace=False)
-idx1 = rng.choice(np.flatnonzero(y == 1), 25, replace=False)
 for k, ax in enumerate(axes.ravel()):
-    for i in idx0:
-        ax.plot(W[i]["series"][k], color="#5b7aa6", lw=0.6, alpha=0.5)
-    for i in idx1:
-        ax.plot(W[i]["series"][k], color="#c0392b", lw=0.6, alpha=0.5)
+    for cls, colour, label in ((0, "#5b7aa6", f"normal ({int((y == 0).sum())})"),
+                               (1, "#c0392b", f"abnormal ({int(y.sum())})")):
+        q10, q50, q90 = np.percentile(resampled(k, cls), [10, 50, 90], axis=0)
+        ax.fill_between(GRID, q10, q90, color=colour, alpha=0.2, lw=0)
+        ax.plot(GRID, q50, color=colour, lw=1.4, label=label)
     ax.set_title(SENSOR_NAMES[k], fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
-axes[0, 0].plot([], [], color="#5b7aa6", label="normal (25)")
-axes[0, 0].plot([], [], color="#c0392b", label="abnormal (25)")
-axes[0, 0].legend(frameon=False, fontsize=8)
+axes[0, 0].legend(frameon=False, fontsize=8, title="median, 10-90% band", title_fontsize=8)
 for ax in axes[1]:
-    ax.set_xlabel("sample")
+    ax.set_xlabel("share of etch duration")
 fig.tight_layout(); fig.savefig(out / "datacard.png", dpi=130)
 print(json.dumps({k: card[k] for k in ("wafers", "normal", "abnormal", "series_length", "runs",
                                        "runs_abnormal_only", "length_by_class")}, indent=1))
