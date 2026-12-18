@@ -27,7 +27,10 @@ The UCI page's baselines (balanced error 0.335 to 0.401) used shuffled 10-fold C
 match the leaked row. Trained on earlier units and tested on later ones, the models are barely
 better than chance: the fail rate swings from 22% (July) to 3% (September), and what separates
 fails in a shuffled split does not carry forward in time. SECOM is useful for ranking sensors
-and studying drift, not as a fail predictor.
+and studying drift, not as a fail predictor. Why, in detail: [WHY_SECOM_FAILS.md](../reports/process/secom/WHY_SECOM_FAILS.md)
+(`process/secom/drift.py`): the timestamp alone gets shuffled-CV AUC 0.67, the sensors drift so much
+that the first and second halves of the period are told apart with AUC 0.999, and the sensors that
+separate fails in one half are not the ones that do in the other.
 
 **Wafer** (`reports/process/wafer/results.json`)
 
@@ -50,8 +53,15 @@ Most abnormal wafers are deliberately odd test wafers ("Oxide dummy", "Nitride",
 python process/secom/datacard.py <dir with secom.data, secom_labels.data> reports/process/secom
 python process/secom/train.py    <same dir> reports/process/secom
 python process/wafer/datacard.py <dir holding normal/ and abnormal/> reports/process/wafer
+python process/secom/drift.py    <secom dir> reports/process/secom
 python process/wafer/train.py    <same dir> reports/process/wafer
+python process/wafer/export_model.py <wafer dir> reports/process/wafer models/process   # demo model
+python src/check_etch_twin.py    <wafer dir>                                            # NumPy twin check
 ```
+
+The Wafer model is in the demo app as the **Etch sensors** page (`app/pages/3_Etch_sensors.py`),
+scored by NumPy only (`src/etch_np.py`, `models/process/etch_np.npz`). Its example wafers are
+synthetic, drawn from group-average traces, because the raw data cannot be redistributed.
 
 Each loader stops if the counts differ from the published ones.
 

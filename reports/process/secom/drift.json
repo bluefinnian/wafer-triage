@@ -1,0 +1,131 @@
+{
+ "note": "Why SECOM fails under a time split: drift and time-clustered fails. Run train.py first.",
+ "time_only": {
+  "shuffled_cv_auc": 0.669,
+  "shuffled_cv_ci95": [
+   0.608,
+   0.726
+  ],
+  "time_split_auc": 0.555,
+  "sensors_shuffled_cv_auc_from_train_py": 0.7363,
+  "sensors_time_split_auc_from_train_py": 0.5754
+ },
+ "bursts": {
+  "base_fail_rate": 0.0664,
+  "p_fail_after_fail": 0.1731,
+  "p_fail_after_pass": 0.0588,
+  "fails_within_24h_of_another_fail": 0.923,
+  "p_fail_after_fail_if_order_random_95pct": 0.1058
+ },
+ "adversarial_first_vs_second_half_auc": 0.999,
+ "sensors_shifted_over_half_sd_between_halves": "50/446",
+ "sensors_whose_missing_share_moves_over_20pts": 32,
+ "effect_size_first_vs_second_half": {
+  "correlation": 0.103,
+  "top20_overlap": 1,
+  "sign_flips_among_first_half_top20": 9
+ },
+ "top20_logistic_overlap_between_consecutive_time_folds": [
+  3,
+  12,
+  10,
+  11
+ ],
+ "blocked_cv_gradient_boosting": {
+  "shuffled": {
+   "auc": 0.736,
+   "mean_train_units": 1253
+  },
+  "blocked_gap_0h": {
+   "auc": 0.686,
+   "ci95": [
+    0.634,
+    0.735
+   ],
+   "mean_train_units": 1488
+  },
+  "blocked_gap_24h": {
+   "auc": 0.638,
+   "ci95": [
+    0.587,
+    0.686
+   ],
+   "mean_train_units": 1437
+  },
+  "blocked_gap_72h": {
+   "auc": 0.618,
+   "ci95": [
+    0.559,
+    0.671
+   ],
+   "mean_train_units": 1354
+  }
+ },
+ "weekly": [
+  {
+   "week": 0,
+   "units": 24,
+   "fails": 5
+  },
+  {
+   "week": 1,
+   "units": 48,
+   "fails": 10
+  },
+  {
+   "week": 2,
+   "units": 98,
+   "fails": 9
+  },
+  {
+   "week": 3,
+   "units": 49,
+   "fails": 6
+  },
+  {
+   "week": 4,
+   "units": 219,
+   "fails": 26
+  },
+  {
+   "week": 5,
+   "units": 144,
+   "fails": 6
+  },
+  {
+   "week": 6,
+   "units": 154,
+   "fails": 5
+  },
+  {
+   "week": 7,
+   "units": 90,
+   "fails": 2
+  },
+  {
+   "week": 8,
+   "units": 119,
+   "fails": 7
+  },
+  {
+   "week": 9,
+   "units": 180,
+   "fails": 2
+  },
+  {
+   "week": 10,
+   "units": 167,
+   "fails": 10
+  },
+  {
+   "week": 11,
+   "units": 169,
+   "fails": 15
+  },
+  {
+   "week": 12,
+   "units": 106,
+   "fails": 1
+  }
+ ]
+}
