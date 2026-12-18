@@ -20,6 +20,8 @@ ev = J("eval/evaluation.json")["supervised"]; ev0 = J("eval_seed0/evaluation.jso
 ss = J("seed_study.json"); sm = ss["summary"]; best = ss["best_seed_by_val_macro_f1"]; rt = J("routing_test.json"); tp = J("throughput.json")
 ng = J("novelty_gate.json"); ab = J("attribution/ablation.json"); ml = J("multilabel_eval.json")["ml_joint"]; tr = J("trends_eval.json")
 el = J("edge_loc_fix.json"); sens = json.load(open(f"{ROOT}/models/final/sensitivity.json"))["levels"]; nr = cal["no_review"]; ck = nr["checker"]
+ens = J("synth/eval_multilabel_ensemble.json"); pipe = J("synth/pipeline_eval.json")["test"]
+etch = json.load(open(f"{ROOT}/models/process/etch_meta.json")); sec = J("process/secom/results.json")["schemes"]; dr = J("process/secom/drift.json")
 m = ev["metrics"]; pct = lambda x, d=1: f"{100 * x:.{d}f}%"
 ci = lambda k: "%.3f [%.3f, %.3f]" % (m[k]["value"], *m[k]["ci95"])
 spread = lambda k, f=lambda v: "%.3f" % v: "%s ± %s (%s to %s)" % (f(sm[k]["mean"]), f(sm[k]["sd"]), f(sm[k]["min"]), f(sm[k]["max"]))
@@ -36,12 +38,13 @@ def table(rows, widths, head=True, size=7.4):
 
 P_ = lambda s: Paragraph(s, ParagraphStyle("c", parent=B, fontSize=7.4, leading=9))
 weak = sorted(CL[1:], key=lambda c: m["recall_" + c]["value"])[:2]
-story = [Paragraph("Wafer triage: automatic defect calls for wafer test maps", T),
+story = [Paragraph("Wafer triage: automatic defect calls for wafer test maps, and two sensor datasets", T),
          Paragraph("A CPU-only tool that reads wafer test maps (STDF, SEMI E142, CSV), says which defect pattern each wafer shows, "
                    "flags new patterns and unknown products, and watches each product and tester for trends. Built on WM-811K (811,457 "
                    "real fab maps, 172,950 labelled) and MixedWM38 (overlapping defects). All scores below are on lots the model never saw "
                    "(lot-grouped split, 1,616 test lots, 25,935 labelled maps), with 95% intervals from resampling whole lots, and with the "
-                   "spread over 10 independently trained models (seeds).", S),
+                   "spread over 10 independently trained models (seeds). Sections 9 and 10 add a synthetic stress test and two process-sensor datasets "
+                   "(plasma-etch traces, which work, and SECOM line sensors, which do not once tested on later units).", S),
          Paragraph("1. Headline numbers, and how much they move between training runs", H),
          Paragraph(f"The defect CNN was trained 10 times with different random seeds, same recipe. For each seed the whole system (calibration, thresholds, "
                    f"second-stage checker) was rebuilt from validation lots only, then scored on test lots. The shipped model is seed {best}, chosen by "
@@ -83,7 +86,9 @@ story = [Paragraph("Wafer triage: automatic defect calls for wafer test maps", T
                    f"test split: mean per-type F1 {ml['mwm']['mean_label_f1']:.3f} [{ml['mwm']['mean_label_f1_ci'][0]:.3f}, {ml['mwm']['mean_label_f1_ci'][1]:.3f}], exact set "
                    f"of types on {pct(ml['mwm']['exact_match'])} of wafers. On WM-811K test lots it keeps macro-F1 {ml['wm811k']['macro_f1_9class']:.3f}, so learning mixed "
                    f"defects cost nothing on real single defects. A model trained on MixedWM38 alone scored 0.31 there. (One seed: at about 80 minutes per run on "
-                   f"this machine, the 10-seed study covered the defect CNN only.)", B),
+                   f"this machine, the 10-seed study covered the defect CNN only.) Since then a second type model trained the same way plus synthetic maps is "
+                   f"averaged in (section 9); with it, MixedWM38 exact set is {pct(ens['test']['ensemble']['mixedwm38_test']['exact_set'])} and WM-811K macro-F1 "
+                   f"{ens['test']['ensemble']['wm811k_test_macro_f1_9class']:.3f}.", B),
          Paragraph("5. Fits into a fab: formats, deployment, reviewer, trends", H),
          Paragraph("<b>In and out:</b> reads STDF V4 (lot, product, tester, time, hard and soft bins per die), SEMI E142 XML and CSV; writes CSV, JSON and E142 with the "
                    "call stored as an extra overlay. <b>Runs as</b> a command, a web API with a key, or a watched drop folder; one Docker image (310 MB, NumPy only, "
@@ -125,11 +130,54 @@ story = [Paragraph("Wafer triage: automatic defect calls for wafer test maps", T
                    f"<b>Attribution:</b> integrated gradients and ablation show the model looks at the failing dies, not the map edge: removing edge-band failures "
                    f"changes 99% of Edge-Ring calls but 7% of Center calls. It uses the wafer outline as a reference frame, and with every failing die removed it "
                    f"still calls {ab['A_pred_distribution']['Loc']:,} of 25,935 test maps \"Loc\" because it never saw a clean wafer; clean wafers are routed by rule.", B),
-         Paragraph("9. Caveats", H),
+         PageBreak(),
+         Paragraph("9. Synthetic wafers: where the tool breaks, and naming mixed defects", H),
+         Paragraph(f"A rule-based generator draws wafer maps with no third-party data (grids 18 to 120 dies, flats, edge exclusion, uneven background noise, "
+                   f"pattern strength 50 to 100%). A held-out synthetic test set (16,500 maps, never trained on or used for a threshold) shows where the "
+                   f"no-reviewer pipeline breaks: it misses {pct(pipe['defect_miss_rate'])} of synthetic defects (0.78% on WM-811K) and flags "
+                   f"{pct(pipe['false_alarm_rate_on_none'])} of synthetic good wafers. Detection falls off below about 35% pattern strength for Scratch, "
+                   f"Edge-Ring, Edge-Loc and Loc.", B),
+         Paragraph(f"The weakest spot was naming every type on mixed wafers drawn in a style the type model had not seen: only "
+                   f"{pct(ens['test']['shipped']['synthetic_test_mixed_exact'])} of synthetic mixed wafers got exactly the right set. A type model retrained with "
+                   f"synthetic maps fixed most of that but lost {-100 * ens['test']['synthetic_model_alone']['vs_shipped']['mixedwm38_exact']['diff']:.1f} points on "
+                   f"MixedWM38, so it was not swapped in. Averaging the two models' probabilities (weight {ens['picked_w']} on the synthetic-trained one, chosen on "
+                   f"validation sets only) keeps the real-data results and gains on the new style (full no-reviewer pipeline, synthetic mixed wafers named exactly: "
+                   f"{pct(pipe['per_class']['mixed']['types_exact'])}):", B),
+         table([["Type model", "MixedWM38 exact set", "WM-811K macro-F1", "Synthetic mixed wafers exact"],
+                ["Before (single model)", pct(ens['test']['shipped']['mixedwm38_test']['exact_set']), "%.3f" % ens['test']['shipped']['wm811k_test_macro_f1_9class'], pct(ens['test']['shipped']['synthetic_test_mixed_exact'])],
+                ["Synthetic-trained model alone", pct(ens['test']['synthetic_model_alone']['mixedwm38_test']['exact_set']), "%.3f" % ens['test']['synthetic_model_alone']['wm811k_test_macro_f1_9class'], pct(ens['test']['synthetic_model_alone']['synthetic_test_mixed_exact'])],
+                ["Shipped: average of both", pct(ens['test']['ensemble']['mixedwm38_test']['exact_set']), "%.3f" % ens['test']['ensemble']['wm811k_test_macro_f1_9class'], pct(ens['test']['ensemble']['synthetic_test_mixed_exact'])]],
+               [55 * mm, 35 * mm, 35 * mm, 45 * mm]),
+         Paragraph(f"Against the single model, paired over the same maps: MixedWM38 exact {100 * ens['test']['ensemble']['vs_shipped']['mixedwm38_exact']['diff']:+.1f} points "
+                   f"[{100 * ens['test']['ensemble']['vs_shipped']['mixedwm38_exact']['ci95'][0]:+.1f}, {100 * ens['test']['ensemble']['vs_shipped']['mixedwm38_exact']['ci95'][1]:+.1f}], "
+                   f"synthetic mixed exact {100 * ens['test']['ensemble']['vs_shipped']['synthetic_mixed_exact']['diff']:+.1f} points "
+                   f"[{100 * ens['test']['ensemble']['vs_shipped']['synthetic_mixed_exact']['ci95'][0]:+.1f}, {100 * ens['test']['ensemble']['vs_shipped']['synthetic_mixed_exact']['ci95'][1]:+.1f}]. "
+                   f"Caution: the synthetic test set comes from the same generator the second model trained on, so part of that gain is learning the generator; "
+                   f"only real mixed-defect wafers from a fab can show how much carries over. Fine-tuning the single model on synthetic maps (while keeping it "
+                   f"close to its old outputs on real maps) was also tried and lost real-data accuracy without matching the gain. One training seed each.", S),
+         Paragraph("10. Process sensor data: a separate model that works, and one that does not", H),
+         Paragraph(f"<b>Plasma etch (Olszewski, CMU 2001).</b> 1,194 wafers, each with six chamber sensor traces (RF power, pressure, two emission lines, DC "
+                   f"bias); 127 abnormal. Run ids alone would give the label away (most runs hold only normal or only abnormal wafers), so whole production "
+                   f"runs are held out. Gradient boosting on the resampled traces reaches ROC AUC {etch['grouped_by_run']['roc_auc']['value']:.3f} "
+                   f"[{etch['grouped_by_run']['roc_auc']['ci95'][0]:.3f}, {etch['grouped_by_run']['roc_auc']['ci95'][1]:.3f}]; with thresholds chosen on training runs "
+                   f"it catches {etch['out_of_fold_fold_thresholds']['abnormal_caught']} abnormal wafers and flags {etch['out_of_fold_fold_thresholds']['normal_flagged']} normal ones "
+                   f"(run length alone: AUC {etch['grouped_by_run']['length_only_roc_auc']['value']:.2f}). Most abnormal wafers are deliberately odd test wafers, which "
+                   f"are easy; true process faults are rare in the data. It is in the demo as the Etch sensors page (NumPy only, synthetic example wafers, "
+                   f"since the raw data states no licence and is not redistributed).", B),
+         Paragraph(f"<b>SECOM (UCI, CC BY 4.0).</b> 1,567 units, 590 anonymised sensors, 104 fails. Shuffled cross-validation gives ROC AUC "
+                   f"{sec['LEAKED_shuffled']['models']['gradient_boosting']['roc_auc']['value']:.2f}, like the published baselines; trained on earlier units and tested "
+                   f"on later ones it gives {sec['time_ordered']['models']['logistic_l2']['roc_auc']['value']:.2f}, barely above chance. The timestamp alone reaches "
+                   f"{dr['time_only']['shuffled_cv_auc']:.2f} under shuffling, fails come in bursts (next unit fails {pct(dr['bursts']['p_fail_after_fail'], 0)} of the time after a fail, "
+                   f"{pct(dr['bursts']['p_fail_after_pass'], 0)} after a pass), the first and second halves of the period are told apart from the sensors with AUC "
+                   f"{dr['adversarial_first_vs_second_half_auc']:.3f}, and the sensors that separate fails in one half are not the ones that do in the other "
+                   f"(effect-size correlation {dr['effect_size_first_vs_second_half']['correlation']:.2f}). SECOM's published accuracy is mostly leakage across time; "
+                   f"it is kept as a write-up on drift (reports/process/secom/WHY_SECOM_FAILS.md), not shipped.", B),
+         Image(f"{R}/process/secom/drift.png", width=180 * mm, height=50 * mm),
+         Paragraph("11. Caveats", H),
          Paragraph("All data is public and historical: WM-811K (one fab, years old, pass/fail only) and MixedWM38 (partly simulated, no lots). Nothing here shows the "
                    "numbers hold on a fab's current production. That needs a shadow-mode pilot on real STDF data with bins, with reviewer corrections fed back "
                    "into training. The labelled set holds almost no clean wafers and none from 7+ products; the routing rules cover both, the model alone does not. "
-                   "Bins are carried and shown but not learned from.", B)]
+                   "Bins are carried and shown but not learned from. The sensor datasets come from other fabs and years and cannot be joined to the maps.", B)]
 SimpleDocTemplate(f"{R}/SUMMARY.pdf", pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=11 * mm, bottomMargin=10 * mm,
                   title="Wafer triage summary").build(story)
 print("ok")

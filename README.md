@@ -67,6 +67,8 @@ for s in 1 2 3 4 5 6 7 8 9; do python train_classifier.py --out ../models/superv
 python seed_study.py 0 1 2 3 4 5 6 7 8 9           # -> reports/seed_study.json (spread, best seed by validation)
 python edge_loc_fix.py ../models/final/model.pt    # checker variants for the Edge-Loc misses -> reports/edge_loc_fix.json
 python adopt_best.py ../models/supervised_s1/model.pt   # calibration, novelty gate, checker, sensitivity, NumPy copy, reports
+python eval_multilabel_ensemble.py               # type-model weight (needs data/synth from build_synth.py); recorded in calibration.json "multilabel.ensemble"
+python export_numpy.py ../models/final && python check_numpy_twin.py
 python summary_figures.py && python make_summary.py
 ```
 
@@ -110,7 +112,7 @@ Tests: `python -m pytest tests -q` (synthetic STDF to alert, no dataset needed).
 ## Caveats (details in the summary)
 
 - All data is public and historical (WM-811K: one fab, pass/fail only; MixedWM38: partly simulated, no lots). A shadow-mode pilot on a fab's current STDF data is the only way to show the numbers hold in production.
-- The 10-seed study covers the defect CNN. The multi-label CNN (about 80 minutes per run on 4 CPU cores) has one seed.
+- The 10-seed study covers the defect CNN. The multi-label CNNs (about 80 minutes per run on 4 CPU cores) have one seed each. Two are averaged to name defect types (`multilabel.pt` and `multilabel_synth.pt`, weight 0.6 on the second): synthetic mixed wafers named exactly went from 10% to 31% with no loss on MixedWM38 or WM-811K ([details](reports/synth/RESULTS.md)); the synthetic test shares a generator with the second model's training data, so real fab mixed-defect wafers are needed to confirm it.
 - The Edge-Loc fix is measured on MixedWM38's own test split, which comes from the same partly simulated source and holds only 57 normal wafers.
 - The labelled set holds almost no clean wafers, and none from 7+ products that appear unlabelled. The routing rules cover both, and the model alone does not.
 - Attribution, unknown-pattern clustering and the semi-supervised test were run on the seed-0 model.
