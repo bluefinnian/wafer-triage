@@ -15,3 +15,4 @@ data/wm/
 models/synth_exp/*/model.pt
 !models/synth_exp/ml_joint_synth_s0/model.pt
 models/synth_exp/*.log
+models/synth_exp/DONE
