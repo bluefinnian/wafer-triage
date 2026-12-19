@@ -1,0 +1,1552 @@
+position,row,lot,original_label,status,clean_label,reason,oof_suggested,oof_p_suggested,oof_p_original,review_call
+711,806,3d8c11fab76c,none,exclude,,identical map elsewhere carries a different label,Loc,0.4768,0.2985,
+905,1043,bd9777909b8d,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6068,0.2664,
+908,1048,bd9777909b8d,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8109,0.1868,Edge-Loc
+916,1058,cb5d70fc46b8,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6444,0.295,
+931,1074,cb5d70fc46b8,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5889,0.2215,
+1003,1153,f8df15af5187,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7101,0.0714,
+1024,1176,4e1a597c7467,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6959,0.1864,
+1419,1648,913597944f2d,none,exclude,,review unclear,Loc,0.8041,0.1085,?
+1422,1652,6cc98fea83d7,none,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.7581,0.1038,
+1459,1695,7ac35cc7badb,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7612,0.1805,
+1665,1945,ae75e98a0e01,none,exclude,,review unclear,Loc,0.9059,0.0234,?
+1804,2099,ca9ca15e7d33,none,exclude,,review unclear,Loc,0.8711,0.0797,?
+2035,2361,df76ea8e0ba8,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6793,0.1128,
+2125,2468,74b93338eaf2,none,exclude,,identical map elsewhere carries a different label,none,0.7653,0.7653,
+2189,2535,922244559dc5,Edge-Loc,exclude,,review unclear,none,0.9429,0.0452,?
+2216,2566,cb630a55b3dc,none,exclude,,review unclear,Loc,0.8363,0.0521,?
+2249,2603,5e9c1731e4b9,Center,exclude,,identical map elsewhere carries a different label,none,0.9074,0.0651,
+2322,2693,4a75d28fe74d,none,exclude,,review unclear,Loc,0.8056,0.1011,?
+2749,3153,ea58f114f22d,none,exclude,,identical map elsewhere carries a different label,none,0.7446,0.7446,
+2935,3359,c0817f1e9659,Scratch,exclude,,review unclear,none,0.9623,0.0231,?
+3054,3487,ac077a4a5d05,Loc,exclude,,review unclear,Scratch,0.8734,0.1234,?
+3109,3549,eed86d6d771f,none,exclude,,review unclear,Edge-Loc,0.8527,0.1323,?
+3329,3792,a0f10f44d317,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6848,0.3093,
+3377,3844,fe3ca7b7ef30,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6695,0.1264,
+3410,3881,b6e906a80635,none,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.8458,0.0666,?
+3568,4056,1449617616dc,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7087,0.0528,
+3619,4113,85938b1a6337,none,exclude,,review unclear,Loc,0.8447,0.0646,?
+3858,4378,343ec3c06125,none,exclude,,identical map elsewhere carries a different label,none,0.4852,0.4852,
+4056,4596,c6a20a9d0e3a,Scratch,exclude,,review unclear,none,0.9654,0.0307,?
+4170,4722,446f43e9bf5f,Scratch,exclude,,review unclear,Edge-Loc,0.9581,0.0052,?
+4248,4806,8d1ad1de02e3,none,exclude,,review unclear,Edge-Loc,0.8126,0.0761,?
+4338,4899,8e85fc4128ca,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6676,0.2992,
+4421,4990,8781710ccefa,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6115,0.1925,
+4459,5028,677bf2cefdcc,none,exclude,,review unclear,Loc,0.8066,0.0833,?
+4535,5107,1774279d4842,Edge-Ring,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9329,0.0671,Edge-Loc
+4774,5365,4213d22f66a7,none,exclude,,identical map elsewhere carries a different label,none,0.6116,0.6116,
+5167,5805,f9adbdea14b4,Edge-Loc,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.6193,0.6193,
+5216,5859,5a0a8b87574d,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7768,0.1997,
+5297,5945,ad758ea23df1,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6314,0.3328,
+5306,5954,20d5d2980781,Center,exclude,,identical map elsewhere carries a different label,Loc,0.8983,0.092,?
+5426,6085,4764577160e6,Edge-Ring,exclude,,review unclear,Edge-Loc,0.9696,0.0304,?
+5435,6094,4764577160e6,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7747,0.0353,
+5605,6273,5a70720ad93d,Edge-Loc,exclude,,review unclear,Loc,0.8545,0.144,?
+5667,6341,d1f14ed9f07f,none,exclude,,identical map elsewhere carries a different label,Loc,0.8723,0.0764,?
+5684,6359,e2b0d5becb09,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6594,0.2781,
+5686,6362,e2b0d5becb09,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7681,0.052,
+5974,6673,7fe16e2ae2b3,Edge-Ring,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.97,0.03,?
+6065,6769,8214688c3dad,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7218,0.0465,
+6204,6917,ad3f99d73cdb,Edge-Ring,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.9503,0.048,?
+6384,7140,b72e49be1d0d,none,exclude,,identical map elsewhere carries a different label,none,0.9902,0.9902,
+6431,7202,33f0ad974544,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7761,0.0115,
+6433,7204,33f0ad974544,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7134,0.0338,
+6434,7205,33f0ad974544,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6718,0.0615,
+6435,7206,33f0ad974544,none,exclude,,review unclear,Loc,0.8077,0.0079,?
+6436,7207,33f0ad974544,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6545,0.0744,
+6475,7293,c2ffcbc3d976,Center,keep,Center,review: given label right,Loc,0.8679,0.1259,K
+6478,7296,c2ffcbc3d976,Loc,keep,Loc,review: given label right,Donut,0.8933,0.1063,K
+6512,7341,c5c5ac53cc60,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7983,0.0729,
+6513,7342,c5c5ac53cc60,Donut,exclude,,review unclear,Loc,0.8308,0.1625,?
+6518,7348,c5c5ac53cc60,Donut,keep,Donut,"low-confidence flag, not reviewed",Loc,0.7652,0.2228,
+6571,7408,403464e70367,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.556,0.2149,
+6647,7535,45ac826e2068,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9138,0.082,Edge-Loc
+6669,7562,bae4ef141def,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6487,0.0511,
+6754,8103,d254143939a0,Donut,exclude,,review unclear,Loc,0.8926,0.0777,?
+6810,12489,0f682c1e22c1,Edge-Ring,exclude,,review unclear,Edge-Loc,0.823,0.1764,?
+6811,12499,d6b56fa3bfbf,Loc,keep,Loc,review: given label right,Center,0.9051,0.0941,K
+6894,12693,43304e85884f,Edge-Ring,keep,Edge-Ring,review: given label right,Donut,0.8732,0.0612,K
+7107,17225,b375009c9d1a,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.8915,0.1085,K
+8314,30295,7073d974c2de,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8625,0.0345,?
+8315,30320,ba04cb20fbe0,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8608,0.0523,?
+8333,31202,74f6f751795e,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7755,0.1955,
+8366,35830,e4903de60947,Edge-Ring,exclude,,review unclear,Random,0.9936,0.0035,?
+8615,53740,5762edfb100e,Donut,keep,Donut,"low-confidence flag, not reviewed",Scratch,0.7409,0.2591,
+8630,54330,15a3fc85bd85,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.8656,0.1332,K
+8775,59944,75612617221e,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7055,0.0963,
+8846,68390,1294332ba67b,Donut,keep,Donut,review: given label right,Scratch,0.8031,0.1931,K
+8847,68391,1294332ba67b,Donut,keep,Donut,review: given label right,Scratch,0.8326,0.1603,K
+8848,68415,9c1a3980910e,Donut,keep,Donut,"low-confidence flag, not reviewed",Scratch,0.7302,0.2656,
+8849,68416,9c1a3980910e,Donut,keep,Donut,review: given label right,Scratch,0.8124,0.1811,K
+8889,70149,dcea3e0dbdd5,Loc,exclude,,review unclear,Edge-Loc,0.8868,0.1112,?
+8948,73634,6bd8b3a4b618,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7639,0.2361,
+8966,75188,1704af52a6b1,Loc,exclude,,review unclear,Edge-Loc,0.838,0.1611,?
+9010,76939,aa53a6efc13b,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7424,0.255,
+9059,80641,e3b1e7d42e34,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.7476,0.1577,
+9061,80665,3ccb3a9e2d4b,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.6084,0.2367,
+9159,84094,e4821c96e05b,none,keep,none,review: given label right,Loc,0.8107,0.019,K
+9490,100316,243514b0b71d,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5735,0.0893,
+9513,105569,c4689baaba33,Donut,keep,Donut,review: given label right,Edge-Loc,0.9152,0.0001,K
+9589,107674,d35f27944b5f,Loc,exclude,,review unclear,Edge-Loc,0.9973,0.0026,?
+9594,108540,bacb0bdb5e25,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9602,0.0389,K
+9838,127042,1ad83c59090e,Center,keep,Center,review: given label right,none,0.9776,0.0039,K
+9839,127067,c90259dd12dd,Center,exclude,,review unclear,none,0.942,0.0296,?
+9898,136626,8ed5b439972b,Scratch,exclude,,review unclear,Random,0.987,0.002,?
+10222,143923,2606c6b16bee,Center,keep,Center,"low-confidence flag, not reviewed",Scratch,0.5806,0.0041,
+10434,150499,c03fcc067977,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.7021,0.2912,
+10907,169474,5b927f8c96e1,Scratch,keep,Scratch,review: given label right,Edge-Loc,0.9723,0.0005,K
+10948,172930,33acc9b9e473,Center,keep,Center,review: given label right,none,0.9449,0.0394,K
+10949,172955,507f2815d99f,Center,exclude,,review unclear,none,0.9531,0.0306,?
+11139,180176,540bc4a637d8,Center,exclude,,review unclear,none,0.9726,0.0121,?
+11242,183675,9c6ffec77e1f,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.947,0.053,K
+11851,193123,700bc7073ad1,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5582,0.187,
+11857,194159,dc64ddf17422,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.823,0.13,K
+12332,200110,52a521008389,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9935,0.0061,K
+12442,200271,62ef4bdc193f,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9711,0.0289,K
+12683,207209,1e55d1535e3e,Random,keep,Random,"low-confidence flag, not reviewed",Loc,0.6612,0.1386,
+12999,220248,ef9185918506,Random,exclude,,review unclear,Loc,0.8009,0.0185,?
+13004,220258,c09d9f142216,Random,keep,Random,"low-confidence flag, not reviewed",Loc,0.7952,0.0274,
+13014,220272,c09d9f142216,Random,keep,Random,"low-confidence flag, not reviewed",Loc,0.6459,0.0715,
+13339,223797,b868b5092211,Scratch,keep,Scratch,review: given label right,none,0.9685,0.0189,K
+13381,225751,73aef4912869,Edge-Ring,keep,Edge-Ring,review: given label right,Scratch,0.9994,0.0003,K
+13386,225833,3162dc8d83b7,Scratch,keep,Scratch,review: given label right,none,0.9372,0.0144,K
+13914,235762,c69b856cc3a3,Loc,exclude,,review unclear,Edge-Loc,0.8613,0.1223,?
+13916,235831,46e547981249,Loc,exclude,,review names a third class,Scratch,0.8144,0.1773,Edge-Loc
+13923,236111,13ac0e8a082d,Edge-Ring,exclude,,review unclear,Edge-Loc,0.9708,0.0291,?
+14048,237110,085186e0e779,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.587,0.3769,
+14091,238051,a964e0e49d66,Scratch,exclude,,review unclear,none,0.9527,0.0138,?
+14119,239342,700afc48f178,Scratch,exclude,,review unclear,Edge-Loc,0.9546,0.0104,?
+14263,241798,5746b20ad777,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5767,0.2909,
+14602,242355,3711bdf34e4a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7026,0.2353,
+14648,242426,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5706,0.1948,
+14650,242428,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5682,0.174,
+14654,242432,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6203,0.0667,
+14655,242433,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.561,0.2024,
+14656,242434,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5665,0.1557,
+14657,242435,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5591,0.2304,
+14658,242436,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5949,0.1947,
+14660,242438,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6488,0.0686,
+14662,242442,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5564,0.0974,
+14666,242446,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.588,0.1483,
+14668,242448,e87d627f1b75,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6071,0.1467,
+14792,242581,50cdefd8a1ec,Scratch,keep,Scratch,review: given label right,none,0.9807,0.0135,K
+14840,242631,b9f1dc80c28d,Scratch,keep,Scratch,review: given label right,none,0.9434,0.0405,K
+15033,243973,dd6c6716f630,Edge-Ring,keep,Edge-Ring,review: given label right,none,0.9349,0.0161,K
+15056,244274,5475ba55287f,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.797,0.203,
+15070,244331,cc0c17a85306,Edge-Loc,exclude,,review unclear,none,0.9664,0.0231,?
+15307,244663,cbc13113ec93,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5829,0.1015,
+15329,244685,e313f87c0fe6,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5741,0.107,
+15334,244690,e313f87c0fe6,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5861,0.2367,
+15347,244704,502d73a3510a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6683,0.1693,
+15349,244706,502d73a3510a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6378,0.1969,
+15353,244710,502d73a3510a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6201,0.0496,
+15356,244713,502d73a3510a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5894,0.0965,
+15359,244716,502d73a3510a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5994,0.2216,
+15735,245114,63c34ca08664,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5946,0.3288,
+15923,245368,75f82cbac9a5,none,exclude,,review unclear,Edge-Loc,0.9017,0.0815,?
+16414,247199,9b4a274f6751,none,keep,none,"low-confidence flag, not reviewed",Loc,0.719,0.062,
+16556,247357,2bfb9f6df326,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8102,0.1831,Edge-Loc
+16746,247722,a9d23dcfdaa1,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6028,0.1439,
+16748,247725,40e92096c5a9,none,relabel,Random,model and review agree,Random,0.9284,0.059,Random
+16753,247731,40e92096c5a9,none,relabel,Random,model and review agree,Random,0.8999,0.0951,Random
+16755,247734,40e92096c5a9,none,relabel,Random,model and review agree,Random,0.9369,0.0453,Random
+16756,247735,40e92096c5a9,none,relabel,Random,model and review agree,Random,0.8846,0.113,Random
+16760,247740,40e92096c5a9,none,relabel,Random,model and review agree,Random,0.9085,0.0892,Random
+16762,247743,40e92096c5a9,none,relabel,Random,model and review agree,Random,0.9112,0.0861,Random
+16763,247744,40e92096c5a9,none,relabel,Random,model and review agree,Random,0.9647,0.0343,Random
+16917,248517,87fb8aa4f307,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7439,0.1126,
+16973,249138,f962dfdc10a6,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7772,0.1826,
+16983,249148,f962dfdc10a6,none,exclude,,review unclear,Edge-Loc,0.9331,0.0401,?
+17009,249174,b611e3fc0bb7,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7748,0.0178,
+17091,249262,78b3b3da9139,none,exclude,,review unclear,Scratch,0.8302,0.0065,?
+17216,249392,ff8ff3516334,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6604,0.0325,
+17287,249475,f5d16b215918,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6269,0.1266,
+17443,249641,9be3b93fbcd2,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.5874,0.0052,
+17446,249645,9be3b93fbcd2,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6852,0.0706,
+17481,250179,d1917523a057,none,relabel,Random,model and review agree,Random,0.9884,0.0112,Random
+17482,250180,d1917523a057,none,relabel,Random,model and review agree,Random,0.9228,0.0755,Random
+17483,250181,d1917523a057,none,relabel,Random,model and review agree,Random,0.9759,0.0225,Random
+17484,250182,d1917523a057,none,relabel,Random,model and review agree,Random,0.9855,0.0056,Random
+17486,250193,d1917523a057,none,relabel,Random,model and review agree,Random,0.9724,0.0228,Random
+17487,250194,d1917523a057,none,relabel,Random,model and review agree,Random,0.9874,0.01,Random
+17489,250201,d1917523a057,none,relabel,Random,model and review agree,Random,0.9921,0.0071,Random
+17516,250229,2af8e3be3986,none,relabel,Random,model and review agree,Random,0.9929,0.0065,Random
+17531,250254,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.9078,0.0662,Random
+17532,250255,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.8988,0.0792,Random
+17533,250256,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.9645,0.031,Random
+17538,250261,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.9833,0.0108,Random
+17543,250266,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.9598,0.0337,Random
+17545,250268,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.9657,0.0162,Random
+17546,250269,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.9404,0.0498,Random
+17548,250272,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.9307,0.0587,Random
+17551,250275,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.935,0.0263,Random
+17552,250276,db4516f78f1d,none,relabel,Random,model and review agree,Random,0.967,0.0193,Random
+17553,250279,3c3df10a8f48,none,relabel,Random,model and review agree,Random,0.9985,0.0014,Random
+17555,250283,3c3df10a8f48,none,relabel,Random,model and review agree,Random,0.991,0.0082,Random
+17557,250285,3c3df10a8f48,none,relabel,Random,model and review agree,Random,0.9859,0.0047,Random
+17569,250311,21a3cd403737,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6685,0.1034,
+17608,250401,020de4af9da9,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.643,0.153,
+17658,250452,589421e56817,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6839,0.1329,
+17763,250560,55b97caca62e,Scratch,exclude,,review unclear,none,0.9453,0.0159,?
+17989,251271,c51946eabc12,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5952,0.1729,
+17991,251273,c51946eabc12,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5748,0.1922,
+17994,251276,c51946eabc12,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5601,0.1936,
+17995,251278,c51946eabc12,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6326,0.1333,
+17997,251280,c51946eabc12,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6386,0.1168,
+17998,251281,c51946eabc12,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5669,0.181,
+18007,251290,c51946eabc12,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5905,0.2257,
+18060,251641,0feb1bec10a9,none,relabel,Random,model and review agree,Random,0.9452,0.0382,Random
+18061,251642,0feb1bec10a9,none,relabel,Random,model and review agree,Random,0.9407,0.0509,Random
+18063,251644,0feb1bec10a9,none,relabel,Random,model and review agree,Random,0.9048,0.0763,Random
+18064,251645,0feb1bec10a9,none,relabel,Random,model and review agree,Random,0.9441,0.0513,Random
+18066,251647,0feb1bec10a9,none,relabel,Random,model and review agree,Random,0.9217,0.069,Random
+18067,251648,0feb1bec10a9,none,relabel,Random,model and review agree,Random,0.9142,0.0772,Random
+18070,251653,0feb1bec10a9,none,relabel,Random,model and review agree,Random,0.9426,0.0471,Random
+18073,251656,0feb1bec10a9,none,exclude,,review unclear,Random,0.9173,0.0629,?
+18076,251659,0feb1bec10a9,none,relabel,Random,model and review agree,Random,0.9538,0.035,Random
+18078,251662,0feb1bec10a9,none,relabel,Random,model and review agree,Random,0.9286,0.055,Random
+18096,251685,efd7d0d422bb,none,relabel,Random,model and review agree,Random,0.9628,0.013,Random
+18098,251687,efd7d0d422bb,none,relabel,Random,model and review agree,Random,0.9498,0.0265,Random
+18153,251743,b86aa872bbf0,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5611,0.1707,
+18154,251744,b86aa872bbf0,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5755,0.1351,
+18156,251746,b86aa872bbf0,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5871,0.1688,
+18158,251748,b86aa872bbf0,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5763,0.2163,
+18165,251756,b86aa872bbf0,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5863,0.1095,
+18168,251760,b86aa872bbf0,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6138,0.2119,
+18231,251825,2d02c350799a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6661,0.1757,
+18323,251951,3c604ec1f100,none,keep,none,review: given label right,Edge-Ring,0.9741,0.0075,K
+18828,252716,f7bd52a9de15,none,exclude,,review unclear,Center,0.9858,0.0081,?
+19113,253120,c6e4d28a8f1a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5936,0.2425,
+19117,253125,a5e828ff997c,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7583,0.0014,
+19136,253144,a5e828ff997c,Scratch,exclude,,review unclear,Edge-Loc,0.8676,0.0326,?
+19246,253288,9c725c766575,none,exclude,,review names a third class,Loc,0.8854,0.0479,Random
+19327,253440,89025e7ac220,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7621,0.1336,
+19422,255759,cf5ab6ae56d8,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7111,0.2787,
+19428,255766,cf5ab6ae56d8,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.79,0.1891,
+19430,255768,cf5ab6ae56d8,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7514,0.2393,
+19473,259176,48447e769b22,Center,keep,Center,review: given label right,Donut,0.9651,0.0168,K
+19500,261400,0f6a543ac421,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9036,0.0851,K
+19535,264429,8b6078f715c6,Scratch,exclude,,review unclear,none,0.968,0.0138,?
+19550,264658,eb8ffb0a1b55,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7863,0.2088,
+19552,264660,eb8ffb0a1b55,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7925,0.2058,
+19554,264662,eb8ffb0a1b55,Edge-Ring,exclude,,review unclear,none,0.9589,0.0045,?
+19562,264677,eb8ffb0a1b55,Edge-Ring,exclude,,review unclear,none,0.9401,0.0187,?
+19595,265145,3b1c78f7e172,Edge-Ring,exclude,,review unclear,none,0.9617,0.0034,?
+19614,265565,055b4a24291f,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.9026,0.0971,K
+19741,266781,5f0a7312ca10,Center,exclude,,review unclear,none,0.958,0.0268,?
+19831,268694,9aeed9d1e37d,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9316,0.0656,K
+20078,270469,d8d16840b7d2,Scratch,exclude,,review unclear,Center,0.9471,0.001,?
+20092,270936,c3efcfe290dc,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7326,0.1991,
+20160,276162,7d05de0400a2,Edge-Loc,exclude,,review unclear,Random,0.9611,0.037,?
+20162,276261,19a0a0692335,Random,keep,Random,"low-confidence flag, not reviewed",Loc,0.6861,0.0121,
+20163,276266,19a0a0692335,Random,keep,Random,"low-confidence flag, not reviewed",Loc,0.7997,0.0454,
+20223,278540,24b269020b4f,Random,exclude,,review unclear,Donut,0.8485,0.1299,?
+20245,278607,e53884e49775,Loc,keep,Loc,review: given label right,Donut,0.9333,0.0666,K
+20295,278973,6a51b81d54a6,Loc,keep,Loc,review: given label right,Donut,0.9101,0.0896,K
+20435,279521,4b8ad5084463,Donut,keep,Donut,"low-confidence flag, not reviewed",Loc,0.7351,0.255,
+20461,279575,7975519a1b1f,Donut,keep,Donut,"low-confidence flag, not reviewed",Loc,0.7169,0.2813,
+20467,279606,1b978e9c3cab,Center,keep,Center,review: given label right,Donut,0.9516,0.012,K
+20472,279684,bfd4cac397f8,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6342,0.2757,
+20508,279896,7162ba2c7aab,Donut,keep,Donut,"low-confidence flag, not reviewed",Loc,0.6397,0.2189,
+20527,279977,73d54cbbf260,Center,keep,Center,review: given label right,Donut,0.8798,0.0614,K
+20563,280049,857e641f964d,Loc,keep,Loc,review: given label right,Donut,0.9423,0.0574,K
+20572,280125,bc0e7b82c9ce,Edge-Loc,exclude,,review unclear,Loc,0.9639,0.0278,?
+20574,280129,9b6a0ae9f9f0,Loc,exclude,,review unclear,Donut,0.9165,0.0824,?
+20579,280164,6473e817ec4f,Loc,exclude,,review unclear,Donut,0.9241,0.0583,?
+20712,283373,b1f0a570563f,Random,keep,Random,"low-confidence flag, not reviewed",Loc,0.7132,0.0581,
+20713,283388,4a211551d0cb,Random,keep,Random,"low-confidence flag, not reviewed",Loc,0.7248,0.0552,
+20724,284745,1b0f3b66e382,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6949,0.2315,
+20741,286914,17c2b26cb5d3,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7904,0.2096,
+20748,287226,5986fbb31e2e,Scratch,keep,Scratch,review: given label right,none,0.9809,0.0051,K
+20750,287658,72e7cdde9883,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7119,0.2575,
+20809,291908,d14f4397ef50,Scratch,keep,Scratch,review: given label right,none,0.9343,0.0374,K
+21258,300468,c934b0015df0,Loc,exclude,,review unclear,none,0.9543,0.0093,?
+21322,304840,48285895e589,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6103,0.2476,
+21333,306502,e0437d449710,Loc,exclude,,review unclear,none,0.951,0.0071,?
+21368,307468,a9be22815521,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8864,0.0778,Edge-Loc
+21399,309685,c97c8b3b264b,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6833,0.2871,
+21437,311624,eec65b1d675c,Edge-Ring,keep,Edge-Ring,review: given label right,none,0.9375,0.0054,K
+21438,311643,0fb6c1236eab,Edge-Ring,keep,Edge-Ring,review: given label right,none,0.9842,0.0017,K
+21441,311898,9fe37678654d,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.9269,0.073,K
+21451,313684,3fa1a49bdc1c,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9415,0.0578,Edge-Loc
+21452,313686,3fa1a49bdc1c,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8053,0.1883,Edge-Loc
+21506,316492,34b5d7b902a7,Loc,keep,Loc,review: given label right,Donut,0.9805,0.0191,K
+21527,317419,ca304debd72b,Donut,exclude,,review unclear,Loc,0.8549,0.1445,?
+21528,317430,ca304debd72b,Loc,exclude,,review unclear,Scratch,0.8671,0.0867,?
+21538,318458,b22e658ae2b6,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5984,0.3945,
+21542,318562,74e4df564a88,Donut,keep,Donut,"low-confidence flag, not reviewed",Scratch,0.7741,0.1895,
+21543,318574,8cf12d7a847f,Scratch,keep,Scratch,review: given label right,none,0.9861,0.0055,K
+21571,320033,bf885418ccb0,Scratch,keep,Scratch,review: given label right,none,0.9856,0.007,K
+21613,322845,5c04208fbe62,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5625,0.3678,
+21887,329783,81f2a8a1f8fc,Random,exclude,,review unclear,Loc,0.9677,0.0046,?
+22187,345787,bb98dbe6da59,Edge-Loc,exclude,,review names a third class,Loc,0.9486,0.0392,Edge-Ring
+22190,345973,72873c6fa657,Loc,relabel,Center,model and review agree,Center,0.9142,0.0833,Center
+22464,348680,daee0a735d9f,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9867,0.0132,K
+22903,355662,363f297cc0a7,Scratch,exclude,,review unclear,Loc,0.9218,0.0554,?
+23154,360911,d42c1b02ba1a,Center,keep,Center,review: given label right,Random,0.9426,0.0198,K
+23171,361551,14ee566b8c40,Loc,keep,Loc,review: given label right,Donut,0.9351,0.0564,K
+23283,364805,dd5b032493e5,Scratch,keep,Scratch,review: given label right,none,0.9606,0.0131,K
+23357,372488,7f980325989a,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6119,0.3787,
+23368,372906,fc332b5a46a9,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7971,0.2012,
+23733,377797,a2144c5767db,Donut,keep,Donut,"low-confidence flag, not reviewed",Loc,0.7427,0.0803,
+23736,377939,42ef39b138fc,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.606,0.2731,
+23778,382816,3eaf1e35cb79,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.6694,0.1159,
+24163,386933,3f4281c8710e,Loc,exclude,,review unclear,Donut,0.9784,0.0213,?
+24165,386997,ac4790258b17,Loc,exclude,,review unclear,Edge-Loc,0.8804,0.1037,?
+24473,400035,642d4fbccd47,Center,keep,Center,review: given label right,Donut,0.8405,0.0512,K
+24477,400594,717323f1105d,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6347,0.3104,
+24493,404325,5866a2501649,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.8173,0.1827,K
+24526,404946,7fd43f7822d8,Loc,keep,Loc,review: given label right,Donut,0.9722,0.0275,K
+24537,404996,6d0e0c67276d,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.687,0.3084,
+24581,406403,592382864f63,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5619,0.3396,
+24612,410579,48a0d0d96881,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.6549,0.036,
+24661,412118,b765eed19f39,Edge-Loc,exclude,,review unclear,Scratch,0.9097,0.0089,?
+24702,414449,8936e2ad274f,Donut,exclude,,review unclear,Scratch,0.9731,0.0206,?
+24801,420725,72f050aa168e,Edge-Ring,keep,Edge-Ring,review: given label right,none,0.9366,0.0129,K
+24948,433467,a97bcfdb7dca,Loc,exclude,,review unclear,none,0.987,0.0023,?
+24954,433654,90fcb4205966,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8722,0.1276,?
+24961,433664,90fcb4205966,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.788,0.1988,
+25066,439538,4cf47a916b00,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7908,0.1106,
+25101,439624,474955803bdb,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6799,0.0048,
+25125,439651,d1c5a7d617e4,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6205,0.0455,
+25257,465147,d87ae00e1fe4,Edge-Ring,relabel,Edge-Loc,model and review agree,Edge-Loc,0.968,0.032,Edge-Loc
+25259,465969,ddfae22282d0,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8381,0.1618,?
+25260,468233,8529160e6791,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8128,0.187,?
+25281,479626,e7d50c5e9fc5,Donut,keep,Donut,"low-confidence flag, not reviewed",Loc,0.6798,0.219,
+25295,493499,130d4bfc8d1e,Donut,keep,Donut,"low-confidence flag, not reviewed",Scratch,0.6893,0.2401,
+25558,530901,f0e2e48518e1,Loc,exclude,,review unclear,Edge-Loc,0.8202,0.1236,?
+25617,545489,e611954670c1,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9011,0.0887,K
+25624,548461,0e08cc42a3e4,Scratch,keep,Scratch,review: given label right,none,0.951,0.0126,K
+25630,549601,d883e5ea2e0d,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7482,0.1718,
+25694,561721,c0177714e272,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.6322,0.2821,
+26798,589737,4546903f2a87,Edge-Loc,exclude,,review unclear,Center,0.9657,0.0086,?
+27270,591780,87ead60c33a7,Edge-Loc,exclude,,review unclear,Center,0.9801,0.0109,?
+27272,591805,9838692e8ac9,Edge-Loc,exclude,,review unclear,Center,0.9811,0.0086,?
+27465,595184,53452b87c30e,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7643,0.2322,
+27488,597704,fe0f284ecb9c,Edge-Loc,exclude,,review unclear,none,0.9669,0.0233,?
+27607,610159,c2a999c1079d,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8013,0.1986,Edge-Loc
+27645,613785,3d022e9a093f,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9063,0.0934,Edge-Loc
+27681,616522,053d85c139fd,Center,keep,Center,review: given label right,Random,0.9603,0.0324,K
+28159,635958,73cc14a351db,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8169,0.1826,Edge-Loc
+28221,639685,bca0d6b3e974,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.768,0.1592,
+28258,639723,1c2bd9bc57ad,Loc,exclude,,review unclear,Edge-Loc,0.9093,0.0836,?
+28347,639812,6d7a8adb07fc,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6862,0.0313,
+28464,639929,3bb7e44362e1,none,exclude,,review unclear,Edge-Loc,0.8569,0.1042,?
+28760,640414,725739b39c5b,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.6872,0.2293,
+28774,640432,725739b39c5b,none,keep,none,review: given label right,Loc,0.8413,0.0912,K
+28790,640448,0308226caa9a,Edge-Loc,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.7581,0.7581,
+28829,640493,e93a4e095c77,Scratch,exclude,,review unclear,none,0.9352,0.044,?
+28950,640639,59aee3633018,none,keep,none,"low-confidence flag, not reviewed",Loc,0.777,0.0608,
+29021,640718,52f80a3723db,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7775,0.1206,
+29233,640981,4c6afc45fc55,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6004,0.1294,
+29248,640998,4c6afc45fc55,Loc,exclude,,review unclear,Edge-Loc,0.897,0.0786,?
+29265,641020,554756362184,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7037,0.1616,
+29361,641132,8a797b775771,none,exclude,,review unclear,Edge-Loc,0.9273,0.0182,?
+29430,641212,67000de5b45a,none,exclude,,review unclear,Edge-Loc,0.8496,0.0045,?
+29469,641254,dbe366df99ae,none,exclude,,review unclear,Edge-Loc,0.9477,0.0337,?
+29517,641311,b5441b92c6b0,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.6913,0.2419,
+29520,641315,b5441b92c6b0,none,exclude,,review unclear,Loc,0.9431,0.0133,?
+29746,641579,64b153e125bd,Scratch,keep,Scratch,review: given label right,Loc,0.8312,0.1598,K
+29783,641622,d6f62edaba12,Edge-Loc,exclude,,review unclear,Loc,0.9211,0.0564,?
+29952,641820,a843325acf9a,Edge-Loc,exclude,,identical map elsewhere carries a different label,Loc,0.5746,0.1297,
+29967,641835,a256901fea2f,Center,exclude,,review unclear,none,0.9795,0.0103,?
+29973,641842,a256901fea2f,none,exclude,,review unclear,Edge-Loc,0.9449,0.0405,?
+30080,641970,72c8837a3d33,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7297,0.232,
+30109,642001,9a642849a10f,none,exclude,,review unclear,Edge-Loc,0.8838,0.0945,?
+30179,642080,0341d9f713d0,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6561,0.0278,
+30602,642531,aaf13e037cf5,none,exclude,,review unclear,Loc,0.8115,0.1536,?
+30608,642537,b200fdaa41c4,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6732,0.2469,
+30632,642561,31eee9ab17e8,Center,exclude,,review unclear,none,0.9684,0.0135,?
+30756,642685,5fed6a650ce4,Edge-Loc,exclude,,review unclear,Loc,0.8549,0.1432,?
+30834,642763,55b54ab48ba1,none,exclude,,review unclear,Loc,0.8397,0.1227,?
+30853,642782,55b54ab48ba1,Loc,exclude,,identical map elsewhere carries a different label,Loc,0.8723,0.8723,
+30948,642878,e126c3d6ed1a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6059,0.2151,
+30974,642904,fd3a9079adc7,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6187,0.2349,
+30983,642913,9f9fba3c6959,Edge-Loc,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.9571,0.9571,
+31068,642998,1f3fa1e1ba57,Scratch,exclude,,review unclear,none,0.9752,0.0065,?
+31232,643162,2f2ece130f87,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8803,0.1135,?
+31235,643165,2f2ece130f87,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.601,0.3488,
+31258,643188,1bbb7e219292,none,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.6193,0.3664,
+31267,643197,1bbb7e219292,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6941,0.2101,
+31330,643261,102201404126,Loc,exclude,,review unclear,Edge-Loc,0.9562,0.0094,?
+31340,643271,102201404126,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7957,0.1202,
+31463,643394,8dbf9178e266,none,keep,none,review: given label right,Loc,0.9234,0.061,K
+31464,643395,8dbf9178e266,none,exclude,,review unclear,Edge-Loc,0.8222,0.1391,?
+31470,643401,8dbf9178e266,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6959,0.1864,
+31552,643483,c6111f2c1181,Loc,exclude,,identical map elsewhere carries a different label,Loc,0.8983,0.8983,
+31562,643493,57903fb2933a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.784,0.0581,
+31590,643521,c75df9e4bf03,Edge-Ring,exclude,,review unclear,Edge-Loc,0.9747,0.0253,?
+31692,643624,709ffacf8ab5,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7085,0.2366,
+31719,643651,a719d56e863e,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6594,0.2781,
+31730,643662,6a048401dbc5,Loc,exclude,,identical map elsewhere carries a different label,none,0.7736,0.0814,
+31818,643750,ed949f941230,none,exclude,,review unclear,Edge-Loc,0.9466,0.0372,?
+31824,643756,ed949f941230,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7887,0.1345,
+31850,643782,a1d04a690c25,none,keep,none,"low-confidence flag, not reviewed",Loc,0.693,0.0556,
+32003,643935,20b83197d086,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.79,0.1249,
+32022,643955,20b83197d086,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7649,0.1691,
+32064,643997,abb4bdb26e79,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7563,0.1847,
+32095,644028,affbb065713f,Loc,exclude,,review unclear,Donut,0.9529,0.0231,?
+32145,644135,019b0bc00f8c,none,exclude,,review unclear,Edge-Loc,0.9819,0.0034,?
+32264,644354,2b12d320a1f3,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7322,0.201,
+32277,644377,2b12d320a1f3,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7946,0.1033,
+32304,644416,151d2ad45592,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7998,0.0355,
+32321,644443,69c1ba5e9eb6,Edge-Loc,keep,Edge-Loc,review: given label right,none,0.9343,0.0426,K
+32351,644501,9f46123b0dcd,Loc,exclude,,review unclear,Edge-Loc,0.8646,0.0106,?
+32427,644633,fbf15f88f29e,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9125,0.075,Edge-Loc
+32472,644717,002104cb39f9,none,exclude,,identical map elsewhere carries a different label,none,0.8374,0.8374,
+32721,645178,0b4043db942a,Edge-Loc,exclude,,identical map elsewhere carries a different label,none,0.8982,0.0792,
+32779,645276,cad162168890,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7249,0.1521,
+32789,645298,2d3060428af3,Edge-Loc,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.9615,0.9615,
+32833,645356,f1091682331a,Edge-Loc,exclude,,identical map elsewhere carries a different label,Edge-Loc,0.5554,0.5554,
+32858,645401,b4b04f3c9621,Center,exclude,,identical map elsewhere carries a different label,none,0.4709,0.3553,
+32859,645403,b4b04f3c9621,none,exclude,,review unclear,Edge-Loc,0.8002,0.1195,?
+33091,645735,0d0163e51b25,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.793,0.207,
+33191,645879,863b4da71cf9,Edge-Loc,exclude,,identical map elsewhere carries a different label,none,0.9902,0.0077,?
+33283,645993,1b05b4e5880b,Edge-Loc,exclude,,identical map elsewhere carries a different label,none,0.6281,0.2077,
+33486,646250,ea7b2c567382,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7247,0.2461,
+33508,646275,49d06f9a2a34,Scratch,keep,Scratch,review: given label right,Loc,0.801,0.1176,K
+33523,646300,574c6e9a5b43,Loc,exclude,,review unclear,Edge-Loc,0.9445,0.0501,?
+33561,646345,43af190678ee,none,exclude,,review unclear,Loc,0.8169,0.0674,?
+33757,646615,30c1783deca1,Loc,exclude,,review unclear,none,0.9745,0.0151,?
+33768,646630,30c1783deca1,none,exclude,,review unclear,Loc,0.8516,0.1211,?
+33861,646759,c92ca8845c8a,none,exclude,,review unclear,Edge-Loc,0.9767,0.0099,?
+33866,646764,c92ca8845c8a,Center,keep,Center,"low-confidence flag, not reviewed",Scratch,0.6718,0.0349,
+33894,646799,f4a30ebed0fb,none,exclude,,review unclear,Loc,0.8577,0.1064,?
+34455,647592,8e4375644eb6,none,exclude,,review unclear,Edge-Loc,0.9523,0.0265,?
+34613,647853,2a05ffb127b4,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6036,0.2585,
+34798,648276,b9f67d7c6484,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6649,0.2319,
+34829,648313,2c3dace7b6f0,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6727,0.0418,
+34839,648324,daa57bb46481,none,exclude,,review unclear,Scratch,0.9924,0.0001,?
+34895,648406,e90ca29522d5,none,exclude,,review unclear,Loc,0.9144,0.0127,?
+34921,648432,9bc35ea92b3e,none,keep,none,review: given label right,Edge-Loc,0.9502,0.0198,K
+35054,648586,ee52199251c2,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7115,0.1334,
+35210,648792,f9f25e8e840b,none,keep,none,review: given label right,Loc,0.862,0.1,K
+35395,649020,883c3afebf90,Scratch,exclude,,review unclear,Edge-Loc,0.8971,0.0431,?
+35426,649085,6fded0b48625,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8682,0.131,?
+35518,649347,04eab10db923,Edge-Ring,exclude,,review unclear,Edge-Loc,0.916,0.0839,?
+35925,649797,98e37aab92f7,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7887,0.2113,
+36087,649961,6e0fc40fcf5e,none,exclude,,review unclear,Scratch,0.8639,0.0141,?
+36233,650107,d43005b78e61,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.764,0.2093,
+36294,650168,709d75043cd1,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7041,0.1825,
+36402,650303,aa4a2c4fc2e3,none,exclude,,review unclear,Scratch,0.8344,0.11,?
+36726,650667,e2e37c9ab4f9,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7228,0.2124,
+36867,650820,b126cee671ab,none,exclude,,review unclear,Edge-Loc,0.8162,0.1369,?
+36909,650868,7670fe4f02da,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6516,0.0485,
+36940,650902,34057f7e535f,none,exclude,,review unclear,Scratch,0.8517,0.1016,?
+37158,651172,b5901463d59b,none,exclude,,review unclear,Edge-Loc,0.8839,0.0952,?
+37519,651578,80397f08912f,none,exclude,,review unclear,Edge-Loc,0.8123,0.0686,?
+37521,651580,80397f08912f,Loc,exclude,,review unclear,Edge-Loc,0.8986,0.0385,?
+37554,651618,732b5404c349,none,exclude,,review unclear,Edge-Loc,0.9552,0.0079,?
+37751,651838,3e5069415794,none,exclude,,review unclear,Edge-Loc,0.9032,0.0233,?
+38120,652258,7fc967a23fad,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7669,0.2215,
+38195,652338,57e0b8caf685,none,exclude,,review unclear,Edge-Loc,0.8547,0.1265,?
+38471,652657,e9b1cdf6fde2,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6773,0.1314,
+38638,652832,9c2797082b76,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7991,0.0162,
+38642,652836,9c2797082b76,none,exclude,,review unclear,Edge-Loc,0.8673,0.1124,?
+38646,652840,9c2797082b76,none,keep,none,review: given label right,Edge-Loc,0.8644,0.1146,K
+38823,653023,d43387155fb6,Loc,exclude,,review unclear,Edge-Loc,0.8417,0.1468,?
+38976,653184,8a86c7897a0b,none,exclude,,review unclear,Edge-Loc,0.8912,0.0928,?
+39257,653494,3bec1e6af51a,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7581,0.1772,
+39280,653519,c9ea0e7a3832,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8144,0.1845,Edge-Loc
+39379,653627,4b7d03551523,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5834,0.3077,
+39458,653709,3663b6327ece,Edge-Loc,exclude,,review unclear,Loc,0.8168,0.1592,?
+39462,653714,3663b6327ece,none,exclude,,review unclear,Edge-Loc,0.8175,0.0041,?
+39663,653946,09bb64c91b75,none,exclude,,review unclear,Center,0.914,0.0705,?
+39684,653967,cb9d59f73dd1,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6809,0.2413,
+39781,654064,053c804207d2,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7337,0.1035,
+39805,654088,d9b4c1c467b9,Loc,exclude,,review unclear,Scratch,0.9119,0.0699,?
+40358,654642,ecc40c958e3b,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7835,0.013,
+40367,654667,ec8b8c39f52e,Random,exclude,,review unclear,Edge-Loc,0.8213,0.0834,?
+40434,654736,1c113e58567e,Loc,exclude,,review unclear,Edge-Loc,0.8972,0.0439,?
+40899,655243,514844403dd5,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7713,0.0696,
+41000,655405,7563975c431d,none,exclude,,review unclear,Edge-Loc,0.9324,0.0291,?
+41066,655507,108ed8b787d5,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7274,0.2538,
+41184,655687,2a6e5bdd2117,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6508,0.3104,
+41213,655735,a3e531db39be,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6843,0.1207,
+41345,655924,c034f589cf9e,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7031,0.1203,
+41406,656008,d3cc29089892,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7114,0.1214,
+41454,656062,39ef0d199de3,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.8114,0.1862,K
+41558,656177,58389772c9cd,Loc,exclude,,review unclear,Edge-Loc,0.8721,0.1251,?
+41645,656269,33361139e194,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5917,0.1914,
+41655,656279,36eaecee2e60,Edge-Loc,exclude,,review unclear,none,0.9472,0.037,?
+41689,656319,7e96d1241946,none,keep,none,review: given label right,Scratch,0.9118,0.0551,K
+41698,656329,4b2cb91a47b3,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7835,0.1714,
+41912,656553,953e01436fb3,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6091,0.2909,
+42138,656798,1f34c7fab49c,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5634,0.3728,
+42161,656821,4b65535dcbb6,none,keep,none,review: given label right,Edge-Loc,0.8429,0.0798,K
+42193,656855,ced678522297,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6776,0.2314,
+42302,656969,03016c2208e5,Loc,exclude,,review unclear,Edge-Loc,0.8298,0.1701,?
+42460,657158,e97c06b1615a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6508,0.2128,
+42503,657215,faa219c5543d,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6358,0.2467,
+42736,657520,6f0197bf335d,Edge-Loc,exclude,,review unclear,Random,0.9215,0.0746,?
+42814,657623,dd4b91685861,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7701,0.1604,
+42850,657671,f71d198bb18e,none,exclude,,review unclear,Scratch,0.8135,0.118,?
+42894,657732,548b14c11a06,none,exclude,,review unclear,Scratch,0.8904,0.0727,?
+42900,657740,b8384d2ffd74,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7572,0.1966,
+43156,658078,59972417b08d,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6633,0.1542,
+43171,658094,09642d0eb739,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7778,0.2051,
+43202,658128,67326588531d,none,exclude,,review unclear,Edge-Loc,0.8949,0.0631,?
+43208,658134,23e55c1fa932,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.8076,0.1858,K
+43903,658915,b4c67594df53,none,exclude,,review unclear,Edge-Loc,0.803,0.1621,?
+44020,659061,2f50acc0ed04,none,exclude,,review unclear,Center,0.8905,0.0876,?
+44101,659165,8cda5bfb1a73,none,exclude,,review unclear,Edge-Loc,0.8741,0.0721,?
+44363,659483,31a66595753a,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7643,0.1552,
+44410,659539,9ea0f497ab97,none,exclude,,review unclear,Edge-Ring,0.9949,0.0003,?
+44427,659559,5391395821e6,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7691,0.0235,
+44483,659638,26eb9a432e1d,none,exclude,,review unclear,Edge-Loc,0.9058,0.0662,?
+44576,659738,3f845dffacbb,none,keep,none,review: given label right,Edge-Loc,0.8461,0.0501,K
+44652,659826,617a3b592ed8,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6317,0.3048,
+44859,660056,0f80193d2824,none,relabel,Center,model and review agree,Center,0.8913,0.0947,Center
+45168,660418,45d6d35be3d3,none,exclude,,review unclear,Scratch,0.9766,0.0021,?
+45169,660420,45d6d35be3d3,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7907,0.1559,
+45498,673897,bf753d010022,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7849,0.0473,
+45559,673958,a1ce28500b26,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6906,0.0112,
+45574,673973,7fc1a908d5a1,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7064,0.1334,
+45580,673979,7fc1a908d5a1,none,exclude,,review names a third class,Loc,0.8144,0.0801,Random
+45607,674029,c4b074aedc7f,none,exclude,,review unclear,Edge-Loc,0.9235,0.0316,?
+45642,674064,17daacbb44a2,none,exclude,,review unclear,Loc,0.8505,0.0563,?
+45647,674069,17daacbb44a2,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6975,0.0357,
+45656,674078,17daacbb44a2,Loc,exclude,,review unclear,Donut,0.9197,0.0765,?
+45663,674086,5e8d7246c471,none,exclude,,review unclear,Center,0.985,0.008,?
+45667,674090,5e8d7246c471,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7423,0.0571,
+45685,674122,2efd5ee1940e,Loc,exclude,,review unclear,Donut,0.9061,0.0178,?
+46851,676187,2a1b729aa290,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7132,0.1352,
+47138,676474,fc7abd636e01,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7643,0.1428,
+47578,676937,6447f4c5d00d,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6743,0.2338,
+47645,677004,ef7d0f50e58c,none,keep,none,review: given label right,Loc,0.8099,0.0812,K
+47669,677028,c82b5e6c1ac3,none,keep,none,review: given label right,Edge-Loc,0.8325,0.0757,K
+48182,677541,139ebbce2e6e,Loc,exclude,,review unclear,none,0.9543,0.0327,?
+48547,677931,91e8e313108b,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6626,0.2438,
+48552,677936,91e8e313108b,Scratch,exclude,,review unclear,none,0.958,0.0154,?
+48780,678164,ff22763438be,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7526,0.1679,
+48835,678219,6b8ce004d1ec,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7886,0.1561,
+48951,678335,9c5cb7ada94b,Loc,exclude,,review unclear,Center,0.9452,0.0193,?
+48996,678380,d03f7fe86aa1,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7525,0.1725,
+49242,678647,5654fd468e95,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7302,0.1728,
+49330,678736,05365bf6e628,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7718,0.0895,
+49332,678738,707f95547ab9,Loc,exclude,,review unclear,none,0.9481,0.0234,?
+49340,678747,707f95547ab9,Loc,exclude,,review unclear,Edge-Loc,0.8201,0.1782,?
+49344,678751,707f95547ab9,none,exclude,,review unclear,Loc,0.9498,0.0062,?
+49482,678889,cef2557d5119,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6882,0.1091,
+49496,678903,cef2557d5119,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5565,0.3007,
+49499,678906,cef2557d5119,none,exclude,,review unclear,Edge-Loc,0.8108,0.0258,?
+49521,678928,cab5b13255fb,Center,exclude,,review unclear,none,0.9863,0.003,?
+49682,679109,bcf237efd4d0,Loc,relabel,Center,model and review agree,Center,0.8858,0.1125,Center
+49906,679360,22b9bd983e8c,Donut,relabel,Center,model and review agree,Center,0.8861,0.0405,Center
+49987,679441,a0a3cb9bd27a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6907,0.1223,
+50154,679609,828226789551,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.6566,0.169,
+50263,679719,bcdfdc00e7f9,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.6968,0.1661,
+50266,679722,bcdfdc00e7f9,Loc,exclude,,review unclear,Donut,0.8437,0.119,?
+50432,679888,c6702e77e429,Center,exclude,,review names a third class,Donut,0.8681,0.0069,Center
+50503,679959,208f334b85a2,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.681,0.1515,
+50518,679974,208f334b85a2,Edge-Loc,exclude,,review unclear,Loc,0.849,0.1217,?
+50538,679994,912886cd83d3,Center,keep,Center,review: given label right,Donut,0.8448,0.0949,K
+50664,680120,ad9b356340df,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.706,0.2552,
+50668,680124,ad9b356340df,none,exclude,,review unclear,Edge-Ring,0.961,0.0321,?
+50690,680147,8e0d8ecabc5c,none,keep,none,review: given label right,Edge-Loc,0.812,0.0724,K
+50697,680154,8e0d8ecabc5c,Loc,exclude,,review unclear,Donut,0.8376,0.1454,?
+50808,680265,8ab1f17f3e0a,none,keep,none,review: given label right,Edge-Ring,0.9846,0.0086,K
+50881,680338,94c01ef5af66,none,exclude,,review unclear,Loc,0.8274,0.0399,?
+50918,680397,d53539ef6170,none,exclude,,review unclear,Loc,0.8482,0.0239,?
+50967,680448,1649c914b45c,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7778,0.131,
+50981,680462,085a250b6a78,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7983,0.1342,
+51019,680500,92f8f0db8b07,none,exclude,,review unclear,Loc,0.9046,0.0304,?
+51047,680529,6fd04aa7b0ce,Loc,exclude,,review unclear,Donut,0.9003,0.08,?
+51091,680574,d909734d7272,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6378,0.0369,
+51097,680580,7432894feb50,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6886,0.0019,
+51145,680629,bae4831b77d3,none,exclude,,review unclear,Loc,0.8353,0.0839,?
+51171,680658,e9266ce90e86,none,keep,none,"low-confidence flag, not reviewed",Loc,0.795,0.0407,
+51192,680679,48df1cfec535,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7788,0.089,
+51205,680692,48df1cfec535,none,keep,none,review: given label right,Edge-Loc,0.8117,0.0146,K
+51206,680693,48df1cfec535,none,exclude,,review unclear,Loc,0.8761,0.0304,?
+51255,680746,26a619182474,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6593,0.1389,
+51266,680758,ac61626dd090,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6321,0.1697,
+51280,680772,ac61626dd090,none,exclude,,review unclear,Edge-Loc,0.8946,0.06,?
+51372,680872,c0dfd52e562e,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7356,0.1441,
+51395,680896,eb3e377360f1,Loc,exclude,,review unclear,Donut,0.9077,0.0643,?
+51435,680942,b2618fc6440e,Loc,exclude,,review unclear,none,0.9449,0.0152,?
+51529,681055,37f1853c4744,none,keep,none,review: given label right,Edge-Loc,0.893,0.0846,K
+51569,681100,67ee0a2de706,none,exclude,,review unclear,Edge-Loc,0.8091,0.0379,?
+51584,681118,4106c5bfffd2,none,exclude,,review unclear,Center,0.9266,0.0561,?
+51608,681145,9e38af7972ee,none,keep,none,"low-confidence flag, not reviewed",Loc,0.759,0.0486,
+51706,681260,c069167a18fa,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7626,0.1538,
+51787,681352,2a049898160b,Center,keep,Center,review: given label right,Donut,0.9413,0.0137,K
+51830,681403,36da312c907a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6488,0.1231,
+51831,681404,36da312c907a,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7958,0.1547,
+51868,681449,37162aba7277,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5581,0.2311,
+51916,681503,f259f75707ec,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6911,0.0417,
+51998,681601,416bc94d1a18,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6817,0.099,
+52051,681661,ff6038a6914f,none,relabel,Center,model and review agree,Center,0.9389,0.0462,Center
+52085,681703,2292978054f8,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7774,0.0559,
+52130,681754,5d8e1ae15c49,none,exclude,,review unclear,Edge-Loc,0.9692,0.0102,?
+52170,681800,c677b0bf78e4,none,keep,none,"low-confidence flag, not reviewed",Loc,0.694,0.1661,
+52193,681829,0734eead70f5,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7067,0.1186,
+52209,681848,0734eead70f5,Center,keep,Center,review: given label right,Donut,0.9046,0.0114,K
+52227,681870,8e040fa43856,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7786,0.0319,
+52367,682052,b5ea5bd208b8,none,exclude,,review unclear,Loc,0.8388,0.0023,?
+52474,682228,6fe103f814e0,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7425,0.0605,
+52605,682451,c697fb35d62d,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7582,0.0947,
+52647,682521,366cbcf297a0,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7355,0.05,
+52694,682596,2c2d761ccd8f,none,exclude,,review unclear,Center,0.9225,0.0276,?
+52696,682598,2c2d761ccd8f,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7099,0.1196,
+52727,682651,03a60bfe4b53,none,keep,none,"low-confidence flag, not reviewed",Loc,0.669,0.0137,
+52739,682668,1f6eef070568,Center,keep,Center,review: given label right,Donut,0.8922,0.0045,K
+52782,682743,629ee93c74b8,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.7301,0.192,
+52798,682769,e3501221f60c,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.599,0.0516,
+52829,682828,3998cd1a9997,none,keep,none,"low-confidence flag, not reviewed",Loc,0.711,0.0684,
+52973,683024,1c8a96d4d5f9,none,exclude,,review unclear,Loc,0.8084,0.0536,?
+53060,683111,c434104e3c8c,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7133,0.1077,
+53085,683137,9e361355df74,none,exclude,,review unclear,Center,0.8886,0.0896,?
+53086,683138,9e361355df74,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Edge-Loc,0.7791,0.0078,
+53202,683266,f31279f2e7fe,Center,keep,Center,review: given label right,Donut,0.9427,0.0121,K
+53206,683270,f31279f2e7fe,none,keep,none,"low-confidence flag, not reviewed",Loc,0.665,0.1043,
+53239,683303,dece34d3db41,none,exclude,,review unclear,Center,0.9344,0.0355,?
+53301,683365,8a048e7ba24f,none,exclude,,review unclear,Edge-Loc,0.8579,0.0793,?
+53374,683439,b59d76a7f75b,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6988,0.0634,
+53472,683539,d0f87468dbf3,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7948,0.0996,
+53641,683711,a457e375c941,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6723,0.1195,
+53645,683715,a457e375c941,Loc,exclude,,review unclear,Donut,0.8379,0.1547,?
+53648,683718,a457e375c941,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7051,0.1322,
+53724,683795,3830cf2f4044,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5635,0.047,
+53733,683804,3830cf2f4044,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7666,0.1329,
+53748,683819,bdfc3a8c85b5,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5852,0.1153,
+53858,683930,8c1fc51b6f94,Center,keep,Center,review: given label right,Donut,0.9925,0.0005,K
+53862,683935,62a905add080,Center,exclude,,review names a third class,Donut,0.8342,0.0208,Center
+53893,683966,a62ce1ea646f,none,exclude,,review unclear,Edge-Loc,0.8731,0.0735,?
+53896,683969,a62ce1ea646f,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.7348,0.15,
+53941,684014,4ec045d95926,Edge-Loc,exclude,,review unclear,Donut,0.8467,0.0002,?
+53958,684031,0174deb46940,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6696,0.0179,
+53979,684052,0174deb46940,Donut,keep,Donut,"low-confidence flag, not reviewed",Loc,0.685,0.0943,
+53992,684088,60ff377bab58,none,exclude,,review unclear,Scratch,0.8265,0.0097,?
+54160,684280,f9adf6fc47f4,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5801,0.1103,
+54260,684380,866e10da90fd,Loc,exclude,,review unclear,none,0.9433,0.0191,?
+54422,684542,2b15348ebfce,none,keep,none,review: given label right,Scratch,0.8284,0.0012,K
+54447,684567,46f08e4cc09d,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.6638,0.3305,
+54573,684693,6fcd42b405de,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6956,0.04,
+54630,684750,06bdcde443a5,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7691,0.0563,
+54631,684751,06bdcde443a5,Edge-Ring,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8103,0.188,Edge-Loc
+54795,684915,1a3bd6860e1c,Edge-Loc,exclude,,review unclear,none,0.951,0.0095,?
+54835,684955,85e08b839221,Edge-Loc,exclude,,review unclear,none,0.9352,0.0245,?
+55045,685165,6a75f0920880,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6315,0.1956,
+55421,685541,c27e84cc3087,Edge-Loc,relabel,none,model and review agree,none,0.9658,0.0093,none
+55473,685593,5e698f897bdc,Edge-Loc,exclude,,review unclear,none,0.9884,0.0047,?
+55493,685613,4c32c41b80d5,none,exclude,,review unclear,Scratch,0.8382,0.0207,?
+55564,685697,a8cee408ec5b,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7208,0.085,
+55580,685713,a8cee408ec5b,Loc,exclude,,review unclear,none,0.9408,0.0123,?
+55882,686015,6846022dc212,Loc,exclude,,review unclear,none,0.9715,0.004,?
+56378,686523,02338710919a,Center,exclude,,review unclear,none,0.9547,0.0281,?
+56390,686535,2d5dcdc2212b,Center,exclude,,review unclear,none,0.9878,0.0015,?
+56393,686538,2d5dcdc2212b,Loc,exclude,,review unclear,Edge-Loc,0.85,0.0616,?
+56459,686604,f9394a0b28f1,none,exclude,,review unclear,Center,0.9371,0.051,?
+56683,686845,feaa86488444,Edge-Loc,exclude,,review unclear,none,0.9753,0.0084,?
+56860,687022,3449152d9229,Loc,relabel,none,model and review agree,none,0.9814,0.0022,none
+56979,687141,137ce950f559,Center,keep,Center,review: given label right,none,0.9733,0.0069,K
+57006,687174,56d74c4e08af,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.632,0.3136,
+57093,687261,243fef1eae13,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Edge-Loc,0.7846,0.1358,
+57122,687290,46f47ddbb576,Edge-Loc,exclude,,review unclear,none,0.9626,0.0207,?
+57228,687396,ef85f296d660,Edge-Loc,exclude,,review unclear,none,0.9748,0.0068,?
+57248,687416,86a0a8804d43,Center,exclude,,review unclear,none,0.9754,0.0037,?
+57303,687475,9e42c62b7878,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7653,0.1069,
+57588,687760,bface805957c,Edge-Loc,exclude,,review unclear,none,0.9791,0.0083,?
+58236,688446,b63cb86d68cf,Edge-Loc,exclude,,review unclear,none,0.9626,0.0249,?
+58910,689172,7f53ee35a072,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.6313,0.3578,
+58933,689195,2cbe866df55d,Loc,exclude,,review unclear,Scratch,0.8773,0.1133,?
+59574,689874,c27b348e9ec8,Scratch,exclude,,review unclear,none,0.9613,0.016,?
+59617,689917,4d20e88c6ab4,Scratch,exclude,,review unclear,Loc,0.9359,0.0478,?
+59664,689964,4c9b2bf9ec4b,none,keep,none,review: given label right,Edge-Loc,0.8383,0.0956,K
+59778,690103,34d6d86f37a3,none,keep,none,review: given label right,Edge-Loc,0.8306,0.1357,K
+59791,690116,850836115634,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6329,0.1093,
+59853,690198,07b0d69452e1,Loc,relabel,none,model and review agree,none,0.9634,0.004,none
+59903,690272,90ab16dd62df,none,exclude,,review unclear,Edge-Ring,0.9699,0.0034,?
+59948,690317,539055046348,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7182,0.2538,
+60211,690602,368672a01643,Center,exclude,,review unclear,none,0.9822,0.0036,?
+60251,690642,ef971b4143b0,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7784,0.0908,
+60328,690719,4e56f14afa33,Scratch,keep,Scratch,review: given label right,Donut,0.9701,0.0299,K
+60374,690765,ffc5b92a0ec1,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7048,0.0305,
+60913,691370,f7b0daf2cfdb,none,exclude,,review unclear,Edge-Loc,0.8239,0.1112,?
+60970,691427,b4ee55922517,Edge-Loc,exclude,,review unclear,none,0.9537,0.0209,?
+61004,691461,0e6ebef0c3bb,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7859,0.1036,
+61032,691489,7112eb98ea29,Donut,keep,Donut,review: given label right,Scratch,0.8174,0.0813,K
+61055,691512,7112eb98ea29,Edge-Loc,exclude,,review unclear,none,0.9578,0.0288,?
+61213,691694,79225f9ad152,none,exclude,,review unclear,Edge-Loc,0.9188,0.0395,?
+61545,692051,c4d143633939,Scratch,exclude,,review unclear,none,0.963,0.0146,?
+61678,692184,f80096a53ab9,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9221,0.077,K
+61759,692265,50b291faacb4,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7432,0.2249,
+61878,692401,0764cad6214e,Center,keep,Center,review: given label right,none,0.94,0.0202,K
+61916,692439,477f5d95fe79,none,keep,none,review: given label right,Edge-Loc,0.8308,0.1111,K
+62063,692587,940dd33d2a1c,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9803,0.0194,Edge-Loc
+62355,692903,f58bfc486505,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6507,0.3338,
+62386,692934,3a8ff4dcc8a9,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9899,0.0098,Edge-Loc
+63096,693644,b7929b4c13f4,Loc,relabel,none,model and review agree,none,0.9405,0.0143,none
+63159,693707,2de749ee80c3,Loc,exclude,,review unclear,none,0.9777,0.0027,?
+63296,693866,c5d04a66ad0c,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7173,0.0648,
+63312,693882,7cbedcadaa4b,none,keep,none,review: given label right,Scratch,0.8161,0.0148,K
+63602,694172,1f65d0e2aa67,Random,exclude,,review unclear,Edge-Loc,0.8912,0.0793,?
+63604,694174,fae3991ce820,Loc,exclude,,review unclear,none,0.9368,0.0222,?
+63758,694328,d5ae60bf5370,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6963,0.1349,
+63878,694454,8e81fcb1390a,Loc,relabel,none,model and review agree,none,0.9514,0.0097,none
+63942,694518,afdc42451f7f,Scratch,exclude,,review unclear,none,0.9364,0.0457,?
+63969,694545,493887007a39,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5752,0.03,
+64053,694629,7f814b0885a0,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7723,0.0223,
+64107,694697,ff31181dd49f,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5983,0.3292,
+64398,694989,e6efb582fbfc,none,exclude,,review unclear,Center,0.926,0.0517,?
+64614,695205,d057a402e28e,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7199,0.0818,
+64760,695375,0f5f4255b72e,none,exclude,,review unclear,Center,0.9247,0.025,?
+64761,695376,0f5f4255b72e,none,exclude,,review unclear,Center,0.9462,0.027,?
+64785,695424,8e1ea54d4385,none,exclude,,review unclear,Center,0.9013,0.0563,?
+64796,695435,8e1ea54d4385,none,exclude,,review unclear,Center,0.8838,0.0648,?
+64807,695446,7d7f687b7414,none,exclude,,review unclear,Center,0.9707,0.0047,?
+64809,695448,7d7f687b7414,none,exclude,,review unclear,Center,0.9704,0.0038,?
+64870,695510,bbd37b080386,none,exclude,,review unclear,Center,0.9793,0.0032,?
+64875,695515,bbd37b080386,none,exclude,,review unclear,Center,0.9713,0.0148,?
+64898,695538,861fc714e5bc,none,exclude,,review unclear,Center,0.9291,0.0208,?
+64969,695623,0c9c5139914a,none,exclude,,review unclear,Center,0.98,0.0124,?
+64973,695627,0c9c5139914a,none,exclude,,review unclear,Center,0.906,0.0344,?
+65204,695882,7fc2686f8fa8,none,exclude,,review unclear,Scratch,0.8189,0.0923,?
+65213,695891,7fc2686f8fa8,none,keep,none,review: given label right,Edge-Ring,0.981,0.0095,K
+65267,695945,ef42248e8e6a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6432,0.1634,
+65305,695983,c8fabb9646be,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.619,0.2518,
+65423,696101,440a7e65001b,none,keep,none,review: given label right,Edge-Loc,0.8335,0.0261,K
+65711,696426,5cc40ec2ea9b,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6817,0.2326,
+66171,696975,3084537404c6,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6839,0.2054,
+66548,697402,8a90c6172445,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6592,0.2433,
+66736,697625,18049c06b8b8,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.789,0.2084,
+66785,697681,72e5e9ce9903,none,exclude,,review unclear,Edge-Loc,0.9502,0.0146,?
+67134,698094,4ee868d8e7b5,none,exclude,,review unclear,Edge-Loc,0.9469,0.0059,?
+67341,698315,160a5e03c1ee,Loc,exclude,,review unclear,Edge-Loc,0.9543,0.0432,?
+67525,698521,b29ed63f7779,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7835,0.158,
+67628,698651,087eea6fae7a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6268,0.0796,
+67905,698953,b4d8afac27fb,none,keep,none,"low-confidence flag, not reviewed",Loc,0.751,0.1362,
+68176,699273,c066e7006c2e,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9144,0.085,Edge-Loc
+69100,700315,4c5ca0735dc3,none,exclude,,review unclear,Edge-Loc,0.8271,0.1587,?
+69654,700938,0f8a3ccee939,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7475,0.1719,
+69691,700983,0999729f3a5b,none,exclude,,review unclear,Loc,0.8781,0.0951,?
+69834,701152,eeace94c5329,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7204,0.1469,
+70003,701339,f8e824876da3,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7647,0.2034,
+70059,701398,11520f4503a1,Center,exclude,,review unclear,none,0.9434,0.0358,?
+70703,702091,93cbfeed8745,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7556,0.1846,
+70995,702402,8d813665c67e,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7581,0.1625,
+71001,702408,9651d8c89cc8,none,exclude,,review unclear,Edge-Loc,0.9078,0.0741,?
+72446,704050,2cc9ad3d89b6,none,exclude,,review unclear,Edge-Loc,0.9884,0.0044,?
+72458,704064,fae81592b224,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7841,0.1889,
+72586,704202,59be678f02e8,Edge-Ring,exclude,,review unclear,Edge-Loc,0.9024,0.0975,?
+72660,704281,8838ec51a594,none,exclude,,review unclear,Edge-Loc,0.9074,0.0369,?
+73338,705077,80a20096426a,none,exclude,,review unclear,Edge-Loc,0.9631,0.0068,?
+73624,705404,2e912be23e03,none,exclude,,review unclear,Edge-Loc,0.9746,0.0171,?
+73881,705693,c9a84c8e35e3,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6374,0.269,
+73927,705743,5ad1d651c82d,none,exclude,,review unclear,Center,0.9317,0.047,?
+74261,706114,8db7f29a72af,none,exclude,,review unclear,Loc,0.8718,0.0239,?
+74482,706360,1bb7774426f7,none,exclude,,review unclear,Center,0.9629,0.0118,?
+76376,708427,a5ab3ed91588,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6864,0.1698,
+76621,708683,d74306209693,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.799,0.042,
+76902,708985,38b4b08f53f5,none,exclude,,review unclear,Edge-Loc,0.8944,0.0663,?
+76935,709022,c79dfacf2c65,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6672,0.2419,
+77429,709546,16c367444e64,none,exclude,,review unclear,Center,0.9102,0.0321,?
+77447,709565,0a7f656ab086,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7676,0.1954,
+78104,710279,8ca5f328860f,none,exclude,,review unclear,Edge-Loc,0.802,0.132,?
+78271,710461,521027b1392c,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7933,0.1259,
+78469,710680,09dca6ab250d,none,exclude,,review unclear,Center,0.9662,0.0189,?
+78808,711084,e280be8fba88,Edge-Loc,exclude,,review unclear,none,0.9472,0.0417,?
+78946,711222,79a610d62246,Center,keep,Center,"low-confidence flag, not reviewed",Edge-Loc,0.7771,0.1116,
+79068,711344,0b6d8e4ed995,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.8661,0.1339,K
+79095,711371,2c6209e29753,Edge-Loc,exclude,,review unclear,none,0.9915,0.0068,?
+79147,711424,a972eef8da4f,Edge-Loc,exclude,,review unclear,none,0.9804,0.008,?
+79570,711847,3c751b312b73,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6401,0.3474,
+79735,712031,ba24133d00e2,Loc,exclude,,review unclear,none,0.9491,0.0125,?
+79757,712053,65dbea040d17,Edge-Loc,exclude,,review unclear,none,0.9596,0.0319,?
+80166,712463,ba25121908af,Scratch,exclude,,review unclear,none,0.9414,0.0491,?
+80332,712629,0cf1bb2549bf,Loc,exclude,,review unclear,Edge-Loc,0.9258,0.0633,?
+80644,712941,326c227592e1,Edge-Loc,exclude,,review unclear,none,0.9916,0.0067,?
+80666,712980,79f40f45f7d3,Loc,exclude,,review unclear,none,0.9694,0.0128,?
+80790,713104,539943744759,Loc,exclude,,review unclear,none,0.9707,0.0173,?
+80799,713113,539943744759,Loc,exclude,,review unclear,Edge-Loc,0.9132,0.0372,?
+80849,713163,da5a5f65603a,Scratch,keep,Scratch,review: given label right,none,0.9639,0.0121,K
+80857,713171,da5a5f65603a,Loc,exclude,,review unclear,Scratch,0.9014,0.0863,?
+80908,713222,e69e3bc471f6,none,exclude,,review unclear,Loc,0.8236,0.1381,?
+80978,713292,1247e139ef32,Edge-Loc,exclude,,review unclear,none,0.9855,0.0093,?
+80984,713298,1247e139ef32,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7956,0.1982,
+80988,713302,1247e139ef32,Edge-Ring,exclude,,review unclear,none,0.966,0.0061,?
+80992,713306,5ae4e8c42d09,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8967,0.0158,?
+80994,713308,5ae4e8c42d09,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8581,0.1289,?
+81018,713332,7d424b8bb0e3,Loc,exclude,,review unclear,none,0.9372,0.0297,?
+81180,713494,2d58badfca8d,Loc,exclude,,review unclear,none,0.9565,0.0335,?
+81213,713527,ff0d8386a8a9,Loc,exclude,,review unclear,none,0.9428,0.0313,?
+81290,713604,9ece069b911d,Loc,exclude,,review unclear,Center,0.9373,0.0485,?
+81382,713696,20d4d127df79,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7681,0.1591,
+81443,713758,99683d96dc54,Edge-Loc,exclude,,review unclear,none,0.9986,0.0007,?
+81490,713805,e09dd98261fd,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7783,0.1834,
+81568,713883,271d155db309,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6342,0.3339,
+81594,713909,48be268d9a5b,Loc,exclude,,review unclear,none,0.9666,0.018,?
+81629,713944,3de426ddad8e,none,exclude,,review unclear,Edge-Loc,0.9361,0.0444,?
+81657,713972,9a1245687a18,none,keep,none,"low-confidence flag, not reviewed",Loc,0.666,0.2912,
+81772,714087,ce23eca19e11,none,exclude,,review unclear,Edge-Loc,0.8776,0.1067,?
+82310,714648,ce16f3cdecb4,none,exclude,,review unclear,Loc,0.9273,0.0133,?
+82414,714752,ccfbe4ea432d,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7158,0.0208,
+82999,715361,d5e414bf45cf,Edge-Loc,exclude,,review unclear,none,0.9581,0.0262,?
+83094,715457,8d2faca819f6,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6426,0.0686,
+83113,715476,792c241f1b96,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6675,0.144,
+83187,715573,2f3bc855aad6,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.6411,0.3068,
+83233,715619,f5ae7c282cf2,none,exclude,,review unclear,Scratch,0.8639,0.0363,?
+83333,715719,0547e131eec2,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5984,0.1255,
+83476,715862,e00489498801,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.799,0.0028,
+83867,716276,328d6b3b5d8c,Edge-Loc,exclude,,review unclear,none,0.9466,0.0217,?
+83928,716337,296d08b68961,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6039,0.0419,
+84150,716559,a70072c9fa06,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7367,0.0174,
+84384,716793,10dc7141eb5a,none,exclude,,review unclear,Edge-Ring,0.9671,0.0052,?
+84433,716842,2040a3e2adf1,none,exclude,,review unclear,Loc,0.8164,0.0691,?
+84532,716941,0419565826d9,Scratch,keep,Scratch,review: given label right,none,0.9469,0.0224,K
+84645,717054,cb51feca7976,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.6455,0.2799,
+84771,717180,4004badd2fc8,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6296,0.1242,
+84773,717182,4004badd2fc8,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5622,0.155,
+84786,717195,4004badd2fc8,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6355,0.0421,
+84822,717231,c5205ddb9a41,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7152,0.0,
+85001,717410,58656cc5f6d6,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6729,0.3098,
+85060,717469,701385cfa08f,Edge-Loc,exclude,,review unclear,none,0.9378,0.0111,?
+85723,718145,2493e64a7cfb,Scratch,exclude,,review unclear,none,0.9789,0.0062,?
+85864,718286,7b5300232f8a,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7553,0.0663,
+86023,718468,6d7cba84e7d7,none,exclude,,review unclear,Edge-Loc,0.8699,0.0712,?
+86205,718650,f01b4d94f00f,Edge-Loc,exclude,,review unclear,none,0.9374,0.0409,?
+86271,718716,a1d347634f8c,Loc,exclude,,review unclear,none,0.9734,0.0046,?
+86289,718734,6c603d53f2c1,Scratch,exclude,,review unclear,none,0.9393,0.0176,?
+86471,718916,7ec4e05e1822,none,exclude,,review unclear,Edge-Loc,0.887,0.0733,?
+86478,718923,7ec4e05e1822,Edge-Loc,exclude,,review unclear,none,0.9405,0.0427,?
+86480,718925,7ec4e05e1822,none,exclude,,review unclear,Edge-Loc,0.8252,0.077,?
+86630,719075,4e26f0f8f0b8,Edge-Loc,exclude,,review unclear,none,0.9358,0.048,?
+86756,719201,214eda4e066a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7134,0.1104,
+86833,719300,9b5f33aa84b9,Edge-Loc,exclude,,review unclear,Random,0.9649,0.029,?
+86868,719335,5fc81fbe2eb3,none,exclude,,review unclear,Loc,0.8382,0.0389,?
+86899,719366,d3842f7813ef,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7851,0.0147,
+87307,719774,684f00ac922d,Loc,exclude,,review unclear,none,0.9769,0.0026,?
+87509,719977,fa23ba423a8c,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8787,0.1211,Edge-Loc
+87519,719987,afc85838bbd9,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6555,0.1442,
+87745,720229,e1469b542f63,none,exclude,,review unclear,Loc,0.8093,0.0351,?
+87835,720319,034b0e37a7c5,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.7056,0.2855,
+88451,720937,289daab2ef73,Loc,exclude,,review unclear,Edge-Loc,0.8117,0.1434,?
+88583,721091,aafbe1564aae,none,exclude,,review unclear,Loc,0.8479,0.0071,?
+88718,721226,f4dc8bf368fb,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7102,0.1413,
+88731,721239,f4dc8bf368fb,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6967,0.0971,
+88841,721349,a432c62e06ef,none,exclude,,review unclear,Edge-Loc,0.8825,0.0933,?
+88881,721390,6494387f7ed7,none,exclude,,review unclear,Loc,0.9025,0.0082,?
+88916,721425,0dc5dc581207,none,exclude,,review unclear,Loc,0.9254,0.0525,?
+89025,721534,5a007942596c,none,exclude,,review unclear,Edge-Loc,0.8429,0.0846,?
+89212,721721,e76d82d4a7c3,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8706,0.1281,Edge-Loc
+89240,721749,756ace2a1604,Edge-Loc,exclude,,review unclear,Loc,0.9405,0.0065,?
+89285,721794,a40f80638f95,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8205,0.1786,Edge-Loc
+89452,721961,422cde8e8c93,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6576,0.3096,
+89532,722041,9f27a4000e3a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6255,0.1252,
+89564,722073,30aa81de92a4,Random,keep,Random,review: given label right,Edge-Loc,0.828,0.0659,K
+89594,722104,7a3f6da81e7d,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7551,0.2225,
+89743,722253,8093eca68237,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7467,0.2211,
+89765,722275,424163e82e39,Edge-Loc,exclude,,review unclear,Random,0.9682,0.0259,?
+89927,722437,858f567e5e79,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7969,0.1883,
+89951,722461,4b93209c2bbf,none,exclude,,review names a third class,Loc,0.802,0.1447,Center
+90441,722951,98525a78a44a,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7581,0.0976,
+90535,723045,712a651eca86,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6213,0.2644,
+90751,723280,d641359082cc,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7732,0.1392,
+90811,723341,a383c33bdb76,none,exclude,,review unclear,Loc,0.8578,0.0464,?
+91173,723725,01a415b38a7e,Loc,exclude,,review unclear,none,0.958,0.0091,?
+91221,723773,62b336364cf8,Edge-Loc,exclude,,review unclear,Loc,0.8679,0.0542,?
+91271,723823,d806da34635a,Loc,exclude,,review unclear,none,0.9805,0.005,?
+91315,723867,d84948a504cc,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.602,0.2553,
+91743,724295,be128bd14718,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7834,0.133,
+91753,724305,be128bd14718,none,exclude,,review unclear,Edge-Ring,0.9914,0.0045,?
+91798,724350,41e2c6034732,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6776,0.2671,
+91954,724507,cd653ad55781,none,exclude,,review unclear,Center,0.9498,0.0294,?
+92037,724590,92785a2ba133,Edge-Loc,exclude,,review unclear,none,0.9631,0.0109,?
+92238,724791,f6b647adfcbd,none,exclude,,review unclear,Edge-Ring,0.997,0.0015,?
+92251,724804,f6b647adfcbd,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7664,0.0654,
+92546,725115,c858e5b5f899,none,exclude,,review unclear,Loc,0.8177,0.1487,?
+92609,725178,8c0399eaf450,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.679,0.0039,
+92615,725184,8c0399eaf450,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5874,0.1262,
+92661,725230,aef34ab606a9,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5559,0.1948,
+92710,725279,294e2c9671f5,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6534,0.1314,
+92717,725286,294e2c9671f5,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6977,0.1025,
+92739,725308,882a597c5eca,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6511,0.3345,
+92855,725424,1ef2fff096c0,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7685,0.1157,
+93280,725849,37919bedf0a7,none,exclude,,review unclear,Scratch,0.9112,0.0391,?
+93336,725905,d018bde2091e,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6979,0.1711,
+93445,726014,dd012699a160,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5881,0.1238,
+93537,726106,6240a1975514,none,exclude,,review unclear,Scratch,0.8088,0.0639,?
+93608,726177,27204f0ee93a,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7912,0.1839,
+93745,726314,e98ffe300949,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7453,0.1951,
+93775,726344,682fe3a51684,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7061,0.2852,
+94071,726652,b2b75be3a9b2,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9524,0.0476,Edge-Loc
+94526,727107,4954bbdae172,Loc,exclude,,review unclear,Scratch,0.8121,0.1455,?
+94544,727125,a42f8d2bd4ac,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5853,0.0577,
+94549,727130,a42f8d2bd4ac,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6141,0.1539,
+94748,727329,3610a73e9639,Loc,exclude,,review unclear,Edge-Loc,0.895,0.0618,?
+95078,727659,418d184a6f00,none,exclude,,review unclear,Edge-Loc,0.9167,0.0393,?
+95200,727796,47272168dabf,Scratch,exclude,,review unclear,none,0.9424,0.0226,?
+95954,728571,6acf3a5a4703,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7869,0.0596,
+95998,728615,4caadfbd9b05,none,exclude,,review unclear,Edge-Loc,0.8732,0.0235,?
+96102,728719,e4a6508b19cc,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6647,0.1528,
+96166,728783,e7bff9bc341b,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6475,0.0419,
+96200,728817,8ae336297874,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7721,0.1795,
+96315,728932,b5809795827b,none,keep,none,review: given label right,Center,0.9843,0.0049,K
+96371,728988,1d49e60ad39d,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.715,0.1351,
+96461,729111,9311adebc91c,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6412,0.305,
+96611,729305,2481f9a2207c,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7282,0.1535,
+96761,729485,ce1ffbdbf5bd,none,keep,none,review: given label right,Loc,0.8852,0.0667,K
+96868,729624,33ba49666969,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7114,0.2474,
+97320,730138,b8c28d998ee2,none,relabel,Random,model and review agree,Random,0.9201,0.0448,Random
+97329,730147,40745a5fde10,none,exclude,,review unclear,Edge-Loc,0.9578,0.0255,?
+97346,730164,c60ff0308a53,Center,exclude,,review unclear,none,0.9416,0.0196,?
+97470,730301,bc6f7f482194,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6935,0.1756,
+97536,730377,6422ad51da5d,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.788,0.0945,
+97537,730379,6422ad51da5d,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7151,0.1154,
+97584,730432,35871cb2552b,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6896,0.0459,
+98077,731039,5f7d16205806,Loc,exclude,,review unclear,Edge-Loc,0.9558,0.0318,?
+98157,731128,9e8e3860384a,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5881,0.4067,
+98232,731208,2076ccb82897,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6688,0.1268,
+98321,731324,9599a642c471,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.585,0.1456,
+98363,731373,d60e0dc1f84a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6888,0.1941,
+98406,731443,c9adc34dde1c,none,exclude,,review unclear,Scratch,0.8318,0.1195,?
+98980,732217,8b9f7a792eea,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7358,0.1449,
+99057,732311,636ea6ec2c15,Loc,exclude,,review unclear,Center,0.9108,0.0869,?
+99083,732344,7cf88d14ccc8,Scratch,keep,Scratch,review: given label right,none,0.961,0.0112,K
+99110,732380,27d14ed26cb5,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6265,0.1884,
+99118,732388,27d14ed26cb5,none,exclude,,review unclear,Scratch,0.8076,0.1144,?
+99139,732414,1e69c720cc52,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7691,0.0723,
+99576,732934,448faaad85e7,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6438,0.2994,
+99630,733003,69c0d59986cf,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7619,0.1772,
+99884,733330,25093059d58c,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7966,0.0147,
+100094,733591,a44833d7fbe5,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.588,0.1075,
+100164,733675,63dd4e89347b,Scratch,keep,Scratch,review: given label right,Loc,0.9722,0.0199,K
+100380,733950,900b2d3521c0,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7424,0.14,
+100411,734005,76e80bc136af,none,relabel,Random,model and review agree,Random,0.9741,0.0197,Random
+100558,734174,974c73b8575f,Scratch,exclude,,review unclear,none,0.9668,0.0178,?
+100606,734232,1b38da17b31d,none,exclude,,review unclear,Scratch,0.8351,0.0148,?
+100747,734401,588099f654e6,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7571,0.2136,
+100764,734421,cadab4f09336,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.789,0.1068,
+100850,734521,0a9495d37f0e,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6554,0.1831,
+101096,734810,dd8a4abc2304,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7313,0.1542,
+101217,734967,42168a8ab564,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7337,0.0427,
+101305,735072,f511907f03ac,none,keep,none,review: given label right,Edge-Loc,0.9253,0.0411,K
+101393,735178,a516e5d20477,Loc,exclude,,review unclear,Scratch,0.8095,0.1627,?
+101454,735244,09936e9b8e72,none,exclude,,review unclear,Edge-Loc,0.9738,0.0112,?
+101666,735487,b7a82e5b0487,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6999,0.1338,
+101784,735619,542ab0861e8e,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6452,0.1386,
+101832,735677,64d209798b5c,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5989,0.0929,
+102115,735998,6340d28cbe82,Loc,relabel,Scratch,model and review agree,Scratch,0.9513,0.0223,Scratch
+102162,736055,b8e7ddbc0277,none,exclude,,review unclear,Edge-Loc,0.8969,0.0682,?
+102242,736150,ffaae4ee393d,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7801,0.1311,
+102245,736153,ffaae4ee393d,none,keep,none,review: given label right,Edge-Loc,0.9394,0.0295,K
+102386,736294,f5026556165b,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6308,0.1316,
+102463,736371,4d95c474683d,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6932,0.2338,
+102826,736734,b63d2d367b83,none,exclude,,review unclear,Edge-Loc,0.8662,0.0684,?
+103470,737383,4a6101fe2a4a,none,keep,none,review: given label right,Edge-Loc,0.879,0.0183,K
+103522,737435,57659c391ad5,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6753,0.0615,
+103589,737502,6bcc3f492f77,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7599,0.0734,
+103714,737627,00970d308685,Loc,exclude,,review unclear,none,0.9425,0.0351,?
+103779,737692,1096e4844a27,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6988,0.0943,
+103842,737767,b2637364713d,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.761,0.0451,
+103918,737878,b55dff5a7ed8,none,exclude,,review unclear,Scratch,0.8655,0.0751,?
+104118,738078,e05a0f7533fd,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7959,0.0732,
+104245,738205,bc809ffbc493,Donut,exclude,,review unclear,Scratch,0.9333,0.0102,?
+104401,738361,14e6d5311487,none,keep,none,review: given label right,Edge-Ring,0.9904,0.0089,K
+105061,739044,49aa889b8f78,Loc,exclude,,review unclear,Edge-Loc,0.9227,0.0547,?
+105245,739228,fe5426a5a49f,Edge-Loc,keep,Edge-Loc,review: given label right,Random,0.9169,0.0529,K
+105331,739314,02218055a1ab,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7519,0.0465,
+105387,739370,1c70500b391a,none,exclude,,review unclear,Loc,0.8796,0.0053,?
+105581,739564,7c2f77874f57,Edge-Loc,exclude,,review unclear,none,0.9349,0.021,?
+106302,740307,6b4efb4a1c93,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6475,0.3325,
+106318,740323,6d97b3478b11,Center,relabel,none,model and review agree,none,0.9579,0.0002,none
+106411,740416,72a955bc6234,Center,relabel,none,model and review agree,none,0.974,0.0003,none
+106668,742698,7963f4b41652,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6662,0.3159,
+106686,742716,7963f4b41652,none,exclude,,review unclear,Edge-Loc,0.9033,0.0711,?
+107232,743286,7447b55d679a,none,exclude,,review unclear,Edge-Ring,0.9927,0.0042,?
+107379,743433,86b74d6b6f9e,none,exclude,,review names a third class,Edge-Ring,0.9896,0.0028,Random
+107387,743441,86b74d6b6f9e,none,exclude,,review names a third class,Edge-Ring,0.9931,0.005,Random
+107433,743487,dba41da01858,none,exclude,,review names a third class,Edge-Ring,0.9883,0.0067,Random
+107482,743536,1c66ecb6f76e,Loc,exclude,,review unclear,Edge-Loc,0.909,0.0209,?
+107594,743671,30729a0c748f,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6827,0.0889,
+107633,743710,36e06e409195,Loc,exclude,,review unclear,Center,0.9235,0.0405,?
+107763,743840,996ab69e3b4a,none,exclude,,review unclear,Edge-Ring,0.9987,0.0,?
+107779,743856,ec9ec3249da0,none,relabel,Random,model and review agree,Random,0.8955,0.0287,Random
+107843,743920,3e6bf4aab492,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7503,0.1746,
+107856,743933,3e6bf4aab492,none,exclude,,review names a third class,Edge-Ring,0.9769,0.0155,Random
+107863,743940,3e6bf4aab492,none,exclude,,review names a third class,Edge-Ring,0.9978,0.0001,Random
+107997,744074,3e19e85aef47,Edge-Ring,exclude,,review unclear,none,0.9632,0.0029,?
+108020,744097,ae4243f10532,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7909,0.0074,
+108241,744318,a24ccba9b236,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8441,0.1034,?
+108256,744333,a24ccba9b236,none,exclude,,review unclear,Edge-Ring,0.9841,0.0087,?
+108443,744521,b8a499977882,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.9193,0.0175,K
+108445,744523,b8a499977882,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6654,0.1007,
+108602,744680,1885c96e28cb,Scratch,exclude,,review unclear,none,0.9828,0.0052,?
+108610,744688,1885c96e28cb,Edge-Loc,exclude,,review unclear,none,0.9947,0.0015,?
+108794,744872,867085cd6e30,Scratch,exclude,,review unclear,none,0.9895,0.0036,?
+108896,744975,518f71eb37a5,Edge-Loc,exclude,,review unclear,none,0.9685,0.0145,?
+109797,745951,ef9a6a8b4595,none,exclude,,review unclear,Loc,0.8631,0.0797,?
+111881,748169,297f95e674e2,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7818,0.1261,
+112715,749070,c48ebd202950,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6826,0.1653,
+113417,749825,7a2d50249dc2,none,keep,none,review: given label right,Center,0.9615,0.0242,K
+113741,750154,7999a3700137,none,exclude,,review unclear,Edge-Loc,0.9335,0.0429,?
+114140,750563,50003de05607,none,keep,none,review: given label right,Center,0.8872,0.0997,K
+114763,751201,90ff767740a9,Loc,exclude,,review unclear,Edge-Loc,0.9912,0.0087,?
+115310,751761,3b49aba71311,Loc,exclude,,review unclear,none,0.9927,0.0023,?
+118343,754885,45d3f16395dc,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6315,0.303,
+118385,754928,752ef3b9ed6a,none,exclude,,review unclear,Scratch,0.8018,0.1717,?
+118498,755041,f7c232dc2069,Donut,keep,Donut,"low-confidence flag, not reviewed",Loc,0.6506,0.3459,
+118541,755084,4b5a391eeefb,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7961,0.1611,
+118732,755276,8c46b80fccd1,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7968,0.072,
+118783,755327,727bced30130,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6824,0.2983,
+118798,755343,727bced30130,Loc,exclude,,review unclear,none,0.9681,0.028,?
+118837,755382,2e872bfa523f,Loc,exclude,,review unclear,none,0.9529,0.0246,?
+118841,755386,2e872bfa523f,Loc,exclude,,review unclear,Center,0.9743,0.0158,?
+118850,755395,2e872bfa523f,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6591,0.2674,
+118990,755535,2e2aa64229c7,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7039,0.2786,
+119042,755587,8117cff41404,none,exclude,,review unclear,Loc,0.9237,0.0635,?
+119078,755623,462a7e2ae571,Loc,exclude,,review unclear,none,0.9405,0.0346,?
+119381,755926,7e12d0305f77,none,exclude,,review unclear,Edge-Loc,0.8234,0.1519,?
+119454,755999,574d4e78a922,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5727,0.2198,
+119537,756082,12ab724b287b,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7233,0.2142,
+119620,756165,da4160ff7dec,none,exclude,,review unclear,Loc,0.9448,0.036,?
+119638,756183,e54b32ed39f6,Loc,exclude,,review unclear,Edge-Loc,0.9611,0.0378,?
+119696,756241,b435a8890385,none,exclude,,review unclear,Loc,0.8335,0.1433,?
+119905,756476,f55cf6243a87,none,keep,none,review: given label right,Edge-Loc,0.8129,0.1497,K
+119906,756477,f55cf6243a87,none,keep,none,review: given label right,Edge-Loc,0.8381,0.1438,K
+119929,756500,92a4b93c40a2,Center,exclude,,review unclear,none,0.9535,0.0275,?
+119939,756510,92a4b93c40a2,Random,keep,Random,review: given label right,Donut,0.8338,0.0337,K
+119943,756514,92a4b93c40a2,none,exclude,,review unclear,Edge-Loc,0.9078,0.0074,?
+119978,756549,88d3cebaf1f0,none,keep,none,review: given label right,Edge-Loc,0.9594,0.0325,K
+119981,756552,88d3cebaf1f0,none,exclude,,review unclear,Center,0.9394,0.0111,?
+119982,756553,88d3cebaf1f0,none,exclude,,review unclear,Edge-Loc,0.8934,0.0075,?
+120025,756596,3d77c9a9c873,none,exclude,,review unclear,Edge-Loc,0.9155,0.0518,?
+120046,756617,3d77c9a9c873,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7871,0.1899,
+120055,756626,a842cfbda853,none,keep,none,review: given label right,Edge-Loc,0.8414,0.1395,K
+120066,756637,a842cfbda853,none,keep,none,review: given label right,Edge-Loc,0.917,0.0567,K
+120072,756643,a842cfbda853,none,exclude,,review unclear,Edge-Loc,0.8825,0.0607,?
+120127,756698,fe3a3b5703c3,none,exclude,,review unclear,Edge-Loc,0.8087,0.1467,?
+120133,756704,fe3a3b5703c3,none,keep,none,review: given label right,Edge-Loc,0.8273,0.0657,K
+120140,756711,fe3a3b5703c3,none,exclude,,review unclear,Edge-Loc,0.9354,0.0417,?
+120144,756715,fe3a3b5703c3,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9861,0.0139,K
+120208,756779,c49ddc0a3e67,none,exclude,,review unclear,Edge-Loc,0.821,0.1355,?
+120212,756783,c49ddc0a3e67,none,keep,none,review: given label right,Edge-Loc,0.9088,0.0525,K
+120214,756785,c49ddc0a3e67,none,keep,none,review: given label right,Edge-Loc,0.864,0.0961,K
+120280,756851,50b774f6eadc,none,keep,none,review: given label right,Edge-Loc,0.85,0.1228,K
+120295,756866,50b774f6eadc,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.768,0.167,
+120298,756869,50b774f6eadc,none,exclude,,review unclear,Edge-Loc,0.865,0.1099,?
+120318,756889,2c348066ffe4,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6304,0.1511,
+120383,756954,b376cf683b03,none,keep,none,review: given label right,Edge-Loc,0.8576,0.0891,K
+120399,756970,b376cf683b03,none,keep,none,review: given label right,Edge-Loc,0.8354,0.1362,K
+120400,756971,5f8807ad04b9,none,exclude,,review unclear,Edge-Loc,0.8789,0.0979,?
+120403,756974,5f8807ad04b9,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6757,0.1231,
+120411,756982,5f8807ad04b9,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7977,0.1342,
+120430,757001,acae189021fd,none,exclude,,review unclear,Edge-Loc,0.8054,0.153,?
+120442,757013,acae189021fd,none,keep,none,review: given label right,Edge-Loc,0.8443,0.1237,K
+120501,757072,a2f63d634b2d,none,keep,none,review: given label right,Edge-Loc,0.8428,0.0955,K
+120510,757081,a2f63d634b2d,none,keep,none,review: given label right,Edge-Loc,0.9781,0.0039,K
+120529,757100,8efe5749d955,none,keep,none,review: given label right,Edge-Loc,0.8651,0.0568,K
+120568,757139,a98939e23abf,none,exclude,,review unclear,Edge-Loc,0.8788,0.1071,?
+120573,757144,a98939e23abf,none,exclude,,review unclear,Edge-Loc,0.8796,0.0042,?
+120579,757150,17eb9ca69b04,none,exclude,,review unclear,Edge-Loc,0.9127,0.026,?
+120583,757154,17eb9ca69b04,none,keep,none,review: given label right,Edge-Loc,0.8911,0.0802,K
+120614,757185,f931c00e5e49,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7689,0.2115,
+120656,757227,0d25a2c6027d,none,exclude,,review unclear,Edge-Loc,0.8872,0.0878,?
+120705,757295,9f368715180d,none,keep,none,review: given label right,Edge-Loc,0.8167,0.1056,K
+120712,757302,9f368715180d,none,keep,none,review: given label right,Edge-Loc,0.9191,0.0667,K
+120730,757320,6d72e682456a,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.768,0.208,
+120738,757328,6d72e682456a,none,keep,none,review: given label right,Edge-Loc,0.811,0.1578,K
+120741,757331,6d72e682456a,none,exclude,,review unclear,Loc,0.882,0.0195,?
+120751,757341,622a1fa33496,none,exclude,,review unclear,Edge-Loc,0.8338,0.1329,?
+120777,757367,8a5209663c96,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7928,0.0898,
+120821,757411,53bf143888bf,none,keep,none,review: given label right,Edge-Loc,0.876,0.0927,K
+120837,757427,09842d7634cc,Center,exclude,,review unclear,Edge-Loc,0.9009,0.0036,?
+120851,757441,a06817542721,none,exclude,,review unclear,Edge-Loc,0.9145,0.0566,?
+121011,757602,2d4679b6a6a3,none,exclude,,review unclear,Edge-Loc,0.9416,0.0311,?
+121050,757641,98dd98069c3a,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7819,0.1842,
+121100,757691,f520a9c50f0c,none,exclude,,review unclear,Edge-Loc,0.8249,0.0668,?
+121108,757699,f520a9c50f0c,none,exclude,,review unclear,Edge-Loc,0.8211,0.135,?
+121118,757709,f520a9c50f0c,Edge-Loc,exclude,,review unclear,Center,0.9521,0.0238,?
+121129,757720,cfddb999a0e6,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7954,0.1681,
+121175,757766,191aa8b59aa7,none,keep,none,review: given label right,Edge-Loc,0.9123,0.0134,K
+121193,757784,191aa8b59aa7,none,exclude,,review unclear,Edge-Loc,0.9655,0.0072,?
+121259,757850,ce02d5eb67d1,Loc,exclude,,review unclear,Center,0.9334,0.0292,?
+121298,757889,3e6854cb893c,none,exclude,,review unclear,Edge-Loc,0.833,0.1272,?
+121336,757927,5737ea7a89ed,none,keep,none,review: given label right,Edge-Loc,0.9629,0.0117,K
+121345,757936,5737ea7a89ed,Loc,exclude,,review unclear,Scratch,0.832,0.1389,?
+121411,758025,62f148645d7c,none,exclude,,review unclear,Edge-Loc,0.9595,0.0095,?
+121412,758026,62f148645d7c,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7836,0.1208,
+121469,758083,ff541c62e742,none,exclude,,review unclear,Edge-Loc,0.853,0.1131,?
+121476,758114,2f986c53fd97,none,exclude,,review unclear,Edge-Loc,0.8226,0.1389,?
+121492,758130,2f986c53fd97,Edge-Loc,exclude,,review unclear,none,0.9785,0.012,?
+121494,758132,2f986c53fd97,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.665,0.0743,
+121543,758181,34cb1cc37b02,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7902,0.2023,
+121571,758209,2c245f057f8d,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7791,0.0116,
+121584,758222,07ddb506d358,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7604,0.1906,
+121603,758241,6bcddacba181,none,keep,none,review: given label right,Edge-Loc,0.8321,0.1026,K
+121629,758268,820a6ed13f74,none,exclude,,review unclear,Edge-Loc,0.9403,0.0182,?
+121650,758289,fb104aef3696,none,exclude,,review unclear,Edge-Loc,0.8251,0.1005,?
+121659,758298,fb104aef3696,Loc,exclude,,review unclear,Edge-Loc,0.994,0.0057,?
+121666,758305,fb104aef3696,none,keep,none,review: given label right,Edge-Loc,0.9197,0.0172,K
+121699,758361,3bb3233ac9da,Scratch,keep,Scratch,review: given label right,none,0.9628,0.0071,K
+121708,758370,3bb3233ac9da,none,keep,none,review: given label right,Edge-Loc,0.8188,0.1412,K
+121711,758373,3bb3233ac9da,none,exclude,,review unclear,Edge-Loc,0.8036,0.1564,?
+121720,758382,3bb3233ac9da,none,exclude,,review unclear,Edge-Loc,0.8399,0.089,?
+121801,758463,857c62f96620,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.759,0.2308,
+121812,758474,857c62f96620,none,exclude,,review unclear,Edge-Loc,0.8055,0.1494,?
+121820,758482,857c62f96620,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7682,0.0244,
+121837,758499,4b2990b82950,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7812,0.1667,
+121931,758594,6d223f5d5060,none,keep,none,review: given label right,Edge-Loc,0.9322,0.0329,K
+121939,758602,6d223f5d5060,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7906,0.136,
+121994,758657,06e6c054afe6,none,exclude,,review unclear,Edge-Loc,0.9774,0.0162,?
+121997,758660,3d7cdebe5fb0,none,exclude,,review unclear,Edge-Loc,0.9303,0.0361,?
+122196,758883,5fb0e3a7d1f5,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7746,0.1018,
+122203,758890,5fb0e3a7d1f5,Center,exclude,,review unclear,none,0.9783,0.0128,?
+122418,759108,667fcb86e476,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6067,0.363,
+122503,759193,10c927256162,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7662,0.0057,
+122694,759384,e0cfc633134e,Loc,exclude,,review unclear,none,0.9416,0.0165,?
+122791,759481,16114fc49dfa,Center,exclude,,review unclear,none,0.938,0.0382,?
+123053,759743,d0e58eaa1d5e,Loc,relabel,Scratch,model and review agree,Scratch,0.8738,0.1209,Scratch
+123455,760164,824cb10a238f,Edge-Loc,exclude,,review unclear,none,0.9692,0.0217,?
+123661,760389,138aa07755bc,Scratch,exclude,,review unclear,none,0.9644,0.0151,?
+123704,760432,31c6cb1618e0,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.9534,0.0444,K
+123846,760575,0fd6a20427fa,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7503,0.0083,
+123853,760582,0fd6a20427fa,Center,exclude,,review unclear,none,0.973,0.0131,?
+123864,760594,0fd6a20427fa,Center,exclude,,review unclear,none,0.9781,0.0052,?
+124011,760742,869af43e9b2b,none,keep,none,review: given label right,Center,0.8964,0.083,K
+124273,761004,1249158ed3cd,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6902,0.2436,
+124543,761291,010efc95aa8a,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5862,0.4009,
+124753,761501,4fdde7dfb0c7,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6554,0.0263,
+125037,761785,c0527773896a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6344,0.0403,
+125043,761791,33ee00c1c5bc,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6768,0.0367,
+125118,761879,7dcb7f748915,none,exclude,,review unclear,Edge-Loc,0.9667,0.0062,?
+125129,761890,7dcb7f748915,none,exclude,,review unclear,Edge-Loc,0.8008,0.1599,?
+125166,761927,6fe3104c69c5,none,exclude,,review unclear,Edge-Loc,0.9208,0.0541,?
+125220,761981,b3578a11e730,none,keep,none,"low-confidence flag, not reviewed",Loc,0.688,0.1665,
+125255,762017,cf8b5d5a8c1c,none,exclude,,review unclear,Loc,0.873,0.0523,?
+125263,762025,cf8b5d5a8c1c,none,exclude,,review unclear,Center,0.9114,0.0701,?
+125419,762181,d5765728b917,Loc,relabel,Scratch,model and review agree,Scratch,0.8563,0.1396,Scratch
+125445,762207,9ca11a54c1ec,Center,exclude,,review unclear,none,0.956,0.0188,?
+125523,762285,97162ece8882,Loc,exclude,,review unclear,Scratch,0.85,0.1072,?
+125596,762382,3210ef9f8f19,none,exclude,,review unclear,Edge-Loc,0.9504,0.0198,?
+125605,762391,3210ef9f8f19,Edge-Loc,exclude,,review unclear,none,0.9573,0.0209,?
+125643,762429,16bd68aa5b9d,Center,keep,Center,review: given label right,none,0.934,0.0356,K
+125700,762486,1f50394c67cd,Loc,exclude,,review unclear,Edge-Loc,0.9003,0.0916,?
+125735,762521,58380029f09d,Loc,exclude,,review unclear,Scratch,0.9781,0.0192,?
+125781,762567,401dc36667f7,none,exclude,,review unclear,Center,0.931,0.0311,?
+125939,762725,02ab4ab2856e,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6818,0.1775,
+125966,762752,649e19155e09,none,exclude,,review unclear,Center,0.9259,0.048,?
+126058,762844,7641e126f1bb,Scratch,exclude,,review unclear,none,0.9623,0.0144,?
+126119,762905,af914fca9d31,Donut,exclude,,review unclear,Random,0.9853,0.0129,?
+126198,762985,5494678fcb97,Donut,exclude,,review unclear,Random,0.9636,0.0354,?
+126234,763021,e43914b7d5f0,Loc,relabel,none,model and review agree,none,0.9353,0.0152,none
+126275,763062,495de7455d86,none,keep,none,review: given label right,Loc,0.8022,0.1238,K
+126373,763163,9721db1d6b34,Scratch,keep,Scratch,review: given label right,Loc,0.8384,0.1521,K
+126453,763244,62c98df57fc8,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6433,0.0021,
+126470,763261,c286ca0fc927,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.707,0.0563,
+126489,763280,641ac86ee76a,Center,exclude,,review unclear,none,0.9391,0.0461,?
+126499,763290,641ac86ee76a,Center,exclude,,review unclear,none,0.953,0.0337,?
+126548,763358,644a1bffd3ba,none,exclude,,review unclear,Center,0.9203,0.051,?
+126557,763367,644a1bffd3ba,Donut,keep,Donut,"low-confidence flag, not reviewed",Loc,0.7892,0.1958,
+126679,763490,5cba2a64b4ba,Donut,exclude,,review unclear,Loc,0.9069,0.0883,?
+126707,763518,e149a5fe8d7d,Scratch,keep,Scratch,review: given label right,none,0.9819,0.0049,K
+127245,764058,ee42ea1671f1,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7552,0.0526,
+127302,764115,cc37ccddc22d,Edge-Loc,exclude,,review unclear,Edge-Ring,0.9943,0.0056,?
+127470,764288,af4cc276e0d1,Loc,exclude,,review unclear,Center,0.9162,0.0555,?
+127488,764307,7f734212a373,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6388,0.3516,
+127563,764384,8013b053a59e,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8786,0.113,?
+127576,764397,afeba05af9c4,Random,exclude,,review unclear,Center,0.9592,0.0002,?
+127588,764410,afeba05af9c4,none,relabel,Center,model and review agree,Center,0.9272,0.0414,Center
+127609,764432,ce55a852864b,none,exclude,,review unclear,Center,0.8867,0.0749,?
+127613,764436,ce55a852864b,none,relabel,Center,model and review agree,Center,0.9136,0.0555,Center
+127692,764518,1473ceedcd12,Loc,exclude,,review unclear,Center,0.9063,0.0427,?
+127781,764609,3bf4e18e1b54,Loc,relabel,Center,model and review agree,Center,0.9501,0.0246,Center
+127796,764624,02584a6299f7,none,exclude,,review unclear,Scratch,0.8687,0.0597,?
+127802,764630,02584a6299f7,none,relabel,Center,model and review agree,Center,0.9031,0.057,Center
+127938,764769,e3a1d42495bd,none,keep,none,review: given label right,Center,0.8929,0.0711,K
+127961,764793,d293491edc2a,none,keep,none,review: given label right,Center,0.8846,0.0934,K
+127998,764837,7a684f146ce8,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.8125,0.1874,K
+128046,764885,fc5b6fb60bfd,Edge-Loc,exclude,,review unclear,Center,0.9142,0.0228,?
+128093,764934,48c001978c17,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8258,0.1044,Edge-Loc
+128115,764957,0d91cdbcc874,none,exclude,,review unclear,Edge-Loc,0.808,0.1002,?
+128132,764974,0d91cdbcc874,Loc,exclude,,review unclear,Edge-Loc,0.8978,0.0333,?
+128619,765518,5a8340f94c20,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7177,0.1424,
+128696,765625,8706526d3e04,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.643,0.1475,
+128870,765803,479870a1cc44,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5932,0.1034,
+129107,766041,5b19413473c4,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7814,0.0436,
+129335,766293,9ad3e1d253ba,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7689,0.2311,
+129582,766540,a68e046b9241,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.757,0.0284,
+129636,766594,d3883abf9b3f,Edge-Ring,exclude,,review unclear,Edge-Loc,0.9369,0.063,?
+129643,766601,db290e2dbfcd,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7751,0.1652,
+129680,766638,8abc529416d1,Edge-Ring,exclude,,review unclear,Edge-Loc,0.9035,0.0964,?
+129711,766669,eeca445ac418,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7644,0.0687,
+129893,766851,7fb1930374b2,Edge-Loc,exclude,,review unclear,none,0.9582,0.0312,?
+129952,766910,f0ee693abfd9,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.8545,0.1451,K
+130046,767004,51d2eb76cb65,Edge-Ring,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9836,0.0161,Edge-Loc
+130143,767101,cef76ea3f923,none,keep,none,review: given label right,Edge-Loc,0.9051,0.0554,K
+130179,767137,aa26ce071bb6,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9104,0.0895,K
+130309,767267,610ed463f033,none,exclude,,review unclear,Edge-Loc,0.9002,0.0047,?
+130389,767347,e676a834a2f6,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7942,0.0795,
+130746,767729,b575eede8203,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.893,0.107,K
+130898,767881,24fb9ca6e468,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6272,0.1759,
+130981,767964,0884abe4df8c,Edge-Ring,exclude,,review unclear,Edge-Loc,0.838,0.1617,?
+131316,768303,5effa54db36a,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7356,0.0091,
+131383,768370,f752766d3ec7,none,exclude,,review unclear,Loc,0.8832,0.0198,?
+131412,768399,9096f754a680,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.563,0.2741,
+131416,768403,9096f754a680,Scratch,exclude,,review unclear,Loc,0.8986,0.0697,?
+131503,768490,0cca8a9d7260,none,exclude,,review unclear,Loc,0.8537,0.0045,?
+131546,768533,ad3a0f27c253,Scratch,exclude,,review unclear,none,0.9746,0.006,?
+131616,768603,e7f740766945,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7751,0.0507,
+131639,768626,279d10172f22,none,exclude,,review unclear,Loc,0.8807,0.0066,?
+131811,768820,6fe3e2fabd8c,none,keep,none,review: given label right,Loc,0.8101,0.0872,K
+131864,768873,0d4c4e350657,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.6581,0.1334,
+131933,768942,245a14693b8d,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7401,0.1004,
+132011,769020,25febddf424b,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8702,0.129,Edge-Loc
+132091,769100,dea38d81616e,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7841,0.2158,
+132313,769345,f259bb99a84c,none,keep,none,review: given label right,Loc,0.8211,0.0094,K
+132383,769415,1700d7078d93,Scratch,exclude,,review unclear,none,0.9456,0.0097,?
+132490,769522,e584b5b264c3,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6973,0.0789,
+132644,769698,85c53bc48dae,Edge-Loc,exclude,,review unclear,none,0.9394,0.0492,?
+132753,769807,7f60bf2e1afd,none,exclude,,review unclear,Scratch,0.8026,0.0135,?
+132885,769961,dcaba2243988,Center,exclude,,review unclear,none,0.9733,0.0044,?
+132917,769993,4ab5a83b3f8e,Loc,keep,Loc,review: given label right,Donut,0.9566,0.0359,K
+132979,770055,7572e0f932b7,Edge-Loc,exclude,,review unclear,none,0.9346,0.0412,?
+133103,770179,f493ce5c85c1,Scratch,keep,Scratch,review: given label right,none,0.9446,0.015,K
+133315,770414,a60981c182fa,Center,keep,Center,review: given label right,none,0.9469,0.0007,K
+133330,770429,a60981c182fa,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.8795,0.1202,K
+133452,770551,f5507d1290d0,Edge-Loc,exclude,,review unclear,none,0.9433,0.0397,?
+133552,770675,144044df8ff7,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7982,0.1983,
+133560,770683,144044df8ff7,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7922,0.0438,
+133587,770734,7de6d2740bfb,Scratch,exclude,,review unclear,none,0.943,0.007,?
+133746,770893,5ab93af1885e,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7941,0.1689,
+133780,770927,8cacc8279242,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.744,0.1436,
+133856,771003,c01302cd7719,none,keep,none,review: given label right,Edge-Loc,0.8679,0.0672,K
+133859,771006,c01302cd7719,Scratch,keep,Scratch,review: given label right,none,0.9553,0.0093,K
+133904,771051,ea3c0136cabe,Loc,exclude,,review unclear,none,0.9401,0.0023,?
+133928,771075,0fd862467e06,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.78,0.0838,
+133963,771110,584b3f266ea8,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7921,0.1624,
+133982,771129,584b3f266ea8,Loc,exclude,,review unclear,none,0.9677,0.0023,?
+134058,771205,5daf8a7a6bfe,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5989,0.0823,
+134277,771424,c145ccc3775a,none,keep,none,review: given label right,Edge-Loc,0.8077,0.1508,K
+134694,771845,2bd7976fefdc,Donut,keep,Donut,"low-confidence flag, not reviewed",Scratch,0.6925,0.0887,
+134707,771858,2bd7976fefdc,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.646,0.004,
+134753,771904,e3a869c61848,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6523,0.2745,
+134767,771918,ccb0b2ac7f72,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7856,0.0917,
+134858,772009,407901f3d782,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7683,0.1584,
+134892,772043,8b7bcaac6c11,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5901,0.0667,
+134963,772114,b2bacc10004e,none,exclude,,review unclear,Edge-Loc,0.9189,0.0523,?
+134972,772123,b2bacc10004e,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7572,0.1834,
+135004,772179,f792f9da2091,Loc,exclude,,review unclear,none,0.9425,0.0179,?
+135012,772187,d1579055f976,Scratch,keep,Scratch,review: given label right,none,0.9717,0.0107,K
+135016,772191,d1579055f976,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6157,0.3312,
+135171,772346,a5344893bf86,Edge-Loc,exclude,,review unclear,none,0.9827,0.0103,?
+135310,772494,9c1271d6d1f0,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7852,0.0479,
+135406,772590,9cde1ba00f0b,Scratch,keep,Scratch,review: given label right,none,0.9821,0.0052,K
+135431,772615,2e75595221de,none,exclude,,review unclear,Loc,0.9135,0.0281,?
+135498,772682,9369847f21f1,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.799,0.1713,
+135580,772764,c8a553579b26,Loc,exclude,,review unclear,Center,0.9832,0.015,?
+135780,772987,acbc149658e9,Scratch,exclude,,review unclear,none,0.9441,0.0319,?
+135809,773016,72f8d3f838b6,none,keep,none,"low-confidence flag, not reviewed",Loc,0.669,0.091,
+135969,773176,8e0fe528fcb3,none,exclude,,review names a third class,Edge-Loc,0.8237,0.0129,Random
+135974,773181,8e0fe528fcb3,none,exclude,,review unclear,Edge-Loc,0.8626,0.0339,?
+135975,773182,8e0fe528fcb3,none,exclude,,review names a third class,Edge-Loc,0.8984,0.0063,Random
+135977,773184,8e0fe528fcb3,none,exclude,,review names a third class,Edge-Loc,0.9303,0.0213,Random
+135985,773192,8e0fe528fcb3,none,exclude,,review unclear,Edge-Loc,0.8791,0.0024,?
+135991,773198,838aad30e0dd,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6997,0.0696,
+135993,773200,838aad30e0dd,none,exclude,,review names a third class,Edge-Loc,0.9832,0.0002,Random
+135995,773202,838aad30e0dd,Edge-Loc,relabel,Random,model and review agree,Random,0.9606,0.0249,Random
+135997,773204,838aad30e0dd,none,relabel,Random,model and review agree,Random,0.9901,0.0075,Random
+136002,773209,838aad30e0dd,Random,keep,Random,review: given label right,Edge-Loc,0.9281,0.0518,K
+136003,773210,838aad30e0dd,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7961,0.128,
+136540,773815,d5aee037875d,Center,keep,Center,review: given label right,none,0.9558,0.0022,K
+137136,774434,c1c224031563,Center,exclude,,review unclear,none,0.9756,0.009,?
+137427,774726,365c2f2479c0,Center,keep,Center,review: given label right,none,0.9732,0.0088,K
+137430,774729,365c2f2479c0,Center,keep,Center,review: given label right,none,0.9539,0.0273,K
+137447,774746,365c2f2479c0,Center,keep,Center,review: given label right,none,0.9465,0.0043,K
+137541,774840,a16196fb3ba1,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5723,0.0173,
+137634,774934,d9e397024d7d,Scratch,keep,Scratch,review: given label right,Loc,0.8377,0.1315,K
+137907,775207,93f9b36771b1,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6567,0.2161,
+138233,775552,ae82a6368d4a,none,exclude,,review unclear,Scratch,0.9175,0.037,?
+138251,775570,d28da0a554ca,none,relabel,Random,model and review agree,Random,0.9548,0.0446,Random
+138282,775601,fcc44d5a62f9,Edge-Loc,exclude,,review unclear,none,0.9442,0.0341,?
+138606,775966,b06d9bf60fe4,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.6349,0.2893,
+138627,776005,408f9e9ff78d,Random,keep,Random,review: given label right,Center,0.9094,0.0288,K
+138629,776007,408f9e9ff78d,Random,keep,Random,review: given label right,Center,0.9534,0.037,K
+138642,776020,408f9e9ff78d,Random,keep,Random,review: given label right,Center,0.8871,0.0534,K
+138677,776055,d7fab6213216,Loc,exclude,,review unclear,none,0.9843,0.0021,?
+138686,776064,d7fab6213216,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7049,0.002,
+138687,776065,d7fab6213216,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6579,0.1376,
+138714,776092,9e9fd3810075,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5586,0.4107,
+138781,776159,42db8d2a1cb3,none,exclude,,review unclear,Scratch,0.8479,0.0333,?
+138785,776163,42db8d2a1cb3,Loc,exclude,,review unclear,none,0.9626,0.0071,?
+138834,776212,c4bf73715f31,Loc,exclude,,review unclear,Edge-Loc,0.9478,0.0508,?
+138903,776304,ab3762921328,Loc,exclude,,review unclear,none,0.9505,0.0239,?
+138905,776306,ab3762921328,Center,exclude,,review unclear,none,0.9878,0.0032,?
+138961,776363,37727e36604b,none,keep,none,"low-confidence flag, not reviewed",Loc,0.72,0.0376,
+138999,776401,e9127528fdd2,none,relabel,Random,model and review agree,Random,0.909,0.0002,Random
+139021,776423,e9127528fdd2,Edge-Loc,exclude,,review unclear,none,0.9866,0.0043,?
+139578,776980,5a1a736b5f94,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5624,0.2761,
+139731,777133,2de3df4ef2ec,none,exclude,,review unclear,Scratch,0.8076,0.1163,?
+140790,778239,6738007959f6,Scratch,keep,Scratch,review: given label right,none,0.9566,0.0266,K
+140821,778270,6bf80631d43e,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5736,0.264,
+141519,778977,1bcd20448137,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7743,0.1793,
+141762,779238,9779d3f6acdf,Edge-Loc,exclude,,review unclear,none,0.9517,0.039,?
+141852,779328,8f56cbc9ed1c,none,keep,none,review: given label right,Edge-Loc,0.8999,0.0753,K
+141866,779342,8f56cbc9ed1c,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6441,0.056,
+141973,779449,9fc2d0a55935,Edge-Loc,exclude,,review unclear,none,0.9673,0.0214,?
+142040,779516,c0f280e8369c,Edge-Loc,exclude,,review unclear,none,0.9614,0.0297,?
+142078,779554,4a25e4a2aa99,Edge-Loc,relabel,none,model and review agree,none,0.9456,0.0414,none
+142613,780090,e005ff107223,Edge-Loc,keep,Edge-Loc,review: given label right,none,0.9386,0.0474,K
+142632,780109,1a37c936105a,Edge-Loc,relabel,none,model and review agree,none,0.9805,0.0156,none
+142723,780200,b98e2302ab1f,none,keep,none,review: given label right,Edge-Loc,0.8132,0.1056,K
+142732,780209,b98e2302ab1f,none,keep,none,review: given label right,Edge-Loc,0.9695,0.0132,K
+143235,780712,2f2557911a02,Edge-Loc,exclude,,review unclear,none,0.9732,0.0148,?
+143313,780790,b16b6fef1542,Loc,exclude,,review unclear,none,0.9399,0.014,?
+143500,781001,5a25d21db10c,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6347,0.1026,
+143534,781035,5a8a9bcdd153,Edge-Loc,exclude,,review unclear,none,0.9609,0.0286,?
+143735,781236,0c9d0f860495,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Edge-Loc,0.798,0.0242,
+144041,781566,f5bf043c20b3,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7474,0.1548,
+144214,781739,b2d242d49c2f,none,keep,none,review: given label right,Edge-Loc,0.8222,0.138,K
+144285,781810,ddc54ec52be7,none,keep,none,review: given label right,Edge-Loc,0.9142,0.01,K
+144475,782023,f7be50dda3fc,Loc,relabel,none,model and review agree,none,0.9561,0.0069,none
+145080,782642,7f2b73690d51,Loc,exclude,,review unclear,Scratch,0.9443,0.0537,?
+145335,782897,63962ea78038,none,keep,none,review: given label right,Scratch,0.8187,0.0423,K
+145393,782955,2422c3e03605,Edge-Loc,relabel,none,model and review agree,none,0.9694,0.0181,none
+145405,782967,5d4cf813dfe3,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6687,0.1002,
+147708,785443,ed5cac56237e,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7911,0.0129,
+147864,785603,327df732f2ef,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6187,0.2772,
+148039,785781,134a442ab7e8,Scratch,keep,Scratch,review: given label right,none,0.9785,0.0056,K
+148367,786152,5cef90079e3d,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8092,0.1846,?
+148471,786265,53d3f95665d0,Edge-Ring,exclude,,review unclear,Edge-Loc,0.855,0.1448,?
+149151,786966,5ba189935db8,none,exclude,,review unclear,Edge-Loc,0.893,0.0135,?
+149152,786967,5ba189935db8,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7694,0.1964,
+150079,787895,d7d1aac36834,Loc,exclude,,review unclear,none,0.983,0.0027,?
+150106,787922,dd526576c1d8,Edge-Loc,exclude,,review unclear,none,0.9896,0.0056,?
+150147,787963,0fce0c96e26c,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7028,0.1294,
+150184,788000,f2394117ed01,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5588,0.4075,
+150308,788124,2cac4de2c8aa,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6218,0.2708,
+150326,788142,6c83af742dbe,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7761,0.2025,
+150437,788253,a0804f628653,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5648,0.329,
+150448,788264,a0804f628653,Loc,exclude,,review unclear,none,0.9454,0.0274,?
+150704,788520,ee6324270144,Center,keep,Center,"low-confidence flag, not reviewed",Loc,0.6683,0.3132,
+150890,788706,3f7c3d2ee8cb,Scratch,exclude,,review unclear,none,0.9457,0.0141,?
+150913,788729,3a82eccd7d3d,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6308,0.233,
+151050,788866,ffd717a4e322,Loc,exclude,,review unclear,Scratch,0.8763,0.0781,?
+151232,789072,8ab97e1bb422,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5852,0.1889,
+151360,789224,1deef37eea48,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7034,0.1399,
+151426,789290,21cb6a64fb4b,Edge-Loc,exclude,,review unclear,Loc,0.8583,0.0288,?
+151678,789544,bfa2c8672835,Edge-Loc,relabel,none,model and review agree,none,0.9503,0.0103,none
+151740,789606,f27a73adbf8d,Loc,exclude,,review unclear,Scratch,0.8157,0.1551,?
+152105,789973,f6587a85ec57,Loc,relabel,Scratch,model and review agree,Scratch,0.8522,0.0834,Scratch
+152107,789975,f6587a85ec57,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7634,0.2188,
+152152,790020,e9030350e105,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8502,0.1411,Edge-Loc
+152248,790116,e723dbf00c84,Scratch,exclude,,review unclear,none,0.9393,0.0143,?
+152313,790182,352f87251276,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5659,0.12,
+152495,790365,b0d760deddb2,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6375,0.1517,
+152588,790473,f56f8768454c,none,keep,none,review: given label right,Scratch,0.9514,0.0111,K
+153025,790947,a7a359d0088c,none,keep,none,review: given label right,Edge-Ring,0.9638,0.0346,K
+153275,791208,9699f401da1f,none,keep,none,review: given label right,Edge-Ring,0.9622,0.0287,K
+153355,791297,91f07aea3012,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7964,0.0967,
+153472,791419,4e0ed7204f34,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6754,0.0938,
+153612,791567,290424be25ee,Loc,relabel,Scratch,model and review agree,Scratch,0.9766,0.0152,Scratch
+153665,791620,9e8c5ed6af10,none,exclude,,review unclear,Edge-Loc,0.9563,0.0168,?
+153682,791637,233d62a1d5ab,none,keep,none,review: given label right,Edge-Loc,0.933,0.0304,K
+153693,791648,233d62a1d5ab,none,exclude,,review unclear,Edge-Loc,0.9593,0.0176,?
+153709,791664,8b85f6cd04e9,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6119,0.1619,
+153783,791738,00f6399e8303,Loc,exclude,,review unclear,Scratch,0.8782,0.0938,?
+153829,791784,c6f3972ecdd7,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7667,0.1867,
+153931,791909,21ebbf2bbe50,Edge-Loc,exclude,,review unclear,none,0.9719,0.0109,?
+154047,792025,1228c072d20f,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.642,0.2296,
+154094,792072,18a5abc98414,none,exclude,,review unclear,Center,0.9027,0.0676,?
+154160,792138,fd93238c6ee6,none,exclude,,review unclear,Edge-Loc,0.8267,0.1541,?
+154390,792368,5c40bf524dad,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7823,0.0978,
+154545,792523,7e490f03e02d,none,relabel,Center,model and review agree,Center,0.8845,0.0513,Center
+154735,792713,643fc9b284b7,Scratch,exclude,,review unclear,Loc,0.8297,0.0844,?
+154865,792854,d4eb4e5d16ad,Loc,exclude,,review unclear,Scratch,0.8502,0.1019,?
+155004,792993,3a0a212ba01b,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7398,0.1626,
+155372,793362,ddacc5ddc396,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.7087,0.0178,
+155389,793379,ee08ffbcc085,none,exclude,,review unclear,Scratch,0.8384,0.0654,?
+155403,793393,7834906d5260,none,exclude,,review unclear,Scratch,0.979,0.0013,?
+155408,793398,7834906d5260,none,exclude,,review unclear,Edge-Loc,0.9698,0.0222,?
+155495,793485,cd3085133150,Scratch,exclude,,review unclear,Edge-Loc,0.9909,0.0007,?
+155509,793499,898d5b1f1d92,Edge-Ring,exclude,,review unclear,Edge-Loc,0.9528,0.0391,?
+155520,793510,898d5b1f1d92,none,exclude,,review unclear,Edge-Loc,0.9609,0.0312,?
+155547,793537,311e0567793d,Edge-Loc,keep,Edge-Loc,review: given label right,Edge-Ring,0.9627,0.0371,K
+155668,793658,f10fe4febc4a,none,exclude,,review unclear,Edge-Loc,0.8349,0.0662,?
+155904,793938,bcbb7590aee1,none,exclude,,review unclear,Edge-Loc,0.8039,0.1422,?
+156059,794093,aa0b01a517e6,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6703,0.1381,
+156070,794104,aa0b01a517e6,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7872,0.069,
+156137,794171,45756e3b43f1,none,keep,none,"low-confidence flag, not reviewed",Loc,0.707,0.2288,
+156190,794224,894b291e8686,none,relabel,Scratch,model and review agree,Scratch,0.8657,0.0574,Scratch
+156197,794231,894b291e8686,Edge-Loc,exclude,,review unclear,none,0.9465,0.0376,?
+156510,794564,82fc48596bfb,Edge-Loc,exclude,,review unclear,Edge-Ring,0.9956,0.0043,?
+156688,794742,323ffe55d462,Edge-Loc,exclude,,review unclear,Random,0.9717,0.0219,?
+156873,794927,0855c1612774,Edge-Loc,relabel,none,model and review agree,none,0.9732,0.0214,none
+156936,794990,5af48510a8cb,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8386,0.1609,Edge-Loc
+156983,795037,6512bcb1a225,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7003,0.1837,
+157042,795100,fb8fdc1b80a8,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5801,0.3791,
+157275,795333,952c98526ebd,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.7094,0.1436,
+157477,795535,3e6baa12b4c7,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7877,0.1579,
+157515,795573,207e14825292,Loc,relabel,Center,model and review agree,Center,0.9341,0.0621,Center
+157687,795745,e3c6e7559146,none,exclude,,review unclear,Edge-Loc,0.9786,0.0071,?
+157692,795750,e3c6e7559146,Loc,relabel,Center,model and review agree,Center,0.9516,0.0438,Center
+157734,795792,fbd8af1dc475,none,relabel,Edge-Loc,model and review agree,Edge-Loc,0.963,0.0102,Edge-Loc
+157739,795797,fbd8af1dc475,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7609,0.133,
+157788,795846,fcda2e33ba88,none,exclude,,review unclear,Edge-Loc,0.9165,0.0267,?
+157866,795924,4b97e1e3020f,none,exclude,,review unclear,Edge-Loc,0.8955,0.0558,?
+157949,796007,1a23f73af08e,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7834,0.1871,
+158188,796272,62c6b75e7dba,Edge-Ring,exclude,,review unclear,Edge-Loc,0.856,0.1424,?
+158236,796320,a1ebb3d5419c,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5984,0.1957,
+158257,796341,6f9d0aa549c8,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7967,0.1574,
+158267,796351,6f9d0aa549c8,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7757,0.2133,
+158345,796429,e0a6e733f3c0,none,exclude,,review unclear,Edge-Loc,0.967,0.0034,?
+158426,796510,290d7a7210a0,none,keep,none,review: given label right,Edge-Loc,0.8003,0.1398,K
+158465,796549,a865a1959db9,none,exclude,,review unclear,Center,0.9086,0.0661,?
+158491,796575,e4362412dff4,none,keep,none,review: given label right,Edge-Loc,0.8653,0.0889,K
+158540,796624,3ed398f86891,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7664,0.1714,
+158602,796686,a8dbe9dbd809,none,exclude,,review unclear,Edge-Loc,0.9656,0.0091,?
+158679,796763,5b4b897fe1ec,Edge-Ring,keep,Edge-Ring,review: given label right,Edge-Loc,0.9942,0.0056,K
+158783,796867,72e250973318,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5845,0.2325,
+158891,796975,d47223b9a885,none,exclude,,review unclear,Edge-Loc,0.9323,0.0257,?
+158928,797012,27cb6c36501f,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.9894,0.0091,Edge-Loc
+159011,797095,239d9451ff41,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7997,0.0655,
+159222,797306,a5342d400752,none,exclude,,review unclear,Edge-Loc,0.9662,0.0063,?
+159867,797989,6c46cee10a05,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6299,0.3391,
+159875,798022,0d66b5a2a393,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7739,0.1462,
+159983,798131,002bc5b9de14,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7704,0.2169,
+160086,798234,8bdf9d0f9202,Edge-Loc,exclude,,review unclear,none,0.9651,0.021,?
+160587,798735,5134db904fe1,none,exclude,,review unclear,Scratch,0.8529,0.0479,?
+160615,798763,4e856098b3a0,none,keep,none,review: given label right,Edge-Loc,0.9122,0.0493,K
+160630,798778,8ee5365a1d08,none,keep,none,review: given label right,Edge-Loc,0.8127,0.1684,K
+160855,799024,c5f6da337773,none,exclude,,review unclear,Edge-Loc,0.9158,0.0028,?
+160871,799040,c5f6da337773,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7019,0.2394,
+161090,799259,44e39be7d827,none,exclude,,review unclear,Edge-Loc,0.8359,0.1431,?
+161313,799482,741f2d5b93c5,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7728,0.0181,
+161681,799850,c01112d5c4bc,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6577,0.2386,
+161751,799943,31c7f416288d,Edge-Loc,exclude,,review unclear,none,0.962,0.0247,?
+161971,800163,ec705958ccfe,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6802,0.2232,
+162033,800225,96042f5c09f1,Scratch,exclude,,review unclear,Loc,0.9732,0.0245,?
+162441,800633,21b29e8b5db8,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.8953,0.1021,K
+162479,800671,e187a90a225d,none,keep,none,review: given label right,Edge-Ring,0.9845,0.0078,K
+162531,800723,374c51618d5c,Edge-Ring,exclude,,review names a third class,Edge-Loc,0.9941,0.0059,Edge-Ring
+162539,800731,374c51618d5c,none,exclude,,review unclear,Loc,0.9546,0.0072,?
+162580,800772,d00a557c3ff4,Edge-Loc,exclude,,review unclear,Loc,0.817,0.1624,?
+162615,800807,f7200d4f9d9d,Edge-Loc,exclude,,review names a third class,Loc,0.9447,0.053,Edge-Loc
+162907,801122,c1cd3a553136,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.6775,0.2717,
+163069,801285,647dca014df2,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6933,0.1343,
+163086,801302,d789a0ac146b,none,keep,none,review: given label right,Edge-Loc,0.8787,0.1006,K
+163235,801451,c9511b43b2c6,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7757,0.1456,
+164344,802571,666bdc465842,Edge-Ring,exclude,,review unclear,none,0.9426,0.0161,?
+164525,802771,47636b1d22a2,Scratch,exclude,,review unclear,Loc,0.8005,0.1248,?
+164571,802817,b92f031f9621,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6663,0.3299,
+164572,802818,b92f031f9621,Loc,exclude,,review unclear,Edge-Loc,0.8389,0.1489,?
+164874,803120,73044b908361,Edge-Loc,exclude,,review unclear,none,0.9752,0.0124,?
+164977,803223,f0e09a9a1422,Edge-Ring,exclude,,review unclear,none,0.9666,0.0067,?
+164981,803227,f0e09a9a1422,none,exclude,,review unclear,Edge-Loc,0.8611,0.0528,?
+165432,803689,7046e0ddbd46,none,exclude,,review unclear,Scratch,0.8219,0.0699,?
+165646,803903,d97a145086e0,none,exclude,,review unclear,Scratch,0.8376,0.0779,?
+165676,803933,19b2c8e82e68,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5806,0.1659,
+166499,804781,ae031c24ce85,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5916,0.1854,
+166573,804856,7a205f19f9fd,Center,exclude,,review unclear,none,0.9634,0.0217,?
+166649,804932,c0499dc4c7d5,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6882,0.0838,
+166886,805169,0cae22564c51,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.7707,0.2137,
+167127,805410,6cb0411202e0,Scratch,exclude,,review unclear,none,0.9727,0.0104,?
+167231,805514,6b26ce6d5e28,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.767,0.1809,
+167578,805893,ca17b9700c80,Center,exclude,,review unclear,none,0.9611,0.0109,?
+167682,805997,4a5af8fa2f95,none,keep,none,review: given label right,Edge-Loc,0.9505,0.0138,K
+167778,806093,6dfa91ed22b5,Loc,exclude,,review unclear,none,0.9773,0.0055,?
+167794,806109,08017b482a77,Edge-Loc,exclude,,review unclear,Edge-Ring,0.9666,0.0333,?
+167859,806174,55492ba6d594,Edge-Loc,exclude,,review unclear,none,0.9593,0.0157,?
+167914,806229,92ed986c170c,Edge-Loc,exclude,,review unclear,none,0.9604,0.0211,?
+167923,806238,acaaaad8635d,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5554,0.2336,
+168013,806328,9f0ea191a5e9,Scratch,exclude,,review unclear,none,0.9429,0.0332,?
+168186,806502,ea82a3ca641d,Loc,exclude,,review unclear,none,0.9433,0.0227,?
+168211,806527,2c9c517a8319,Scratch,exclude,,review unclear,none,0.9705,0.0129,?
+168215,806531,2c9c517a8319,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5639,0.3595,
+168291,806607,147e2b026fde,Center,exclude,,review unclear,none,0.9731,0.0068,?
+168300,806616,147e2b026fde,Loc,exclude,,review unclear,none,0.9389,0.02,?
+168356,806672,ddc5d47f043a,Loc,exclude,,review unclear,none,0.9399,0.03,?
+168409,806749,336252b353f0,Center,exclude,,review unclear,none,0.9511,0.0216,?
+168613,806953,8ac8e3106a7c,Edge-Loc,exclude,,review unclear,none,0.934,0.0283,?
+168628,806968,4a0002a3bba1,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6278,0.1316,
+168754,807095,65d2c02ff63a,Center,exclude,,review unclear,none,0.9744,0.0094,?
+168918,807259,ef2b21c7f911,Center,exclude,,review unclear,none,0.943,0.0374,?
+168945,807286,aa1d46260ecb,none,exclude,,review unclear,Center,0.9557,0.0183,?
+169010,807352,332334a6ceaf,Center,keep,Center,review: given label right,none,0.9724,0.0053,K
+169120,807462,0de8fea50999,Center,exclude,,review unclear,none,0.9582,0.0167,?
+169251,807593,c73e43e1084c,Center,exclude,,review unclear,none,0.9552,0.0139,?
+169354,807696,c17c06c29b42,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.7886,0.092,
+169447,807789,3b3d417a4296,Scratch,keep,Scratch,review: given label right,none,0.9571,0.0216,K
+169520,807862,72b392604683,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.5794,0.2545,
+169554,807896,411e5f72ce3e,none,keep,none,review: given label right,Center,0.9483,0.0125,K
+169586,807928,647442cac886,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7913,0.1288,
+169845,808187,5a3c44fefab2,Center,exclude,,review unclear,none,0.9668,0.0072,?
+169915,808257,f13d5bab7775,none,keep,none,review: given label right,Edge-Loc,0.8043,0.1042,K
+169928,808270,f13d5bab7775,Center,exclude,,review unclear,none,0.9633,0.0142,?
+170015,808357,dcc364dc311b,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7553,0.0842,
+170057,808399,0ac900432ac4,Center,exclude,,review unclear,none,0.9415,0.0412,?
+170139,808504,38ded164009a,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6205,0.2166,
+170178,808543,14f72d7cdd2e,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.5861,0.175,
+170211,808576,b283d15b8326,Edge-Loc,exclude,,review unclear,none,0.9805,0.0059,?
+170268,808633,1913f3b81e58,none,keep,none,review: given label right,Scratch,0.9013,0.0156,K
+170489,808878,29b1543b9803,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6403,0.1376,
+170523,808912,e6d24abd553e,Loc,relabel,Edge-Loc,model and review agree,Edge-Loc,0.8989,0.0777,Edge-Loc
+170525,808914,e6d24abd553e,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6675,0.0629,
+170693,809082,b1104fc0333e,Center,exclude,,review unclear,none,0.9872,0.0045,?
+170850,809260,de1072bb86e5,Center,exclude,,review unclear,none,0.9614,0.0032,?
+170916,809326,4a4f1441afd5,Edge-Loc,exclude,,review unclear,none,0.9549,0.015,?
+170958,809368,3b9311e94fb8,Center,exclude,,review unclear,none,0.9695,0.0124,?
+171014,809424,aef326425157,none,keep,none,"low-confidence flag, not reviewed",Loc,0.6921,0.0512,
+171224,809635,875ef410f257,Scratch,keep,Scratch,review: given label right,none,0.9766,0.0062,K
+171247,809658,9e792831e452,Edge-Loc,exclude,,review unclear,none,0.9476,0.023,?
+171249,809660,9e792831e452,Edge-Loc,exclude,,review unclear,none,0.9763,0.01,?
+171290,809701,689746c27c16,Center,exclude,,review unclear,none,0.968,0.0041,?
+171364,809775,11a712165b50,Donut,exclude,,review unclear,Loc,0.8368,0.15,?
+171368,809779,11a712165b50,Edge-Loc,keep,Edge-Loc,review: given label right,Loc,0.9708,0.0283,K
+171372,809783,11a712165b50,Loc,keep,Loc,"low-confidence flag, not reviewed",Edge-Loc,0.7789,0.221,
+171389,809800,2add3401fc38,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6947,0.2022,
+171413,809824,c02b3962c6c8,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8566,0.1434,?
+171417,809828,c02b3962c6c8,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6613,0.3268,
+171503,809960,ad3c14f64974,none,exclude,,review unclear,Loc,0.8661,0.0613,?
+171536,809993,ab53adf99568,none,exclude,,review unclear,Edge-Loc,0.8971,0.0408,?
+171550,810007,e7b63d6acac9,none,exclude,,review unclear,Loc,0.9067,0.0296,?
+171563,810024,3471974bfaa5,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.6006,0.0378,
+171577,810038,3471974bfaa5,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6407,0.313,
+171580,810042,3471974bfaa5,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6299,0.2676,
+171600,810062,6f586d82f1e9,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7642,0.1128,
+171630,810092,90a765afec76,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.6138,0.0024,
+171646,810108,c27a932a1bfa,none,keep,none,review: given label right,Edge-Loc,0.8529,0.0371,K
+171661,810124,5f4a1d0d387b,Edge-Loc,exclude,,review unclear,Scratch,0.908,0.0431,?
+171682,810145,5f4a1d0d387b,none,keep,none,review: given label right,Loc,0.8405,0.0922,K
+171700,810163,2e4650e02687,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7649,0.1409,
+171701,810164,2e4650e02687,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7377,0.1485,
+171725,810189,b7ed95ac9114,Loc,exclude,,review names a third class,Scratch,0.9837,0.0139,Edge-Loc
+171728,810192,b7ed95ac9114,Edge-Loc,exclude,,review names a third class,Scratch,0.9844,0.0,Edge-Ring
+171808,810272,3c95f5e23845,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.718,0.2415,
+171818,810282,d6091e966193,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.735,0.2184,
+171837,810301,8bf3fb6c78ba,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7229,0.0518,
+171881,810345,ff7ec8f4bcae,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.6317,0.0237,
+171914,810378,f58a63d65a7d,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6089,0.2519,
+171953,810417,1b53a2182208,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6054,0.2527,
+172016,810482,90d2ee3e7a9c,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7842,0.182,
+172036,810502,3eebf36fdb20,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.7433,0.0087,
+172116,810582,85d6b8739fd4,none,exclude,,review unclear,Edge-Ring,0.9849,0.0045,?
+172158,810624,45ce5d23f93a,Edge-Loc,exclude,,review unclear,Loc,0.9259,0.062,?
+172173,810639,45ce5d23f93a,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7647,0.0555,
+172224,810690,1683cb0c54dc,none,keep,none,review: given label right,Edge-Ring,0.9681,0.0149,K
+172269,810735,6d2fcac551b7,none,exclude,,review unclear,Loc,0.8261,0.018,?
+172318,810785,99102be031de,none,keep,none,review: given label right,Edge-Loc,0.8888,0.0545,K
+172324,810791,99102be031de,Edge-Loc,exclude,,review names a third class,Scratch,0.9771,0.0103,Edge-Ring
+172409,810885,7d2c82a5e513,none,keep,none,review: given label right,Edge-Loc,0.8071,0.1022,K
+172526,811018,f939e2d224ff,Scratch,exclude,,review unclear,Loc,0.8084,0.1184,?
+172571,811072,99dd3f7f3642,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8757,0.122,?
+172627,811128,e761f67ad24d,none,keep,none,review: given label right,Edge-Loc,0.8229,0.0972,K
+172635,811136,352ec65f635c,Edge-Ring,keep,Edge-Ring,"low-confidence flag, not reviewed",Edge-Loc,0.7677,0.1562,
+172648,811149,352ec65f635c,none,exclude,,review names a third class,Loc,0.8064,0.0981,Center
+172658,811159,b275c82b6482,none,keep,none,"low-confidence flag, not reviewed",Loc,0.682,0.1402,
+172673,811174,b275c82b6482,none,keep,none,"low-confidence flag, not reviewed",Scratch,0.6302,0.1465,
+172697,811198,e9e8936cedf2,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7565,0.1966,
+172703,811204,e9e8936cedf2,Edge-Ring,exclude,,review unclear,Edge-Loc,0.8976,0.0701,?
+172740,811241,19054ed6ffe9,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.7592,0.0318,
+172741,811242,19054ed6ffe9,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6928,0.0525,
+172743,811244,19054ed6ffe9,Edge-Loc,exclude,,review unclear,Loc,0.8763,0.1202,?
+172752,811254,19054ed6ffe9,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Scratch,0.5649,0.1531,
+172753,811255,5c56a9e0c8e9,Edge-Loc,keep,Edge-Loc,"low-confidence flag, not reviewed",Loc,0.6991,0.1317,
+172754,811256,5c56a9e0c8e9,Edge-Loc,keep,Edge-Loc,review: given label right,Scratch,0.9467,0.001,K
+172802,811304,c28cce4a27a7,none,exclude,,review unclear,Loc,0.8083,0.0814,?
+172812,811314,298a05d6c259,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.6296,0.2419,
+172822,811326,298a05d6c259,Loc,keep,Loc,"low-confidence flag, not reviewed",Scratch,0.764,0.1498,
+172828,811332,ce53ffb4f0d3,none,keep,none,"low-confidence flag, not reviewed",Edge-Loc,0.7795,0.0895,
+172861,811366,014b187d8def,Scratch,keep,Scratch,"low-confidence flag, not reviewed",Loc,0.6912,0.1364,
+172933,811438,72b5d32149ef,none,keep,none,"low-confidence flag, not reviewed",Loc,0.7882,0.1266,

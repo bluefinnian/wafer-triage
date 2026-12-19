@@ -66,5 +66,26 @@
    2016
   ],
   "mixed": 0
+ },
+ "faint_train": {
+  "path": "data/synth/faint.npz",
+  "maps": 25000,
+  "sha256": "8d82f56aedb9b474652f114e8a6c113e45c0039063bc8a200f0378abd1f73042",
+  "per_class_single": [
+   5000,
+   2500,
+   2500,
+   2500,
+   2500,
+   2500,
+   2500,
+   2500,
+   2500
+  ],
+  "fill_range": [
+   0.15,
+   0.5
+  ],
+  "seed": 303
  }
 }
