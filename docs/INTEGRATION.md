@@ -157,6 +157,39 @@ lots it fired within 3 lots in 95% of trials where lots had 10 or more wafers, a
 An alert says where to look (which type, product or tester), not what caused it. "New-pattern candidates" lists
 recent wafers the tool could not place, such as row stripes, unknown products or maps unlike any labelled wafer.
 
+## Process causes: where in the fab to look
+
+Two steps, on the **Process causes** page or from the command line.
+
+1. **Shape to process area.** Each defect type comes with the process areas that usually cause it, why, and what to
+   check (`src/process_causes.py`; for example Scratch: CMP, handling, brush scrubbers). These are rules of thumb from
+   fab practice, not learned from data, and they cannot name a machine. Trend alerts show the same hint.
+2. **Commonality on route history.** Export each lot's route from the MES (lot history or WIP history report) as a
+   CSV with one row per lot and step:
+
+   ```
+   lot,step,tool,chamber,area
+   LOT1234,Poly etch,ETCH-02,B,Etch
+   LOT1234,Oxide CMP,CMP-01,,CMP
+   ```
+
+   `chamber` and `area` are optional (the area is guessed from the step name). Lot ids must match the history.
+   For a defect type, every tool and chamber is compared with the other tools at the same step. A suspect must have
+   at least 1.5 times the share of affected wafers, at least 3 such wafers, stand out in lots as well as wafers
+   (wafers in a lot share a route), and pass a 1% level shared over all tools tested. Tools that ran almost the same
+   lots are shown as impossible to tell apart.
+
+   ```
+   python src/commonality.py --history runs/history.sqlite --routes routes.csv [--type Scratch] [--last-lots 60]
+   ```
+
+No public dataset has route history, so the demo uses **simulated** routes (`app/demo_routes.csv`,
+`src/build_demo_routes.py`) with one planted cause (Edge-Loc lots sent mostly through ETCH-02 chamber B). On simulated
+routes over the demo's real calls (`reports/commonality_eval.json`, `src/eval_commonality.py`): 1 of 800 analyses with no
+cause named a suspect; a tool that added the defect to 20% of its wafers for 120 lots was named first in all but 1 of
+400 trials, and one bad for the newest 40 lots was named first in 92% when the newest 60 lots were analysed. A suspect
+is where to look; confirm it with the tool's own logs and sensor data.
+
 ## Checking an installation
 
 ```bash

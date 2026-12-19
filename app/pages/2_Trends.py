@@ -8,7 +8,7 @@ import streamlit as st
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-import trends
+import trends, process_causes
 from results_store import Store
 
 st.set_page_config(page_title="Trends", layout="wide")
@@ -55,7 +55,8 @@ if now["alerts"]:
     st.subheader("Open alerts")
     for a in now["alerts"]:
         st.error(f"**{a['defect_type']}** on {a['group']} {a['value']}: {a['with_type']} of {a['wafers']} wafers "
-                 f"({a['rate']:.0%}) against a usual {a['baseline_rate']:.1%} over the {a['baseline_lots']} lots before.")
+                 f"({a['rate']:.0%}) against a usual {a['baseline_rate']:.1%} over the {a['baseline_lots']} lots before. "
+                 + process_causes.one_line(a["defect_type"]) + " See the Process causes page.")
 
 H = history_of_alerts((path, len(rows), rows[-1]["id"]), rows)
 st.subheader("Alert history")
