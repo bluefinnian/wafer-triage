@@ -6,7 +6,10 @@ A map is flagged when any type's out-of-fold probability contradicts its given 0
 (given 1 and p < 0.1, or given 0 and p > 0.9). Flagged maps are drawn blind (given label set only, no model view) for
 visual review: runs/review_mwm/sheet_XX.png; calls go in reports/labels/visual_review_mwm.json.
 Calls: "K" (given set right), a set written as in the sheet titles (e.g. "Center+Scratch"), or "?".
-Rule as for WM-811K: review confirms the given set -> keep; review names the model's set -> relabel; otherwise exclude.
+Rule (set before the review): review names the model's set -> relabel; review names a third set -> exclude; review
+confirms the given set or makes no clear call -> keep. Unlike WM-811K (labels typed by people), MixedWM38 maps were
+generated with known components, so when the reviewer cannot see a listed component under the background noise this
+is more likely a blind spot of the model than a wrong label; such maps keep their label and are counted as unverified.
 Output (with --write): data/mixedwm38/labels_clean_v1.npz (index, Y_clean, keep) for internal use, and summary counts
 in reports/labels/label_audit_mwm.json. Per-map MixedWM38 labels are not published in the public repo.
 Usage: python label_audit_mwm.py            (flag + sheets)
@@ -35,7 +38,8 @@ else:
     Yc, keep = Y.copy(), ok.copy(); st = Counter()
     for k, i in enumerate(order):
         c = rv[k]
-        if c == "K" or c == name(Y[i]): st["keep"] += 1
+        if c == "K" or c == name(Y[i]): st["keep_confirmed"] += 1
+        elif c == "?": st["keep_unverified"] += 1
         elif c == name(Ym[i]): Yc[i] = Ym[i]; st["relabel"] += 1
         else: keep[i] = False; st["exclude"] += 1
     np.savez(f"{ROOT}/data/mixedwm38/labels_clean_v1.npz", index=np.arange(len(Y)), Y_clean=Yc, keep=keep, label_order=np.array(MWM_ORDER))
