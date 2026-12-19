@@ -116,3 +116,7 @@ Tests: `python -m pytest tests -q` (synthetic STDF to alert, no dataset needed).
 - The Edge-Loc fix is measured on MixedWM38's own test split, which comes from the same partly simulated source and holds only 57 normal wafers.
 - The labelled set holds almost no clean wafers, and none from 7+ products that appear unlabelled. The routing rules cover both, and the model alone does not.
 - Attribution, unknown-pattern clustering and the semi-supervised test were run on the seed-0 model.
+
+## Licence
+
+The code is released under the MIT licence (`LICENSE`). The datasets keep their own terms (see `SOURCE.md` and `process/README.md`); the MIT licence does not cover them.
