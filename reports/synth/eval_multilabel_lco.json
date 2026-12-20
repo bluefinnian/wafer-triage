@@ -1,0 +1,147 @@
+{
+ "note": "Score the leave-combination-out type models (train_multilabel_lco.py) on the real MixedWM38 test maps.",
+ "held_out_combinations": [
+  "Edge-Ring + Loc",
+  "Edge-Ring + Loc + Scratch",
+  "Edge-Loc + Loc + Scratch",
+  "Donut + Edge-Loc",
+  "Donut + Edge-Loc + Scratch",
+  "Center + Edge-Ring + Loc + Scratch",
+  "Center + Edge-Loc"
+ ],
+ "test_maps": {
+  "unseen": 1050,
+  "seen": 4544
+ },
+ "mwm_labels": "original",
+ "wm_labels": "labels/wm811k_labels_clean_v1.csv",
+ "w": 0.85,
+ "views": 4,
+ "results": {
+  "shipped": {
+   "thresholds": {
+    "Center": 0.775,
+    "Donut": 0.7,
+    "Edge-Loc": 0.575,
+    "Edge-Ring": 0.675,
+    "Loc": 0.575,
+    "Near-full": 0.9249999999999999,
+    "Random": 0.7,
+    "Scratch": 0.625
+   },
+   "unseen_combinations_exact": 0.9248,
+   "unseen_missed_a_type": 0.0667,
+   "unseen_extra_type": 0.0162,
+   "seen_combinations_exact": 0.9597,
+   "wm811k_test_macro_f1_9class": 0.8572,
+   "unseen_by_combination": {
+    "Edge-Ring + Loc": 0.947,
+    "Edge-Ring + Loc + Scratch": 0.927,
+    "Edge-Loc + Loc + Scratch": 0.88,
+    "Donut + Edge-Loc": 0.967,
+    "Donut + Edge-Loc + Scratch": 0.907,
+    "Center + Edge-Ring + Loc + Scratch": 0.873,
+    "Center + Edge-Loc": 0.973
+   }
+  },
+  "lco_real": {
+   "thresholds": {
+    "Center": 0.775,
+    "Donut": 0.75,
+    "Edge-Loc": 0.5499999999999999,
+    "Edge-Ring": 0.575,
+    "Loc": 0.75,
+    "Near-full": 0.825,
+    "Random": 0.775,
+    "Scratch": 0.675
+   },
+   "unseen_combinations_exact": 0.8981,
+   "unseen_missed_a_type": 0.0752,
+   "unseen_extra_type": 0.0352,
+   "seen_combinations_exact": 0.9602,
+   "wm811k_test_macro_f1_9class": 0.8407,
+   "unseen_by_combination": {
+    "Edge-Ring + Loc": 0.9,
+    "Edge-Ring + Loc + Scratch": 0.867,
+    "Edge-Loc + Loc + Scratch": 0.88,
+    "Donut + Edge-Loc": 0.927,
+    "Donut + Edge-Loc + Scratch": 0.9,
+    "Center + Edge-Ring + Loc + Scratch": 0.84,
+    "Center + Edge-Loc": 0.973
+   }
+  },
+  "lco_synth": {
+   "thresholds": {
+    "Center": 0.65,
+    "Donut": 0.75,
+    "Edge-Loc": 0.6,
+    "Edge-Ring": 0.575,
+    "Loc": 0.5499999999999999,
+    "Near-full": 0.85,
+    "Random": 0.775,
+    "Scratch": 0.7
+   },
+   "unseen_combinations_exact": 0.8695,
+   "unseen_missed_a_type": 0.0952,
+   "unseen_extra_type": 0.0495,
+   "seen_combinations_exact": 0.9448,
+   "wm811k_test_macro_f1_9class": 0.8416,
+   "unseen_by_combination": {
+    "Edge-Ring + Loc": 0.893,
+    "Edge-Ring + Loc + Scratch": 0.833,
+    "Edge-Loc + Loc + Scratch": 0.867,
+    "Donut + Edge-Loc": 0.887,
+    "Donut + Edge-Loc + Scratch": 0.827,
+    "Center + Edge-Ring + Loc + Scratch": 0.84,
+    "Center + Edge-Loc": 0.94
+   },
+   "vs_lco_real_unseen_exact": {
+    "diff": -0.0286,
+    "ci95": [
+     -0.041,
+     -0.0171
+    ]
+   }
+  },
+  "lco_avg": {
+   "thresholds": {
+    "Center": 0.7,
+    "Donut": 0.65,
+    "Edge-Loc": 0.675,
+    "Edge-Ring": 0.525,
+    "Loc": 0.5499999999999999,
+    "Near-full": 0.85,
+    "Random": 0.9,
+    "Scratch": 0.725
+   },
+   "unseen_combinations_exact": 0.8714,
+   "unseen_missed_a_type": 0.0971,
+   "unseen_extra_type": 0.0448,
+   "seen_combinations_exact": 0.9485,
+   "wm811k_test_macro_f1_9class": 0.8532,
+   "unseen_by_combination": {
+    "Edge-Ring + Loc": 0.9,
+    "Edge-Ring + Loc + Scratch": 0.833,
+    "Edge-Loc + Loc + Scratch": 0.86,
+    "Donut + Edge-Loc": 0.9,
+    "Donut + Edge-Loc + Scratch": 0.833,
+    "Center + Edge-Ring + Loc + Scratch": 0.84,
+    "Center + Edge-Loc": 0.933
+   },
+   "vs_lco_real_unseen_exact": {
+    "diff": -0.0267,
+    "ci95": [
+     -0.0381,
+     -0.0152
+    ]
+   },
+   "vs_shipped_unseen_exact": {
+    "diff": -0.0533,
+    "ci95": [
+     -0.0686,
+     -0.039
+    ]
+   }
+  }
+ }
+}

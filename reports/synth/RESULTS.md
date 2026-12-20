@@ -104,6 +104,29 @@ models). Full no-reviewer pipeline on the synthetic test set (`pipeline_eval.jso
 training split (the split groups near-duplicates, stratified by combination), so this does not show how a combination
 never seen in training would be named; that needs a leave-combination-out retrain.
 
+## 3d. Combinations never seen in training (`train_multilabel_lco.py`, `eval_multilabel_lco.py`, `eval_multilabel_lco.json`)
+
+Seven MixedWM38 combinations (3 of 2 types, 3 of 3, 1 of 4; seed 20261219) were removed from MixedWM38 training and
+validation, and both type models were retrained with the shipped recipe on the cleaned labels (WM-811K v1: 65 training
+maps relabelled, 469 left out; MixedWM38 v1 has no label changes). One seed each. Test: 1,050 real MixedWM38 maps of the
+held-out combinations and 4,544 of the others. Thresholds per model on its own validation maps; averaging as shipped
+(w = 0.85, four turns).
+
+| Type models | Unseen combinations exact | Seen combinations exact | WM-811K macro-F1 (cleaned) |
+|---|---:|---:|---:|
+| shipped (saw every combination) | 92.5% | 96.0% | 0.857 |
+| retrained, real maps only | 89.8% | 96.0% | 0.841 |
+| retrained, real + synthetic | 87.0% | 94.5% | 0.842 |
+| retrained, both averaged | 87.1% | 94.9% | 0.853 |
+
+A combination never seen in training is still named exactly on about 90% of real maps (2.7 points below having seen it).
+Adding the synthetic maps did **not** help on those real wafers: averaged vs real-only on unseen combinations -2.7 points
+[-3.8, -1.5], although the synthetic mixtures included the held-out combinations in generator style. On every held-out
+combination the synthetic-trained or averaged model was equal or worse. So the synthetic gain in 3b/3c is a gain on
+generator-style maps; there is no sign yet that it carries over to real mixed-defect wafers. In this one-seed retrain
+the average also lost 1.1 points on seen combinations, unlike the shipped pair (+0.4 in 3c), so seed-to-seed spread of
+about a point is likely. Real fab mixed-defect maps are still the deciding test.
+
 Also tried, not shipped: fine-tuning the single model on real + synthetic maps at a low learning rate, with a term
 keeping its outputs on real maps close to the old ones (`finetune_multilabel_synth.py`, `models/synth_exp/ml_ft_s0/`).
 After 3 epochs WM-811K validation label-F1 fell 0.764 -> 0.733 and synthetic-validation mixed exact only reached 31%
