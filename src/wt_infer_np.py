@@ -75,6 +75,7 @@ class Triage:
             if "ensemble" in mc:   # second type model averaged in with weight w (see wt_infer.py)
                 self.ml2 = dict(np.load(os.path.join(model_dir, np_weights_name(mc["ensemble"]["file"]))))
                 self.ml2_w = float(mc["ensemble"]["weight"])
+            self.ml_views = int(mc.get("views", 1))   # test-time 90-degree turns averaged (see wt_infer.py)
         self.bank = None
         bp = os.path.join(model_dir, "similar_bank.npz")
         if self.ml is not None and os.path.exists(bp):
@@ -118,11 +119,16 @@ class Triage:
         """Per-type probabilities from the multi-label model (None if not installed) and the types over threshold."""
         if self.ml is None: return None, None
         x = to_array(np.stack([resize_ml(m) for m in raw_maps]))
-        Q = np.concatenate([self.embed(x[i:i + bs], self.ml) @ self.ml["head_w"].T + self.ml["head_b"] for i in range(0, len(x), bs)])
-        Q = 1 / (1 + np.exp(-Q))
+        def probs(p):
+            out = 0
+            for k in range(self.ml_views):
+                xr = np.ascontiguousarray(np.rot90(x, k, (2, 3)))
+                L = np.concatenate([self.embed(xr[i:i + bs], p) @ p["head_w"].T + p["head_b"] for i in range(0, len(x), bs)])
+                out = out + 1 / (1 + np.exp(-L))
+            return out / self.ml_views
+        Q = probs(self.ml)
         if self.ml2 is not None:
-            Q2 = np.concatenate([self.embed(x[i:i + bs], self.ml2) @ self.ml2["head_w"].T + self.ml2["head_b"] for i in range(0, len(x), bs)])
-            Q = (1 - self.ml2_w) * Q + self.ml2_w / (1 + np.exp(-Q2))
+            Q = (1 - self.ml2_w) * Q + self.ml2_w * probs(self.ml2)
         return Q, Q >= self.ml_thr
 
     def similar(self, raw_map, k=6):

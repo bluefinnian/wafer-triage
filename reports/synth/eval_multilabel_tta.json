@@ -1,0 +1,1119 @@
+{
+ "note": "Can the two averaged type models name mixed defects better if each map is also scored rotated and flipped?",
+ "selection_on_validation": [
+  {
+   "views": 1,
+   "w": 0.0,
+   "thresholds": [
+    0.75,
+    0.825,
+    0.6,
+    0.575,
+    0.625,
+    0.65,
+    0.875,
+    0.8
+   ],
+   "mwm_val_exact": 0.9558,
+   "wm_val_macro_f1": 0.8096,
+   "synth_val_mixed_exact": 0.1035
+  },
+  {
+   "views": 1,
+   "w": 0.25,
+   "thresholds": [
+    0.675,
+    0.8,
+    0.625,
+    0.275,
+    0.475,
+    0.725,
+    0.85,
+    0.7
+   ],
+   "mwm_val_exact": 0.9567,
+   "wm_val_macro_f1": 0.8315,
+   "synth_val_mixed_exact": 0.147
+  },
+  {
+   "views": 1,
+   "w": 0.4,
+   "thresholds": [
+    0.575,
+    0.65,
+    0.55,
+    0.4,
+    0.475,
+    0.775,
+    0.875,
+    0.625
+   ],
+   "mwm_val_exact": 0.9596,
+   "wm_val_macro_f1": 0.8405,
+   "synth_val_mixed_exact": 0.2075
+  },
+  {
+   "views": 1,
+   "w": 0.5,
+   "thresholds": [
+    0.625,
+    0.675,
+    0.625,
+    0.5,
+    0.525,
+    0.825,
+    0.825,
+    0.55
+   ],
+   "mwm_val_exact": 0.9598,
+   "wm_val_macro_f1": 0.8411,
+   "synth_val_mixed_exact": 0.2455
+  },
+  {
+   "views": 1,
+   "w": 0.6,
+   "thresholds": [
+    0.675,
+    0.675,
+    0.6,
+    0.5,
+    0.575,
+    0.85,
+    0.725,
+    0.6
+   ],
+   "mwm_val_exact": 0.9583,
+   "wm_val_macro_f1": 0.8396,
+   "synth_val_mixed_exact": 0.312
+  },
+  {
+   "views": 1,
+   "w": 0.7,
+   "thresholds": [
+    0.65,
+    0.75,
+    0.55,
+    0.525,
+    0.575,
+    0.825,
+    0.725,
+    0.65
+   ],
+   "mwm_val_exact": 0.9548,
+   "wm_val_macro_f1": 0.8334,
+   "synth_val_mixed_exact": 0.409
+  },
+  {
+   "views": 1,
+   "w": 0.75,
+   "thresholds": [
+    0.775,
+    0.725,
+    0.525,
+    0.575,
+    0.575,
+    0.825,
+    0.725,
+    0.625
+   ],
+   "mwm_val_exact": 0.9533,
+   "wm_val_macro_f1": 0.8311,
+   "synth_val_mixed_exact": 0.401
+  },
+  {
+   "views": 1,
+   "w": 0.8,
+   "thresholds": [
+    0.775,
+    0.775,
+    0.55,
+    0.6,
+    0.65,
+    0.85,
+    0.8,
+    0.6
+   ],
+   "mwm_val_exact": 0.9501,
+   "wm_val_macro_f1": 0.8258,
+   "synth_val_mixed_exact": 0.4385
+  },
+  {
+   "views": 1,
+   "w": 0.85,
+   "thresholds": [
+    0.8,
+    0.8,
+    0.575,
+    0.825,
+    0.675,
+    0.85,
+    0.8,
+    0.575
+   ],
+   "mwm_val_exact": 0.9512,
+   "wm_val_macro_f1": 0.8213,
+   "synth_val_mixed_exact": 0.442
+  },
+  {
+   "views": 1,
+   "w": 0.9,
+   "thresholds": [
+    0.775,
+    0.8,
+    0.7,
+    0.675,
+    0.675,
+    0.875,
+    0.9,
+    0.575
+   ],
+   "mwm_val_exact": 0.9481,
+   "wm_val_macro_f1": 0.8168,
+   "synth_val_mixed_exact": 0.452
+  },
+  {
+   "views": 1,
+   "w": 1.0,
+   "thresholds": [
+    0.775,
+    0.875,
+    0.725,
+    0.8,
+    0.725,
+    0.825,
+    0.9,
+    0.55
+   ],
+   "mwm_val_exact": 0.9448,
+   "wm_val_macro_f1": 0.8061,
+   "synth_val_mixed_exact": 0.4565
+  },
+  {
+   "views": 4,
+   "w": 0.0,
+   "thresholds": [
+    0.7,
+    0.7,
+    0.55,
+    0.425,
+    0.55,
+    0.925,
+    0.85,
+    0.575
+   ],
+   "mwm_val_exact": 0.9614,
+   "wm_val_macro_f1": 0.8333,
+   "synth_val_mixed_exact": 0.119
+  },
+  {
+   "views": 4,
+   "w": 0.25,
+   "thresholds": [
+    0.7,
+    0.75,
+    0.6,
+    0.425,
+    0.575,
+    0.825,
+    0.75,
+    0.575
+   ],
+   "mwm_val_exact": 0.9619,
+   "wm_val_macro_f1": 0.8396,
+   "synth_val_mixed_exact": 0.1435
+  },
+  {
+   "views": 4,
+   "w": 0.4,
+   "thresholds": [
+    0.7,
+    0.7,
+    0.575,
+    0.475,
+    0.5,
+    0.75,
+    0.775,
+    0.55
+   ],
+   "mwm_val_exact": 0.9633,
+   "wm_val_macro_f1": 0.8522,
+   "synth_val_mixed_exact": 0.1785
+  },
+  {
+   "views": 4,
+   "w": 0.5,
+   "thresholds": [
+    0.725,
+    0.7,
+    0.65,
+    0.475,
+    0.475,
+    0.85,
+    0.725,
+    0.525
+   ],
+   "mwm_val_exact": 0.9628,
+   "wm_val_macro_f1": 0.8558,
+   "synth_val_mixed_exact": 0.2635
+  },
+  {
+   "views": 4,
+   "w": 0.6,
+   "thresholds": [
+    0.675,
+    0.7,
+    0.575,
+    0.55,
+    0.45,
+    0.85,
+    0.7,
+    0.5
+   ],
+   "mwm_val_exact": 0.9637,
+   "wm_val_macro_f1": 0.8584,
+   "synth_val_mixed_exact": 0.361
+  },
+  {
+   "views": 4,
+   "w": 0.7,
+   "thresholds": [
+    0.675,
+    0.7,
+    0.575,
+    0.55,
+    0.5,
+    0.875,
+    0.675,
+    0.5
+   ],
+   "mwm_val_exact": 0.9608,
+   "wm_val_macro_f1": 0.8503,
+   "synth_val_mixed_exact": 0.451
+  },
+  {
+   "views": 4,
+   "w": 0.75,
+   "thresholds": [
+    0.675,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.925,
+    0.725,
+    0.525
+   ],
+   "mwm_val_exact": 0.9587,
+   "wm_val_macro_f1": 0.8438,
+   "synth_val_mixed_exact": 0.45
+  },
+  {
+   "views": 4,
+   "w": 0.8,
+   "thresholds": [
+    0.6,
+    0.7,
+    0.625,
+    0.725,
+    0.575,
+    0.925,
+    0.775,
+    0.575
+   ],
+   "mwm_val_exact": 0.9592,
+   "wm_val_macro_f1": 0.8446,
+   "synth_val_mixed_exact": 0.472
+  },
+  {
+   "views": 4,
+   "w": 0.85,
+   "thresholds": [
+    0.7,
+    0.7,
+    0.575,
+    0.725,
+    0.55,
+    0.925,
+    0.7,
+    0.575
+   ],
+   "mwm_val_exact": 0.9589,
+   "wm_val_macro_f1": 0.8414,
+   "synth_val_mixed_exact": 0.477
+  },
+  {
+   "views": 4,
+   "w": 0.9,
+   "thresholds": [
+    0.6,
+    0.7,
+    0.575,
+    0.725,
+    0.575,
+    0.925,
+    0.7,
+    0.575
+   ],
+   "mwm_val_exact": 0.9574,
+   "wm_val_macro_f1": 0.8343,
+   "synth_val_mixed_exact": 0.4825
+  },
+  {
+   "views": 4,
+   "w": 1.0,
+   "thresholds": [
+    0.775,
+    0.725,
+    0.55,
+    0.7,
+    0.625,
+    0.925,
+    0.65,
+    0.575
+   ],
+   "mwm_val_exact": 0.9546,
+   "wm_val_macro_f1": 0.8272,
+   "synth_val_mixed_exact": 0.4915
+  },
+  {
+   "views": 8,
+   "w": 0.0,
+   "thresholds": [
+    0.65,
+    0.725,
+    0.525,
+    0.35,
+    0.6,
+    0.925,
+    0.85,
+    0.575
+   ],
+   "mwm_val_exact": 0.9614,
+   "wm_val_macro_f1": 0.8285,
+   "synth_val_mixed_exact": 0.117
+  },
+  {
+   "views": 8,
+   "w": 0.25,
+   "thresholds": [
+    0.7,
+    0.75,
+    0.6,
+    0.425,
+    0.625,
+    0.925,
+    0.725,
+    0.55
+   ],
+   "mwm_val_exact": 0.9625,
+   "wm_val_macro_f1": 0.8389,
+   "synth_val_mixed_exact": 0.139
+  },
+  {
+   "views": 8,
+   "w": 0.4,
+   "thresholds": [
+    0.7,
+    0.675,
+    0.625,
+    0.45,
+    0.575,
+    0.85,
+    0.7,
+    0.55
+   ],
+   "mwm_val_exact": 0.963,
+   "wm_val_macro_f1": 0.8503,
+   "synth_val_mixed_exact": 0.182
+  },
+  {
+   "views": 8,
+   "w": 0.5,
+   "thresholds": [
+    0.7,
+    0.75,
+    0.525,
+    0.475,
+    0.5,
+    0.85,
+    0.675,
+    0.525
+   ],
+   "mwm_val_exact": 0.963,
+   "wm_val_macro_f1": 0.8579,
+   "synth_val_mixed_exact": 0.2605
+  },
+  {
+   "views": 8,
+   "w": 0.6,
+   "thresholds": [
+    0.725,
+    0.75,
+    0.55,
+    0.575,
+    0.475,
+    0.825,
+    0.675,
+    0.6
+   ],
+   "mwm_val_exact": 0.9626,
+   "wm_val_macro_f1": 0.8512,
+   "synth_val_mixed_exact": 0.315
+  },
+  {
+   "views": 8,
+   "w": 0.7,
+   "thresholds": [
+    0.65,
+    0.775,
+    0.525,
+    0.625,
+    0.5,
+    0.85,
+    0.725,
+    0.65
+   ],
+   "mwm_val_exact": 0.9605,
+   "wm_val_macro_f1": 0.8499,
+   "synth_val_mixed_exact": 0.4085
+  },
+  {
+   "views": 8,
+   "w": 0.75,
+   "thresholds": [
+    0.675,
+    0.775,
+    0.6,
+    0.675,
+    0.525,
+    0.85,
+    0.7,
+    0.55
+   ],
+   "mwm_val_exact": 0.9607,
+   "wm_val_macro_f1": 0.8459,
+   "synth_val_mixed_exact": 0.4555
+  },
+  {
+   "views": 8,
+   "w": 0.8,
+   "thresholds": [
+    0.675,
+    0.775,
+    0.575,
+    0.7,
+    0.55,
+    0.875,
+    0.7,
+    0.575
+   ],
+   "mwm_val_exact": 0.9601,
+   "wm_val_macro_f1": 0.8409,
+   "synth_val_mixed_exact": 0.475
+  },
+  {
+   "views": 8,
+   "w": 0.85,
+   "thresholds": [
+    0.65,
+    0.775,
+    0.625,
+    0.725,
+    0.55,
+    0.925,
+    0.7,
+    0.575
+   ],
+   "mwm_val_exact": 0.9592,
+   "wm_val_macro_f1": 0.8428,
+   "synth_val_mixed_exact": 0.4745
+  },
+  {
+   "views": 8,
+   "w": 0.9,
+   "thresholds": [
+    0.6,
+    0.75,
+    0.65,
+    0.675,
+    0.55,
+    0.875,
+    0.825,
+    0.625
+   ],
+   "mwm_val_exact": 0.9583,
+   "wm_val_macro_f1": 0.8333,
+   "synth_val_mixed_exact": 0.4685
+  },
+  {
+   "views": 8,
+   "w": 1.0,
+   "thresholds": [
+    0.65,
+    0.825,
+    0.55,
+    0.725,
+    0.625,
+    0.925,
+    0.675,
+    0.625
+   ],
+   "mwm_val_exact": 0.9557,
+   "wm_val_macro_f1": 0.8261,
+   "synth_val_mixed_exact": 0.483
+  }
+ ],
+ "picked": {
+  "views": 4,
+  "w": 0.85
+ },
+ "rule": "best synthetic-validation mixed exact among options whose MixedWM38 validation exact and WM-811K validation macro-F1 are each within 0.2 pts of the shipped setting (1 view, w=0.6); ties to fewer views, then smaller w",
+ "test": {
+  "single_model": {
+   "views": 1,
+   "w": 0.0,
+   "thresholds": {
+    "Center": 0.75,
+    "Donut": 0.825,
+    "Edge-Loc": 0.6,
+    "Edge-Ring": 0.575,
+    "Loc": 0.625,
+    "Near-full": 0.65,
+    "Random": 0.875,
+    "Scratch": 0.8
+   },
+   "wm811k_test_macro_f1_9class": 0.8178,
+   "mixedwm38_test": {
+    "mean_label_f1": 0.984539428756392,
+    "label_f1": {
+     "Center": 1.0,
+     "Donut": 1.0,
+     "Edge-Loc": 0.984,
+     "Edge-Ring": 0.993,
+     "Loc": 0.984,
+     "Near-full": 0.976,
+     "Random": 0.961,
+     "Scratch": 0.978
+    },
+    "exact_set": 0.9490525563103325,
+    "exact_set_by_n_types": {
+     "0": 1.0,
+     "1": 0.973,
+     "2": 0.967,
+     "3": 0.927,
+     "4": 0.917
+    },
+    "missed_a_type": 0.039732707242188914,
+    "extra_type_called": 0.014479799785484448,
+    "defect_called_clean": 0.0023478417915838903
+   },
+   "synthetic_test": {
+    "mean_label_f1": 0.6326264501424136,
+    "label_f1": {
+     "Center": 0.622,
+     "Donut": 0.865,
+     "Edge-Loc": 0.505,
+     "Edge-Ring": 0.761,
+     "Loc": 0.443,
+     "Near-full": 0.855,
+     "Random": 0.626,
+     "Scratch": 0.386
+    },
+    "exact_set": 0.38884848484848483,
+    "exact_set_by_n_types": {
+     "0": 0.987,
+     "1": 0.387,
+     "2": 0.162,
+     "3": 0.048,
+     "4": 0.011
+    },
+    "missed_a_type": 0.46886666666666665,
+    "extra_type_called": 0.3335757575757576,
+    "defect_called_clean": 0.20333333333333334
+   },
+   "synthetic_test_mixed_exact": 0.0977
+  },
+  "shipped_pr3": {
+   "views": 1,
+   "w": 0.6,
+   "thresholds": {
+    "Center": 0.675,
+    "Donut": 0.675,
+    "Edge-Loc": 0.6,
+    "Edge-Ring": 0.5,
+    "Loc": 0.575,
+    "Near-full": 0.85,
+    "Random": 0.725,
+    "Scratch": 0.6
+   },
+   "wm811k_test_macro_f1_9class": 0.8393,
+   "mixedwm38_test": {
+    "mean_label_f1": 0.9816606631643253,
+    "label_f1": {
+     "Center": 1.0,
+     "Donut": 0.999,
+     "Edge-Loc": 0.986,
+     "Edge-Ring": 0.988,
+     "Loc": 0.986,
+     "Near-full": 0.95,
+     "Random": 0.965,
+     "Scratch": 0.979
+    },
+    "exact_set": 0.9504826599928495,
+    "exact_set_by_n_types": {
+     "0": 1.0,
+     "1": 0.971,
+     "2": 0.969,
+     "3": 0.93,
+     "4": 0.917
+    },
+    "missed_a_type": 0.03702365902113058,
+    "extra_type_called": 0.017518770110833037,
+    "defect_called_clean": 0.002167238576846668
+   },
+   "synthetic_test": {
+    "mean_label_f1": 0.8345053006136604,
+    "label_f1": {
+     "Center": 0.841,
+     "Donut": 0.954,
+     "Edge-Loc": 0.878,
+     "Edge-Ring": 0.997,
+     "Loc": 0.728,
+     "Near-full": 0.857,
+     "Random": 0.764,
+     "Scratch": 0.657
+    },
+    "exact_set": 0.7012727272727273,
+    "exact_set_by_n_types": {
+     "0": 0.993,
+     "1": 0.763,
+     "2": 0.443,
+     "3": 0.218,
+     "4": 0.11
+    },
+    "missed_a_type": 0.2822,
+    "extra_type_called": 0.06818181818181818,
+    "defect_called_clean": 0.14306666666666668
+   },
+   "synthetic_test_mixed_exact": 0.3093,
+   "vs_single_model": {
+    "mixedwm38_exact": {
+     "diff": 0.0014,
+     "ci95": [
+      -0.0025,
+      0.0057
+     ]
+    },
+    "synthetic_mixed_exact": {
+     "diff": 0.2117,
+     "ci95": [
+      0.1963,
+      0.2273
+     ]
+    }
+   }
+  },
+  "picked": {
+   "views": 4,
+   "w": 0.85,
+   "thresholds": {
+    "Center": 0.7,
+    "Donut": 0.7,
+    "Edge-Loc": 0.575,
+    "Edge-Ring": 0.725,
+    "Loc": 0.55,
+    "Near-full": 0.925,
+    "Random": 0.7,
+    "Scratch": 0.575
+   },
+   "wm811k_test_macro_f1_9class": 0.8429,
+   "mixedwm38_test": {
+    "mean_label_f1": 0.9818709280359038,
+    "label_f1": {
+     "Center": 0.999,
+     "Donut": 0.999,
+     "Edge-Loc": 0.987,
+     "Edge-Ring": 0.991,
+     "Loc": 0.986,
+     "Near-full": 0.947,
+     "Random": 0.966,
+     "Scratch": 0.98
+    },
+    "exact_set": 0.9545942080800858,
+    "exact_set_by_n_types": {
+     "0": 1.0,
+     "1": 0.969,
+     "2": 0.97,
+     "3": 0.936,
+     "4": 0.933
+    },
+    "missed_a_type": 0.034675817229546685,
+    "extra_type_called": 0.01662495530925992,
+    "defect_called_clean": 0.0018060321473722233
+   },
+   "synthetic_test": {
+    "mean_label_f1": 0.9133600151886923,
+    "label_f1": {
+     "Center": 0.946,
+     "Donut": 0.983,
+     "Edge-Loc": 0.932,
+     "Edge-Ring": 0.995,
+     "Loc": 0.798,
+     "Near-full": 0.879,
+     "Random": 0.982,
+     "Scratch": 0.792
+    },
+    "exact_set": 0.8091515151515152,
+    "exact_set_by_n_types": {
+     "0": 0.978,
+     "1": 0.872,
+     "2": 0.536,
+     "3": 0.35,
+     "4": 0.545
+    },
+    "missed_a_type": 0.15173333333333333,
+    "extra_type_called": 0.06812121212121212,
+    "defect_called_clean": 0.06706666666666666
+   },
+   "synthetic_test_mixed_exact": 0.4753,
+   "vs_single_model": {
+    "mixedwm38_exact": {
+     "diff": 0.0055,
+     "ci95": [
+      0.0016,
+      0.01
+     ]
+    },
+    "synthetic_mixed_exact": {
+     "diff": 0.3777,
+     "ci95": [
+      0.3593,
+      0.396
+     ]
+    }
+   },
+   "vs_shipped_pr3": {
+    "mixedwm38_exact": {
+     "diff": 0.0041,
+     "ci95": [
+      0.0011,
+      0.0072
+     ]
+    },
+    "synthetic_mixed_exact": {
+     "diff": 0.166,
+     "ci95": [
+      0.1487,
+      0.1823
+     ]
+    }
+   }
+  }
+ },
+ "mixedwm38_test_by_combination": [
+  {
+   "combination": "Center",
+   "n_types": 1,
+   "maps": 150,
+   "exact_single_model": 1.0,
+   "exact_shipped_pr3": 0.993,
+   "exact_picked": 1.0
+  },
+  {
+   "combination": "Donut",
+   "n_types": 1,
+   "maps": 150,
+   "exact_single_model": 0.993,
+   "exact_shipped_pr3": 0.993,
+   "exact_picked": 0.993
+  },
+  {
+   "combination": "Edge-Loc",
+   "n_types": 1,
+   "maps": 150,
+   "exact_single_model": 0.98,
+   "exact_shipped_pr3": 0.973,
+   "exact_picked": 0.967
+  },
+  {
+   "combination": "Edge-Ring",
+   "n_types": 1,
+   "maps": 150,
+   "exact_single_model": 0.987,
+   "exact_shipped_pr3": 0.993,
+   "exact_picked": 0.993
+  },
+  {
+   "combination": "Loc",
+   "n_types": 1,
+   "maps": 150,
+   "exact_single_model": 0.96,
+   "exact_shipped_pr3": 0.953,
+   "exact_picked": 0.94
+  },
+  {
+   "combination": "Near-full",
+   "n_types": 1,
+   "maps": 20,
+   "exact_single_model": 0.85,
+   "exact_shipped_pr3": 0.85,
+   "exact_picked": 0.8
+  },
+  {
+   "combination": "Random",
+   "n_types": 1,
+   "maps": 117,
+   "exact_single_model": 0.94,
+   "exact_shipped_pr3": 0.915,
+   "exact_picked": 0.923
+  },
+  {
+   "combination": "Scratch",
+   "n_types": 1,
+   "maps": 150,
+   "exact_single_model": 0.96,
+   "exact_shipped_pr3": 0.98,
+   "exact_picked": 0.98
+  },
+  {
+   "combination": "none",
+   "n_types": 0,
+   "maps": 57,
+   "exact_single_model": 1.0,
+   "exact_shipped_pr3": 1.0,
+   "exact_picked": 1.0
+  },
+  {
+   "combination": "Center + Edge-Loc",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.973,
+   "exact_shipped_pr3": 0.973,
+   "exact_picked": 0.973
+  },
+  {
+   "combination": "Center + Edge-Ring",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.993,
+   "exact_shipped_pr3": 0.993,
+   "exact_picked": 0.987
+  },
+  {
+   "combination": "Center + Loc",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.993,
+   "exact_shipped_pr3": 0.987,
+   "exact_picked": 1.0
+  },
+  {
+   "combination": "Center + Scratch",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.993,
+   "exact_shipped_pr3": 0.987,
+   "exact_picked": 0.993
+  },
+  {
+   "combination": "Donut + Edge-Loc",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.96,
+   "exact_shipped_pr3": 0.973,
+   "exact_picked": 0.967
+  },
+  {
+   "combination": "Donut + Edge-Ring",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.967,
+   "exact_shipped_pr3": 0.98,
+   "exact_picked": 0.973
+  },
+  {
+   "combination": "Donut + Loc",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.927,
+   "exact_shipped_pr3": 0.933,
+   "exact_picked": 0.94
+  },
+  {
+   "combination": "Donut + Scratch",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.98,
+   "exact_shipped_pr3": 0.993,
+   "exact_picked": 0.993
+  },
+  {
+   "combination": "Edge-Loc + Loc",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.98,
+   "exact_shipped_pr3": 0.96,
+   "exact_picked": 0.967
+  },
+  {
+   "combination": "Edge-Loc + Scratch",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.96,
+   "exact_shipped_pr3": 0.94,
+   "exact_picked": 0.953
+  },
+  {
+   "combination": "Edge-Ring + Loc",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.947,
+   "exact_shipped_pr3": 0.94,
+   "exact_picked": 0.947
+  },
+  {
+   "combination": "Edge-Ring + Scratch",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.973,
+   "exact_shipped_pr3": 0.973,
+   "exact_picked": 0.973
+  },
+  {
+   "combination": "Loc + Scratch",
+   "n_types": 2,
+   "maps": 150,
+   "exact_single_model": 0.927,
+   "exact_shipped_pr3": 0.96,
+   "exact_picked": 0.947
+  },
+  {
+   "combination": "Center + Edge-Loc + Loc",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.927,
+   "exact_shipped_pr3": 0.927,
+   "exact_picked": 0.927
+  },
+  {
+   "combination": "Center + Edge-Loc + Scratch",
+   "n_types": 3,
+   "maps": 300,
+   "exact_single_model": 0.96,
+   "exact_shipped_pr3": 0.96,
+   "exact_picked": 0.96
+  },
+  {
+   "combination": "Center + Edge-Ring + Loc",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.933,
+   "exact_shipped_pr3": 0.94,
+   "exact_picked": 0.94
+  },
+  {
+   "combination": "Center + Edge-Ring + Scratch",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.993,
+   "exact_shipped_pr3": 0.987,
+   "exact_picked": 0.98
+  },
+  {
+   "combination": "Center + Loc + Scratch",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.887,
+   "exact_shipped_pr3": 0.887,
+   "exact_picked": 0.913
+  },
+  {
+   "combination": "Donut + Edge-Loc + Loc",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.927,
+   "exact_shipped_pr3": 0.913,
+   "exact_picked": 0.933
+  },
+  {
+   "combination": "Donut + Edge-Loc + Scratch",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.893,
+   "exact_shipped_pr3": 0.907,
+   "exact_picked": 0.907
+  },
+  {
+   "combination": "Donut + Edge-Ring + Loc",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.927,
+   "exact_shipped_pr3": 0.967,
+   "exact_picked": 0.953
+  },
+  {
+   "combination": "Donut + Edge-Ring + Scratch",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.973,
+   "exact_shipped_pr3": 0.967,
+   "exact_picked": 0.96
+  },
+  {
+   "combination": "Donut + Loc + Scratch",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.887,
+   "exact_shipped_pr3": 0.913,
+   "exact_picked": 0.92
+  },
+  {
+   "combination": "Edge-Loc + Loc + Scratch",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.873,
+   "exact_shipped_pr3": 0.84,
+   "exact_picked": 0.893
+  },
+  {
+   "combination": "Edge-Ring + Loc + Scratch",
+   "n_types": 3,
+   "maps": 150,
+   "exact_single_model": 0.907,
+   "exact_shipped_pr3": 0.927,
+   "exact_picked": 0.927
+  },
+  {
+   "combination": "Center + Edge-Loc + Loc + Scratch",
+   "n_types": 4,
+   "maps": 150,
+   "exact_single_model": 0.94,
+   "exact_shipped_pr3": 0.927,
+   "exact_picked": 0.967
+  },
+  {
+   "combination": "Center + Edge-Ring + Loc + Scratch",
+   "n_types": 4,
+   "maps": 150,
+   "exact_single_model": 0.893,
+   "exact_shipped_pr3": 0.9,
+   "exact_picked": 0.893
+  },
+  {
+   "combination": "Donut + Edge-Loc + Loc + Scratch",
+   "n_types": 4,
+   "maps": 150,
+   "exact_single_model": 0.907,
+   "exact_shipped_pr3": 0.907,
+   "exact_picked": 0.927
+  },
+  {
+   "combination": "Donut + Edge-Ring + Loc + Scratch",
+   "n_types": 4,
+   "maps": 150,
+   "exact_single_model": 0.927,
+   "exact_shipped_pr3": 0.933,
+   "exact_picked": 0.947
+  }
+ ]
+}
