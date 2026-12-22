@@ -13,7 +13,7 @@ drift and leakage. Licences and sources: `SOURCE.md` (WM-811K: Kaggle copy, "CC0
 the uploader; accepted by the project owner) and `process/README.md` (SECOM CC BY 4.0; the raw etch data states no
 licence and is not redistributed).
 
-**▶ Try it:** [live triage demo](https://huggingface.co/spaces/fjkelly12/wafer-triage) (runs in your browser; click "Use the demo batch", first load takes 20 to 40 s). Pages: map triage, Try your own maps, Reviewer workspace, Trends, **Etch sensors**.
+**▶ Try it:** [live triage demo](https://huggingface.co/spaces/fjkelly12/wafer-triage) (runs in your browser; click "Use the demo batch", first load takes 20 to 40 s). Pages: map triage, Try your own maps, Reviewer workspace, Trends, **Etch sensors**, **Process causes**.
 **🎬 Watch it:** [demo/wafer_triage_demo.mp4](demo/wafer_triage_demo.mp4), an 85-second walk-through recorded automatically by `demo/record_demo.py`.
 
 **📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (headline numbers with their spread over 10 training seeds, no-reviewer mode, multi-label calls, fab integration and trends, the new row-stripe pattern, calibration, the synthetic stress test, and the two sensor datasets).
@@ -105,8 +105,10 @@ to a human ("Row-stripe", "Unknown product", "unverified").
 the same as a web API, and `src/drop_folder.py` watches a shared folder; all three write every wafer to a history
 database that drives the trend alerts. `docker compose up -d` runs the API and drop folder on CPU, on-prem.
 Per-product good bins, bin names, sensitivity levels and alert settings go in a JSON file (`WT_PRODUCT_CONFIG`).
-The app has two more pages: **Reviewer workspace** (keyboard review queue, bin view, corrections log) and
-**Trends** (alerts per product and tester). Setup guide: [docs/INTEGRATION.md](docs/INTEGRATION.md).
+The app has more pages: **Reviewer workspace** (keyboard review queue, bin view, corrections log),
+**Trends** (alerts per product and tester). **Process causes** suggests which process steps to check for each
+defect shape and, given the lots' route history from the MES, which tool or chamber the affected wafers share
+(the demo uses simulated routes, since no public dataset has them). Setup guide: [docs/INTEGRATION.md](docs/INTEGRATION.md).
 Tests: `python -m pytest tests -q` (synthetic STDF to alert, no dataset needed).
 
 ## Caveats (details in the summary)

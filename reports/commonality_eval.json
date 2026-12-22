@@ -1,0 +1,86 @@
+{
+ "trials": 400,
+ "lots": 357,
+ "wafers": 8246,
+ "note": "How well does commonality analysis find a bad tool, and how often does it point at an innocent one?\n\nUses the demo history's real WM-811K calls (360 lots, 8,321 wafers) with fresh SIMULATED routes each trial (the same\n8-step flow as build_demo_routes.py, no planted cause).\n  - Null: no cause added. Count analyses (one per defect type) that name any suspect: false leads.\n  - Planted: one random tool or chamber goes bad for a stretch of `bad_lots` consecutive lots. In the lots that ran\n    on it during that stretch, each wafer gains the defect type with probability q. Found = the top suspect is the\n    bad tool (or its chamber, or the bad chamber's tool). Wrong = any suspect that is not the bad tool.\n    Run on the whole history with the stretch anywhere, and on the newest 60 lots when the stretch is the newest 40.\nWrites reports/commonality_eval.json.",
+ "null": {
+  "analyses": 800,
+  "with_any_suspect": 1,
+  "false_lead_rate": 0.00125,
+  "by_type": {
+   "Center": 0,
+   "Donut": 0,
+   "Edge-Loc": 0,
+   "Edge-Ring": 0,
+   "Loc": 1,
+   "Near-full": 0,
+   "Random": 0,
+   "Scratch": 0
+  }
+ },
+ "planted": [
+  {
+   "bad_lots": 40,
+   "analysed": "whole history (360 lots)",
+   "added_rate": 0.1,
+   "found_top": 0.2625,
+   "any_wrong_suspect": 0.0
+  },
+  {
+   "bad_lots": 40,
+   "analysed": "whole history (360 lots)",
+   "added_rate": 0.2,
+   "found_top": 0.435,
+   "any_wrong_suspect": 0.0
+  },
+  {
+   "bad_lots": 40,
+   "analysed": "whole history (360 lots)",
+   "added_rate": 0.3,
+   "found_top": 0.5125,
+   "any_wrong_suspect": 0.0025
+  },
+  {
+   "bad_lots": 120,
+   "analysed": "whole history (360 lots)",
+   "added_rate": 0.1,
+   "found_top": 0.89,
+   "any_wrong_suspect": 0.0
+  },
+  {
+   "bad_lots": 120,
+   "analysed": "whole history (360 lots)",
+   "added_rate": 0.2,
+   "found_top": 0.9975,
+   "any_wrong_suspect": 0.0
+  },
+  {
+   "bad_lots": 120,
+   "analysed": "whole history (360 lots)",
+   "added_rate": 0.3,
+   "found_top": 1.0,
+   "any_wrong_suspect": 0.005
+  },
+  {
+   "bad_lots": 40,
+   "analysed": "newest 60 lots (problem is current)",
+   "added_rate": 0.1,
+   "found_top": 0.56,
+   "any_wrong_suspect": 0.0
+  },
+  {
+   "bad_lots": 40,
+   "analysed": "newest 60 lots (problem is current)",
+   "added_rate": 0.2,
+   "found_top": 0.915,
+   "any_wrong_suspect": 0.0
+  },
+  {
+   "bad_lots": 40,
+   "analysed": "newest 60 lots (problem is current)",
+   "added_rate": 0.3,
+   "found_top": 0.955,
+   "any_wrong_suspect": 0.0
+  }
+ ]
+}

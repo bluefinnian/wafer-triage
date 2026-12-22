@@ -1,0 +1,2881 @@
+lot,step,area,tool,chamber
+07c7345e882d,Coat and expose,Lithography,SCAN-03,
+07c7345e882d,Poly etch,Etch,ETCH-02,B
+07c7345e882d,Oxide CVD,Deposition,CVD-03,A
+07c7345e882d,Oxide CMP,CMP,CMP-01,A
+07c7345e882d,Post-CMP clean,Wet clean,WET-02,
+07c7345e882d,Source/drain implant,Implant,IMP-02,
+07c7345e882d,Anneal,Thermal,RTP-01,
+07c7345e882d,Probe test,Test,T1 (simulated),
+c332bf559d2e,Coat and expose,Lithography,SCAN-02,
+c332bf559d2e,Poly etch,Etch,ETCH-02,A
+c332bf559d2e,Oxide CVD,Deposition,CVD-02,A
+c332bf559d2e,Oxide CMP,CMP,CMP-02,B
+c332bf559d2e,Post-CMP clean,Wet clean,WET-01,
+c332bf559d2e,Source/drain implant,Implant,IMP-02,
+c332bf559d2e,Anneal,Thermal,RTP-02,
+c332bf559d2e,Probe test,Test,T2 (simulated),
+79a610d62246,Coat and expose,Lithography,SCAN-02,
+79a610d62246,Poly etch,Etch,ETCH-03,A
+79a610d62246,Oxide CVD,Deposition,CVD-01,B
+79a610d62246,Oxide CMP,CMP,CMP-01,B
+79a610d62246,Post-CMP clean,Wet clean,WET-01,
+79a610d62246,Source/drain implant,Implant,IMP-01,
+79a610d62246,Anneal,Thermal,RTP-01,
+79a610d62246,Probe test,Test,T3 (simulated),
+406923c3e33b,Coat and expose,Lithography,SCAN-02,
+406923c3e33b,Poly etch,Etch,ETCH-03,A
+406923c3e33b,Oxide CVD,Deposition,CVD-01,B
+406923c3e33b,Oxide CMP,CMP,CMP-02,B
+406923c3e33b,Post-CMP clean,Wet clean,WET-03,
+406923c3e33b,Source/drain implant,Implant,IMP-01,
+406923c3e33b,Anneal,Thermal,RTP-02,
+406923c3e33b,Probe test,Test,T4 (simulated),
+7908151ae7d3,Coat and expose,Lithography,SCAN-01,
+7908151ae7d3,Poly etch,Etch,ETCH-02,B
+7908151ae7d3,Oxide CVD,Deposition,CVD-03,B
+7908151ae7d3,Oxide CMP,CMP,CMP-02,A
+7908151ae7d3,Post-CMP clean,Wet clean,WET-01,
+7908151ae7d3,Source/drain implant,Implant,IMP-01,
+7908151ae7d3,Anneal,Thermal,RTP-01,
+7908151ae7d3,Probe test,Test,T1 (simulated),
+44670995dc09,Coat and expose,Lithography,SCAN-03,
+44670995dc09,Poly etch,Etch,ETCH-01,A
+44670995dc09,Oxide CVD,Deposition,CVD-03,A
+44670995dc09,Oxide CMP,CMP,CMP-01,B
+44670995dc09,Post-CMP clean,Wet clean,WET-01,
+44670995dc09,Source/drain implant,Implant,IMP-01,
+44670995dc09,Anneal,Thermal,RTP-02,
+44670995dc09,Probe test,Test,T2 (simulated),
+77d0ac599f28,Coat and expose,Lithography,SCAN-02,
+77d0ac599f28,Poly etch,Etch,ETCH-02,A
+77d0ac599f28,Oxide CVD,Deposition,CVD-02,A
+77d0ac599f28,Oxide CMP,CMP,CMP-02,B
+77d0ac599f28,Post-CMP clean,Wet clean,WET-01,
+77d0ac599f28,Source/drain implant,Implant,IMP-02,
+77d0ac599f28,Anneal,Thermal,RTP-01,
+77d0ac599f28,Probe test,Test,T3 (simulated),
+0b6d8e4ed995,Coat and expose,Lithography,SCAN-03,
+0b6d8e4ed995,Poly etch,Etch,ETCH-02,A
+0b6d8e4ed995,Oxide CVD,Deposition,CVD-03,A
+0b6d8e4ed995,Oxide CMP,CMP,CMP-01,A
+0b6d8e4ed995,Post-CMP clean,Wet clean,WET-02,
+0b6d8e4ed995,Source/drain implant,Implant,IMP-02,
+0b6d8e4ed995,Anneal,Thermal,RTP-02,
+0b6d8e4ed995,Probe test,Test,T4 (simulated),
+2c6209e29753,Coat and expose,Lithography,SCAN-01,
+2c6209e29753,Poly etch,Etch,ETCH-03,B
+2c6209e29753,Oxide CVD,Deposition,CVD-03,A
+2c6209e29753,Oxide CMP,CMP,CMP-01,B
+2c6209e29753,Post-CMP clean,Wet clean,WET-03,
+2c6209e29753,Source/drain implant,Implant,IMP-02,
+2c6209e29753,Anneal,Thermal,RTP-02,
+2c6209e29753,Probe test,Test,T1 (simulated),
+df9e00a0ec6d,Coat and expose,Lithography,SCAN-01,
+df9e00a0ec6d,Poly etch,Etch,ETCH-02,A
+df9e00a0ec6d,Oxide CVD,Deposition,CVD-01,B
+df9e00a0ec6d,Oxide CMP,CMP,CMP-01,B
+df9e00a0ec6d,Post-CMP clean,Wet clean,WET-03,
+df9e00a0ec6d,Source/drain implant,Implant,IMP-02,
+df9e00a0ec6d,Anneal,Thermal,RTP-01,
+df9e00a0ec6d,Probe test,Test,T2 (simulated),
+a972eef8da4f,Coat and expose,Lithography,SCAN-02,
+a972eef8da4f,Poly etch,Etch,ETCH-02,B
+a972eef8da4f,Oxide CVD,Deposition,CVD-03,A
+a972eef8da4f,Oxide CMP,CMP,CMP-02,A
+a972eef8da4f,Post-CMP clean,Wet clean,WET-03,
+a972eef8da4f,Source/drain implant,Implant,IMP-02,
+a972eef8da4f,Anneal,Thermal,RTP-01,
+a972eef8da4f,Probe test,Test,T3 (simulated),
+66e73fc0fb92,Coat and expose,Lithography,SCAN-03,
+66e73fc0fb92,Poly etch,Etch,ETCH-01,B
+66e73fc0fb92,Oxide CVD,Deposition,CVD-01,B
+66e73fc0fb92,Oxide CMP,CMP,CMP-02,A
+66e73fc0fb92,Post-CMP clean,Wet clean,WET-03,
+66e73fc0fb92,Source/drain implant,Implant,IMP-01,
+66e73fc0fb92,Anneal,Thermal,RTP-02,
+66e73fc0fb92,Probe test,Test,T4 (simulated),
+84c5b5c0207a,Coat and expose,Lithography,SCAN-02,
+84c5b5c0207a,Poly etch,Etch,ETCH-02,A
+84c5b5c0207a,Oxide CVD,Deposition,CVD-01,A
+84c5b5c0207a,Oxide CMP,CMP,CMP-01,B
+84c5b5c0207a,Post-CMP clean,Wet clean,WET-03,
+84c5b5c0207a,Source/drain implant,Implant,IMP-01,
+84c5b5c0207a,Anneal,Thermal,RTP-02,
+84c5b5c0207a,Probe test,Test,T1 (simulated),
+5b57dcd539d1,Coat and expose,Lithography,SCAN-01,
+5b57dcd539d1,Poly etch,Etch,ETCH-03,A
+5b57dcd539d1,Oxide CVD,Deposition,CVD-01,B
+5b57dcd539d1,Oxide CMP,CMP,CMP-02,A
+5b57dcd539d1,Post-CMP clean,Wet clean,WET-03,
+5b57dcd539d1,Source/drain implant,Implant,IMP-02,
+5b57dcd539d1,Anneal,Thermal,RTP-01,
+5b57dcd539d1,Probe test,Test,T2 (simulated),
+336b0bf3b1d4,Coat and expose,Lithography,SCAN-01,
+336b0bf3b1d4,Poly etch,Etch,ETCH-01,A
+336b0bf3b1d4,Oxide CVD,Deposition,CVD-03,A
+336b0bf3b1d4,Oxide CMP,CMP,CMP-02,B
+336b0bf3b1d4,Post-CMP clean,Wet clean,WET-01,
+336b0bf3b1d4,Source/drain implant,Implant,IMP-02,
+336b0bf3b1d4,Anneal,Thermal,RTP-01,
+336b0bf3b1d4,Probe test,Test,T3 (simulated),
+8b078a5d1559,Coat and expose,Lithography,SCAN-02,
+8b078a5d1559,Poly etch,Etch,ETCH-02,B
+8b078a5d1559,Oxide CVD,Deposition,CVD-03,A
+8b078a5d1559,Oxide CMP,CMP,CMP-01,B
+8b078a5d1559,Post-CMP clean,Wet clean,WET-01,
+8b078a5d1559,Source/drain implant,Implant,IMP-02,
+8b078a5d1559,Anneal,Thermal,RTP-01,
+8b078a5d1559,Probe test,Test,T4 (simulated),
+93812f5e660b,Coat and expose,Lithography,SCAN-02,
+93812f5e660b,Poly etch,Etch,ETCH-03,B
+93812f5e660b,Oxide CVD,Deposition,CVD-01,B
+93812f5e660b,Oxide CMP,CMP,CMP-01,A
+93812f5e660b,Post-CMP clean,Wet clean,WET-03,
+93812f5e660b,Source/drain implant,Implant,IMP-02,
+93812f5e660b,Anneal,Thermal,RTP-01,
+93812f5e660b,Probe test,Test,T1 (simulated),
+54a556916472,Coat and expose,Lithography,SCAN-03,
+54a556916472,Poly etch,Etch,ETCH-02,B
+54a556916472,Oxide CVD,Deposition,CVD-02,B
+54a556916472,Oxide CMP,CMP,CMP-01,A
+54a556916472,Post-CMP clean,Wet clean,WET-01,
+54a556916472,Source/drain implant,Implant,IMP-01,
+54a556916472,Anneal,Thermal,RTP-01,
+54a556916472,Probe test,Test,T2 (simulated),
+7987ee45cc3e,Coat and expose,Lithography,SCAN-03,
+7987ee45cc3e,Poly etch,Etch,ETCH-02,B
+7987ee45cc3e,Oxide CVD,Deposition,CVD-01,B
+7987ee45cc3e,Oxide CMP,CMP,CMP-02,B
+7987ee45cc3e,Post-CMP clean,Wet clean,WET-01,
+7987ee45cc3e,Source/drain implant,Implant,IMP-02,
+7987ee45cc3e,Anneal,Thermal,RTP-02,
+7987ee45cc3e,Probe test,Test,T3 (simulated),
+b12341934951,Coat and expose,Lithography,SCAN-03,
+b12341934951,Poly etch,Etch,ETCH-02,B
+b12341934951,Oxide CVD,Deposition,CVD-03,B
+b12341934951,Oxide CMP,CMP,CMP-01,A
+b12341934951,Post-CMP clean,Wet clean,WET-03,
+b12341934951,Source/drain implant,Implant,IMP-02,
+b12341934951,Anneal,Thermal,RTP-01,
+b12341934951,Probe test,Test,T4 (simulated),
+bd140122aa02,Coat and expose,Lithography,SCAN-01,
+bd140122aa02,Poly etch,Etch,ETCH-02,A
+bd140122aa02,Oxide CVD,Deposition,CVD-01,A
+bd140122aa02,Oxide CMP,CMP,CMP-02,A
+bd140122aa02,Post-CMP clean,Wet clean,WET-02,
+bd140122aa02,Source/drain implant,Implant,IMP-02,
+bd140122aa02,Anneal,Thermal,RTP-02,
+bd140122aa02,Probe test,Test,T1 (simulated),
+5b177d3c0ee8,Coat and expose,Lithography,SCAN-03,
+5b177d3c0ee8,Poly etch,Etch,ETCH-02,A
+5b177d3c0ee8,Oxide CVD,Deposition,CVD-02,B
+5b177d3c0ee8,Oxide CMP,CMP,CMP-02,A
+5b177d3c0ee8,Post-CMP clean,Wet clean,WET-02,
+5b177d3c0ee8,Source/drain implant,Implant,IMP-02,
+5b177d3c0ee8,Anneal,Thermal,RTP-01,
+5b177d3c0ee8,Probe test,Test,T2 (simulated),
+0f127aa12319,Coat and expose,Lithography,SCAN-03,
+0f127aa12319,Poly etch,Etch,ETCH-02,A
+0f127aa12319,Oxide CVD,Deposition,CVD-02,A
+0f127aa12319,Oxide CMP,CMP,CMP-02,B
+0f127aa12319,Post-CMP clean,Wet clean,WET-02,
+0f127aa12319,Source/drain implant,Implant,IMP-02,
+0f127aa12319,Anneal,Thermal,RTP-01,
+0f127aa12319,Probe test,Test,T3 (simulated),
+3a7b541b4dbf,Coat and expose,Lithography,SCAN-02,
+3a7b541b4dbf,Poly etch,Etch,ETCH-03,B
+3a7b541b4dbf,Oxide CVD,Deposition,CVD-01,A
+3a7b541b4dbf,Oxide CMP,CMP,CMP-01,B
+3a7b541b4dbf,Post-CMP clean,Wet clean,WET-01,
+3a7b541b4dbf,Source/drain implant,Implant,IMP-01,
+3a7b541b4dbf,Anneal,Thermal,RTP-02,
+3a7b541b4dbf,Probe test,Test,T4 (simulated),
+d629cf1215b5,Coat and expose,Lithography,SCAN-01,
+d629cf1215b5,Poly etch,Etch,ETCH-01,B
+d629cf1215b5,Oxide CVD,Deposition,CVD-02,A
+d629cf1215b5,Oxide CMP,CMP,CMP-01,B
+d629cf1215b5,Post-CMP clean,Wet clean,WET-01,
+d629cf1215b5,Source/drain implant,Implant,IMP-02,
+d629cf1215b5,Anneal,Thermal,RTP-02,
+d629cf1215b5,Probe test,Test,T1 (simulated),
+f5109c123545,Coat and expose,Lithography,SCAN-03,
+f5109c123545,Poly etch,Etch,ETCH-03,A
+f5109c123545,Oxide CVD,Deposition,CVD-02,B
+f5109c123545,Oxide CMP,CMP,CMP-01,B
+f5109c123545,Post-CMP clean,Wet clean,WET-03,
+f5109c123545,Source/drain implant,Implant,IMP-02,
+f5109c123545,Anneal,Thermal,RTP-01,
+f5109c123545,Probe test,Test,T2 (simulated),
+de73c939975b,Coat and expose,Lithography,SCAN-03,
+de73c939975b,Poly etch,Etch,ETCH-02,A
+de73c939975b,Oxide CVD,Deposition,CVD-02,A
+de73c939975b,Oxide CMP,CMP,CMP-01,A
+de73c939975b,Post-CMP clean,Wet clean,WET-02,
+de73c939975b,Source/drain implant,Implant,IMP-02,
+de73c939975b,Anneal,Thermal,RTP-02,
+de73c939975b,Probe test,Test,T3 (simulated),
+3c751b312b73,Coat and expose,Lithography,SCAN-02,
+3c751b312b73,Poly etch,Etch,ETCH-02,A
+3c751b312b73,Oxide CVD,Deposition,CVD-03,B
+3c751b312b73,Oxide CMP,CMP,CMP-01,B
+3c751b312b73,Post-CMP clean,Wet clean,WET-03,
+3c751b312b73,Source/drain implant,Implant,IMP-01,
+3c751b312b73,Anneal,Thermal,RTP-02,
+3c751b312b73,Probe test,Test,T4 (simulated),
+2c422877aca5,Coat and expose,Lithography,SCAN-01,
+2c422877aca5,Poly etch,Etch,ETCH-02,A
+2c422877aca5,Oxide CVD,Deposition,CVD-03,A
+2c422877aca5,Oxide CMP,CMP,CMP-01,B
+2c422877aca5,Post-CMP clean,Wet clean,WET-01,
+2c422877aca5,Source/drain implant,Implant,IMP-02,
+2c422877aca5,Anneal,Thermal,RTP-02,
+2c422877aca5,Probe test,Test,T1 (simulated),
+f2798e82b84b,Coat and expose,Lithography,SCAN-02,
+f2798e82b84b,Poly etch,Etch,ETCH-03,A
+f2798e82b84b,Oxide CVD,Deposition,CVD-01,B
+f2798e82b84b,Oxide CMP,CMP,CMP-02,B
+f2798e82b84b,Post-CMP clean,Wet clean,WET-03,
+f2798e82b84b,Source/drain implant,Implant,IMP-01,
+f2798e82b84b,Anneal,Thermal,RTP-02,
+f2798e82b84b,Probe test,Test,T2 (simulated),
+954261dda829,Coat and expose,Lithography,SCAN-01,
+954261dda829,Poly etch,Etch,ETCH-01,B
+954261dda829,Oxide CVD,Deposition,CVD-01,B
+954261dda829,Oxide CMP,CMP,CMP-02,A
+954261dda829,Post-CMP clean,Wet clean,WET-01,
+954261dda829,Source/drain implant,Implant,IMP-02,
+954261dda829,Anneal,Thermal,RTP-01,
+954261dda829,Probe test,Test,T3 (simulated),
+795209d138c6,Coat and expose,Lithography,SCAN-01,
+795209d138c6,Poly etch,Etch,ETCH-03,A
+795209d138c6,Oxide CVD,Deposition,CVD-01,B
+795209d138c6,Oxide CMP,CMP,CMP-01,A
+795209d138c6,Post-CMP clean,Wet clean,WET-02,
+795209d138c6,Source/drain implant,Implant,IMP-02,
+795209d138c6,Anneal,Thermal,RTP-01,
+795209d138c6,Probe test,Test,T4 (simulated),
+41af73d72232,Coat and expose,Lithography,SCAN-03,
+41af73d72232,Poly etch,Etch,ETCH-02,A
+41af73d72232,Oxide CVD,Deposition,CVD-03,A
+41af73d72232,Oxide CMP,CMP,CMP-02,A
+41af73d72232,Post-CMP clean,Wet clean,WET-02,
+41af73d72232,Source/drain implant,Implant,IMP-02,
+41af73d72232,Anneal,Thermal,RTP-02,
+41af73d72232,Probe test,Test,T1 (simulated),
+ba24133d00e2,Coat and expose,Lithography,SCAN-03,
+ba24133d00e2,Poly etch,Etch,ETCH-02,A
+ba24133d00e2,Oxide CVD,Deposition,CVD-01,A
+ba24133d00e2,Oxide CMP,CMP,CMP-02,A
+ba24133d00e2,Post-CMP clean,Wet clean,WET-03,
+ba24133d00e2,Source/drain implant,Implant,IMP-01,
+ba24133d00e2,Anneal,Thermal,RTP-01,
+ba24133d00e2,Probe test,Test,T2 (simulated),
+65dbea040d17,Coat and expose,Lithography,SCAN-01,
+65dbea040d17,Poly etch,Etch,ETCH-01,A
+65dbea040d17,Oxide CVD,Deposition,CVD-03,A
+65dbea040d17,Oxide CMP,CMP,CMP-02,B
+65dbea040d17,Post-CMP clean,Wet clean,WET-03,
+65dbea040d17,Source/drain implant,Implant,IMP-01,
+65dbea040d17,Anneal,Thermal,RTP-01,
+65dbea040d17,Probe test,Test,T3 (simulated),
+38536026cc4f,Coat and expose,Lithography,SCAN-02,
+38536026cc4f,Poly etch,Etch,ETCH-03,A
+38536026cc4f,Oxide CVD,Deposition,CVD-02,A
+38536026cc4f,Oxide CMP,CMP,CMP-02,A
+38536026cc4f,Post-CMP clean,Wet clean,WET-02,
+38536026cc4f,Source/drain implant,Implant,IMP-02,
+38536026cc4f,Anneal,Thermal,RTP-01,
+38536026cc4f,Probe test,Test,T4 (simulated),
+663921a970af,Coat and expose,Lithography,SCAN-02,
+663921a970af,Poly etch,Etch,ETCH-03,A
+663921a970af,Oxide CVD,Deposition,CVD-03,A
+663921a970af,Oxide CMP,CMP,CMP-01,A
+663921a970af,Post-CMP clean,Wet clean,WET-03,
+663921a970af,Source/drain implant,Implant,IMP-01,
+663921a970af,Anneal,Thermal,RTP-02,
+663921a970af,Probe test,Test,T1 (simulated),
+522869623ddf,Coat and expose,Lithography,SCAN-03,
+522869623ddf,Poly etch,Etch,ETCH-01,B
+522869623ddf,Oxide CVD,Deposition,CVD-03,B
+522869623ddf,Oxide CMP,CMP,CMP-01,B
+522869623ddf,Post-CMP clean,Wet clean,WET-02,
+522869623ddf,Source/drain implant,Implant,IMP-02,
+522869623ddf,Anneal,Thermal,RTP-02,
+522869623ddf,Probe test,Test,T2 (simulated),
+682fa55920a0,Coat and expose,Lithography,SCAN-01,
+682fa55920a0,Poly etch,Etch,ETCH-03,B
+682fa55920a0,Oxide CVD,Deposition,CVD-02,A
+682fa55920a0,Oxide CMP,CMP,CMP-01,B
+682fa55920a0,Post-CMP clean,Wet clean,WET-01,
+682fa55920a0,Source/drain implant,Implant,IMP-01,
+682fa55920a0,Anneal,Thermal,RTP-02,
+682fa55920a0,Probe test,Test,T3 (simulated),
+0b922cc541c3,Coat and expose,Lithography,SCAN-03,
+0b922cc541c3,Poly etch,Etch,ETCH-01,B
+0b922cc541c3,Oxide CVD,Deposition,CVD-02,B
+0b922cc541c3,Oxide CMP,CMP,CMP-01,A
+0b922cc541c3,Post-CMP clean,Wet clean,WET-03,
+0b922cc541c3,Source/drain implant,Implant,IMP-01,
+0b922cc541c3,Anneal,Thermal,RTP-02,
+0b922cc541c3,Probe test,Test,T4 (simulated),
+e9a96d8061d4,Coat and expose,Lithography,SCAN-03,
+e9a96d8061d4,Poly etch,Etch,ETCH-01,B
+e9a96d8061d4,Oxide CVD,Deposition,CVD-01,A
+e9a96d8061d4,Oxide CMP,CMP,CMP-01,A
+e9a96d8061d4,Post-CMP clean,Wet clean,WET-03,
+e9a96d8061d4,Source/drain implant,Implant,IMP-02,
+e9a96d8061d4,Anneal,Thermal,RTP-01,
+e9a96d8061d4,Probe test,Test,T1 (simulated),
+8f0f3a204689,Coat and expose,Lithography,SCAN-02,
+8f0f3a204689,Poly etch,Etch,ETCH-03,B
+8f0f3a204689,Oxide CVD,Deposition,CVD-03,A
+8f0f3a204689,Oxide CMP,CMP,CMP-01,A
+8f0f3a204689,Post-CMP clean,Wet clean,WET-02,
+8f0f3a204689,Source/drain implant,Implant,IMP-01,
+8f0f3a204689,Anneal,Thermal,RTP-02,
+8f0f3a204689,Probe test,Test,T2 (simulated),
+8dc36ff5c870,Coat and expose,Lithography,SCAN-02,
+8dc36ff5c870,Poly etch,Etch,ETCH-03,B
+8dc36ff5c870,Oxide CVD,Deposition,CVD-03,A
+8dc36ff5c870,Oxide CMP,CMP,CMP-02,B
+8dc36ff5c870,Post-CMP clean,Wet clean,WET-01,
+8dc36ff5c870,Source/drain implant,Implant,IMP-02,
+8dc36ff5c870,Anneal,Thermal,RTP-02,
+8dc36ff5c870,Probe test,Test,T3 (simulated),
+803cbb098538,Coat and expose,Lithography,SCAN-01,
+803cbb098538,Poly etch,Etch,ETCH-01,B
+803cbb098538,Oxide CVD,Deposition,CVD-03,A
+803cbb098538,Oxide CMP,CMP,CMP-01,B
+803cbb098538,Post-CMP clean,Wet clean,WET-03,
+803cbb098538,Source/drain implant,Implant,IMP-01,
+803cbb098538,Anneal,Thermal,RTP-02,
+803cbb098538,Probe test,Test,T4 (simulated),
+014b50e4bb91,Coat and expose,Lithography,SCAN-02,
+014b50e4bb91,Poly etch,Etch,ETCH-02,A
+014b50e4bb91,Oxide CVD,Deposition,CVD-03,B
+014b50e4bb91,Oxide CMP,CMP,CMP-01,A
+014b50e4bb91,Post-CMP clean,Wet clean,WET-02,
+014b50e4bb91,Source/drain implant,Implant,IMP-02,
+014b50e4bb91,Anneal,Thermal,RTP-02,
+014b50e4bb91,Probe test,Test,T1 (simulated),
+49443958ceb0,Coat and expose,Lithography,SCAN-02,
+49443958ceb0,Poly etch,Etch,ETCH-02,A
+49443958ceb0,Oxide CVD,Deposition,CVD-01,B
+49443958ceb0,Oxide CMP,CMP,CMP-02,B
+49443958ceb0,Post-CMP clean,Wet clean,WET-03,
+49443958ceb0,Source/drain implant,Implant,IMP-02,
+49443958ceb0,Anneal,Thermal,RTP-01,
+49443958ceb0,Probe test,Test,T2 (simulated),
+70013c596c79,Coat and expose,Lithography,SCAN-01,
+70013c596c79,Poly etch,Etch,ETCH-01,A
+70013c596c79,Oxide CVD,Deposition,CVD-01,B
+70013c596c79,Oxide CMP,CMP,CMP-02,A
+70013c596c79,Post-CMP clean,Wet clean,WET-03,
+70013c596c79,Source/drain implant,Implant,IMP-01,
+70013c596c79,Anneal,Thermal,RTP-01,
+70013c596c79,Probe test,Test,T3 (simulated),
+80f20440c2ee,Coat and expose,Lithography,SCAN-02,
+80f20440c2ee,Poly etch,Etch,ETCH-01,B
+80f20440c2ee,Oxide CVD,Deposition,CVD-01,B
+80f20440c2ee,Oxide CMP,CMP,CMP-02,A
+80f20440c2ee,Post-CMP clean,Wet clean,WET-01,
+80f20440c2ee,Source/drain implant,Implant,IMP-01,
+80f20440c2ee,Anneal,Thermal,RTP-02,
+80f20440c2ee,Probe test,Test,T4 (simulated),
+fb115464de8a,Coat and expose,Lithography,SCAN-03,
+fb115464de8a,Poly etch,Etch,ETCH-03,A
+fb115464de8a,Oxide CVD,Deposition,CVD-02,B
+fb115464de8a,Oxide CMP,CMP,CMP-02,B
+fb115464de8a,Post-CMP clean,Wet clean,WET-03,
+fb115464de8a,Source/drain implant,Implant,IMP-02,
+fb115464de8a,Anneal,Thermal,RTP-01,
+fb115464de8a,Probe test,Test,T1 (simulated),
+8d16a31c343b,Coat and expose,Lithography,SCAN-03,
+8d16a31c343b,Poly etch,Etch,ETCH-03,B
+8d16a31c343b,Oxide CVD,Deposition,CVD-02,A
+8d16a31c343b,Oxide CMP,CMP,CMP-02,B
+8d16a31c343b,Post-CMP clean,Wet clean,WET-02,
+8d16a31c343b,Source/drain implant,Implant,IMP-02,
+8d16a31c343b,Anneal,Thermal,RTP-01,
+8d16a31c343b,Probe test,Test,T2 (simulated),
+8d5225a49747,Coat and expose,Lithography,SCAN-03,
+8d5225a49747,Poly etch,Etch,ETCH-03,A
+8d5225a49747,Oxide CVD,Deposition,CVD-01,B
+8d5225a49747,Oxide CMP,CMP,CMP-01,A
+8d5225a49747,Post-CMP clean,Wet clean,WET-02,
+8d5225a49747,Source/drain implant,Implant,IMP-02,
+8d5225a49747,Anneal,Thermal,RTP-02,
+8d5225a49747,Probe test,Test,T3 (simulated),
+ba25121908af,Coat and expose,Lithography,SCAN-02,
+ba25121908af,Poly etch,Etch,ETCH-03,A
+ba25121908af,Oxide CVD,Deposition,CVD-03,B
+ba25121908af,Oxide CMP,CMP,CMP-02,B
+ba25121908af,Post-CMP clean,Wet clean,WET-03,
+ba25121908af,Source/drain implant,Implant,IMP-01,
+ba25121908af,Anneal,Thermal,RTP-01,
+ba25121908af,Probe test,Test,T4 (simulated),
+6815517da9a9,Coat and expose,Lithography,SCAN-02,
+6815517da9a9,Poly etch,Etch,ETCH-03,B
+6815517da9a9,Oxide CVD,Deposition,CVD-01,A
+6815517da9a9,Oxide CMP,CMP,CMP-02,B
+6815517da9a9,Post-CMP clean,Wet clean,WET-01,
+6815517da9a9,Source/drain implant,Implant,IMP-01,
+6815517da9a9,Anneal,Thermal,RTP-01,
+6815517da9a9,Probe test,Test,T1 (simulated),
+1218a9d5cf34,Coat and expose,Lithography,SCAN-03,
+1218a9d5cf34,Poly etch,Etch,ETCH-01,A
+1218a9d5cf34,Oxide CVD,Deposition,CVD-01,B
+1218a9d5cf34,Oxide CMP,CMP,CMP-01,B
+1218a9d5cf34,Post-CMP clean,Wet clean,WET-03,
+1218a9d5cf34,Source/drain implant,Implant,IMP-01,
+1218a9d5cf34,Anneal,Thermal,RTP-01,
+1218a9d5cf34,Probe test,Test,T2 (simulated),
+e165ef1afc02,Coat and expose,Lithography,SCAN-03,
+e165ef1afc02,Poly etch,Etch,ETCH-03,B
+e165ef1afc02,Oxide CVD,Deposition,CVD-03,B
+e165ef1afc02,Oxide CMP,CMP,CMP-01,B
+e165ef1afc02,Post-CMP clean,Wet clean,WET-03,
+e165ef1afc02,Source/drain implant,Implant,IMP-01,
+e165ef1afc02,Anneal,Thermal,RTP-01,
+e165ef1afc02,Probe test,Test,T3 (simulated),
+e5c87a0c2531,Coat and expose,Lithography,SCAN-01,
+e5c87a0c2531,Poly etch,Etch,ETCH-03,B
+e5c87a0c2531,Oxide CVD,Deposition,CVD-02,A
+e5c87a0c2531,Oxide CMP,CMP,CMP-02,A
+e5c87a0c2531,Post-CMP clean,Wet clean,WET-03,
+e5c87a0c2531,Source/drain implant,Implant,IMP-02,
+e5c87a0c2531,Anneal,Thermal,RTP-02,
+e5c87a0c2531,Probe test,Test,T4 (simulated),
+c617025decc0,Coat and expose,Lithography,SCAN-03,
+c617025decc0,Poly etch,Etch,ETCH-02,A
+c617025decc0,Oxide CVD,Deposition,CVD-03,B
+c617025decc0,Oxide CMP,CMP,CMP-02,B
+c617025decc0,Post-CMP clean,Wet clean,WET-02,
+c617025decc0,Source/drain implant,Implant,IMP-01,
+c617025decc0,Anneal,Thermal,RTP-02,
+c617025decc0,Probe test,Test,T1 (simulated),
+0cf1bb2549bf,Coat and expose,Lithography,SCAN-02,
+0cf1bb2549bf,Poly etch,Etch,ETCH-03,B
+0cf1bb2549bf,Oxide CVD,Deposition,CVD-01,B
+0cf1bb2549bf,Oxide CMP,CMP,CMP-02,B
+0cf1bb2549bf,Post-CMP clean,Wet clean,WET-01,
+0cf1bb2549bf,Source/drain implant,Implant,IMP-01,
+0cf1bb2549bf,Anneal,Thermal,RTP-01,
+0cf1bb2549bf,Probe test,Test,T2 (simulated),
+b6511146966b,Coat and expose,Lithography,SCAN-01,
+b6511146966b,Poly etch,Etch,ETCH-02,B
+b6511146966b,Oxide CVD,Deposition,CVD-03,A
+b6511146966b,Oxide CMP,CMP,CMP-02,B
+b6511146966b,Post-CMP clean,Wet clean,WET-01,
+b6511146966b,Source/drain implant,Implant,IMP-02,
+b6511146966b,Anneal,Thermal,RTP-01,
+b6511146966b,Probe test,Test,T3 (simulated),
+c1d4fba7820c,Coat and expose,Lithography,SCAN-01,
+c1d4fba7820c,Poly etch,Etch,ETCH-01,A
+c1d4fba7820c,Oxide CVD,Deposition,CVD-02,B
+c1d4fba7820c,Oxide CMP,CMP,CMP-01,A
+c1d4fba7820c,Post-CMP clean,Wet clean,WET-02,
+c1d4fba7820c,Source/drain implant,Implant,IMP-01,
+c1d4fba7820c,Anneal,Thermal,RTP-02,
+c1d4fba7820c,Probe test,Test,T4 (simulated),
+82e4ae4cceb9,Coat and expose,Lithography,SCAN-01,
+82e4ae4cceb9,Poly etch,Etch,ETCH-03,A
+82e4ae4cceb9,Oxide CVD,Deposition,CVD-02,B
+82e4ae4cceb9,Oxide CMP,CMP,CMP-02,B
+82e4ae4cceb9,Post-CMP clean,Wet clean,WET-02,
+82e4ae4cceb9,Source/drain implant,Implant,IMP-01,
+82e4ae4cceb9,Anneal,Thermal,RTP-02,
+82e4ae4cceb9,Probe test,Test,T1 (simulated),
+f39ffc4e6364,Coat and expose,Lithography,SCAN-02,
+f39ffc4e6364,Poly etch,Etch,ETCH-02,A
+f39ffc4e6364,Oxide CVD,Deposition,CVD-02,A
+f39ffc4e6364,Oxide CMP,CMP,CMP-01,B
+f39ffc4e6364,Post-CMP clean,Wet clean,WET-01,
+f39ffc4e6364,Source/drain implant,Implant,IMP-02,
+f39ffc4e6364,Anneal,Thermal,RTP-01,
+f39ffc4e6364,Probe test,Test,T2 (simulated),
+eca2df956d82,Coat and expose,Lithography,SCAN-02,
+eca2df956d82,Poly etch,Etch,ETCH-02,B
+eca2df956d82,Oxide CVD,Deposition,CVD-01,B
+eca2df956d82,Oxide CMP,CMP,CMP-02,B
+eca2df956d82,Post-CMP clean,Wet clean,WET-01,
+eca2df956d82,Source/drain implant,Implant,IMP-01,
+eca2df956d82,Anneal,Thermal,RTP-01,
+eca2df956d82,Probe test,Test,T3 (simulated),
+65683658a49a,Coat and expose,Lithography,SCAN-02,
+65683658a49a,Poly etch,Etch,ETCH-02,B
+65683658a49a,Oxide CVD,Deposition,CVD-02,B
+65683658a49a,Oxide CMP,CMP,CMP-01,B
+65683658a49a,Post-CMP clean,Wet clean,WET-03,
+65683658a49a,Source/drain implant,Implant,IMP-02,
+65683658a49a,Anneal,Thermal,RTP-02,
+65683658a49a,Probe test,Test,T4 (simulated),
+ec83a4f0cf62,Coat and expose,Lithography,SCAN-02,
+ec83a4f0cf62,Poly etch,Etch,ETCH-02,B
+ec83a4f0cf62,Oxide CVD,Deposition,CVD-01,A
+ec83a4f0cf62,Oxide CMP,CMP,CMP-01,A
+ec83a4f0cf62,Post-CMP clean,Wet clean,WET-02,
+ec83a4f0cf62,Source/drain implant,Implant,IMP-02,
+ec83a4f0cf62,Anneal,Thermal,RTP-01,
+ec83a4f0cf62,Probe test,Test,T1 (simulated),
+daf0152fac88,Coat and expose,Lithography,SCAN-01,
+daf0152fac88,Poly etch,Etch,ETCH-02,B
+daf0152fac88,Oxide CVD,Deposition,CVD-02,A
+daf0152fac88,Oxide CMP,CMP,CMP-02,B
+daf0152fac88,Post-CMP clean,Wet clean,WET-01,
+daf0152fac88,Source/drain implant,Implant,IMP-02,
+daf0152fac88,Anneal,Thermal,RTP-01,
+daf0152fac88,Probe test,Test,T2 (simulated),
+7578ac27687f,Coat and expose,Lithography,SCAN-01,
+7578ac27687f,Poly etch,Etch,ETCH-01,B
+7578ac27687f,Oxide CVD,Deposition,CVD-01,A
+7578ac27687f,Oxide CMP,CMP,CMP-01,A
+7578ac27687f,Post-CMP clean,Wet clean,WET-03,
+7578ac27687f,Source/drain implant,Implant,IMP-02,
+7578ac27687f,Anneal,Thermal,RTP-02,
+7578ac27687f,Probe test,Test,T3 (simulated),
+50724224d32e,Coat and expose,Lithography,SCAN-03,
+50724224d32e,Poly etch,Etch,ETCH-03,A
+50724224d32e,Oxide CVD,Deposition,CVD-01,B
+50724224d32e,Oxide CMP,CMP,CMP-01,A
+50724224d32e,Post-CMP clean,Wet clean,WET-02,
+50724224d32e,Source/drain implant,Implant,IMP-02,
+50724224d32e,Anneal,Thermal,RTP-02,
+50724224d32e,Probe test,Test,T4 (simulated),
+d6d9d99ad019,Coat and expose,Lithography,SCAN-03,
+d6d9d99ad019,Poly etch,Etch,ETCH-01,A
+d6d9d99ad019,Oxide CVD,Deposition,CVD-01,B
+d6d9d99ad019,Oxide CMP,CMP,CMP-02,A
+d6d9d99ad019,Post-CMP clean,Wet clean,WET-02,
+d6d9d99ad019,Source/drain implant,Implant,IMP-02,
+d6d9d99ad019,Anneal,Thermal,RTP-02,
+d6d9d99ad019,Probe test,Test,T1 (simulated),
+750a2152ed19,Coat and expose,Lithography,SCAN-02,
+750a2152ed19,Poly etch,Etch,ETCH-03,B
+750a2152ed19,Oxide CVD,Deposition,CVD-01,A
+750a2152ed19,Oxide CMP,CMP,CMP-02,B
+750a2152ed19,Post-CMP clean,Wet clean,WET-01,
+750a2152ed19,Source/drain implant,Implant,IMP-01,
+750a2152ed19,Anneal,Thermal,RTP-02,
+750a2152ed19,Probe test,Test,T2 (simulated),
+326c227592e1,Coat and expose,Lithography,SCAN-02,
+326c227592e1,Poly etch,Etch,ETCH-03,A
+326c227592e1,Oxide CVD,Deposition,CVD-01,A
+326c227592e1,Oxide CMP,CMP,CMP-01,A
+326c227592e1,Post-CMP clean,Wet clean,WET-02,
+326c227592e1,Source/drain implant,Implant,IMP-02,
+326c227592e1,Anneal,Thermal,RTP-01,
+326c227592e1,Probe test,Test,T3 (simulated),
+79f40f45f7d3,Coat and expose,Lithography,SCAN-02,
+79f40f45f7d3,Poly etch,Etch,ETCH-02,B
+79f40f45f7d3,Oxide CVD,Deposition,CVD-02,A
+79f40f45f7d3,Oxide CMP,CMP,CMP-02,B
+79f40f45f7d3,Post-CMP clean,Wet clean,WET-03,
+79f40f45f7d3,Source/drain implant,Implant,IMP-02,
+79f40f45f7d3,Anneal,Thermal,RTP-01,
+79f40f45f7d3,Probe test,Test,T4 (simulated),
+bd58697c1c69,Coat and expose,Lithography,SCAN-03,
+bd58697c1c69,Poly etch,Etch,ETCH-02,B
+bd58697c1c69,Oxide CVD,Deposition,CVD-03,B
+bd58697c1c69,Oxide CMP,CMP,CMP-02,A
+bd58697c1c69,Post-CMP clean,Wet clean,WET-01,
+bd58697c1c69,Source/drain implant,Implant,IMP-02,
+bd58697c1c69,Anneal,Thermal,RTP-01,
+bd58697c1c69,Probe test,Test,T1 (simulated),
+faa61df3d5d4,Coat and expose,Lithography,SCAN-03,
+faa61df3d5d4,Poly etch,Etch,ETCH-01,B
+faa61df3d5d4,Oxide CVD,Deposition,CVD-03,B
+faa61df3d5d4,Oxide CMP,CMP,CMP-02,B
+faa61df3d5d4,Post-CMP clean,Wet clean,WET-01,
+faa61df3d5d4,Source/drain implant,Implant,IMP-02,
+faa61df3d5d4,Anneal,Thermal,RTP-02,
+faa61df3d5d4,Probe test,Test,T2 (simulated),
+167743dc4e37,Coat and expose,Lithography,SCAN-03,
+167743dc4e37,Poly etch,Etch,ETCH-01,A
+167743dc4e37,Oxide CVD,Deposition,CVD-03,A
+167743dc4e37,Oxide CMP,CMP,CMP-01,A
+167743dc4e37,Post-CMP clean,Wet clean,WET-01,
+167743dc4e37,Source/drain implant,Implant,IMP-01,
+167743dc4e37,Anneal,Thermal,RTP-02,
+167743dc4e37,Probe test,Test,T3 (simulated),
+1822d7d1b531,Coat and expose,Lithography,SCAN-01,
+1822d7d1b531,Poly etch,Etch,ETCH-02,B
+1822d7d1b531,Oxide CVD,Deposition,CVD-02,B
+1822d7d1b531,Oxide CMP,CMP,CMP-02,A
+1822d7d1b531,Post-CMP clean,Wet clean,WET-02,
+1822d7d1b531,Source/drain implant,Implant,IMP-01,
+1822d7d1b531,Anneal,Thermal,RTP-01,
+1822d7d1b531,Probe test,Test,T4 (simulated),
+539943744759,Coat and expose,Lithography,SCAN-03,
+539943744759,Poly etch,Etch,ETCH-03,B
+539943744759,Oxide CVD,Deposition,CVD-03,B
+539943744759,Oxide CMP,CMP,CMP-02,B
+539943744759,Post-CMP clean,Wet clean,WET-01,
+539943744759,Source/drain implant,Implant,IMP-02,
+539943744759,Anneal,Thermal,RTP-02,
+539943744759,Probe test,Test,T1 (simulated),
+2c30a4888993,Coat and expose,Lithography,SCAN-03,
+2c30a4888993,Poly etch,Etch,ETCH-02,B
+2c30a4888993,Oxide CVD,Deposition,CVD-03,B
+2c30a4888993,Oxide CMP,CMP,CMP-02,B
+2c30a4888993,Post-CMP clean,Wet clean,WET-02,
+2c30a4888993,Source/drain implant,Implant,IMP-02,
+2c30a4888993,Anneal,Thermal,RTP-01,
+2c30a4888993,Probe test,Test,T2 (simulated),
+da5a5f65603a,Coat and expose,Lithography,SCAN-01,
+da5a5f65603a,Poly etch,Etch,ETCH-03,A
+da5a5f65603a,Oxide CVD,Deposition,CVD-01,A
+da5a5f65603a,Oxide CMP,CMP,CMP-01,B
+da5a5f65603a,Post-CMP clean,Wet clean,WET-03,
+da5a5f65603a,Source/drain implant,Implant,IMP-01,
+da5a5f65603a,Anneal,Thermal,RTP-01,
+da5a5f65603a,Probe test,Test,T3 (simulated),
+00951f270862,Coat and expose,Lithography,SCAN-03,
+00951f270862,Poly etch,Etch,ETCH-02,B
+00951f270862,Oxide CVD,Deposition,CVD-01,A
+00951f270862,Oxide CMP,CMP,CMP-01,B
+00951f270862,Post-CMP clean,Wet clean,WET-03,
+00951f270862,Source/drain implant,Implant,IMP-01,
+00951f270862,Anneal,Thermal,RTP-02,
+00951f270862,Probe test,Test,T4 (simulated),
+e69e3bc471f6,Coat and expose,Lithography,SCAN-01,
+e69e3bc471f6,Poly etch,Etch,ETCH-02,B
+e69e3bc471f6,Oxide CVD,Deposition,CVD-01,B
+e69e3bc471f6,Oxide CMP,CMP,CMP-01,A
+e69e3bc471f6,Post-CMP clean,Wet clean,WET-03,
+e69e3bc471f6,Source/drain implant,Implant,IMP-01,
+e69e3bc471f6,Anneal,Thermal,RTP-02,
+e69e3bc471f6,Probe test,Test,T1 (simulated),
+c5270771df52,Coat and expose,Lithography,SCAN-02,
+c5270771df52,Poly etch,Etch,ETCH-03,B
+c5270771df52,Oxide CVD,Deposition,CVD-02,A
+c5270771df52,Oxide CMP,CMP,CMP-01,B
+c5270771df52,Post-CMP clean,Wet clean,WET-02,
+c5270771df52,Source/drain implant,Implant,IMP-01,
+c5270771df52,Anneal,Thermal,RTP-02,
+c5270771df52,Probe test,Test,T2 (simulated),
+05069ceb477d,Coat and expose,Lithography,SCAN-03,
+05069ceb477d,Poly etch,Etch,ETCH-02,A
+05069ceb477d,Oxide CVD,Deposition,CVD-03,B
+05069ceb477d,Oxide CMP,CMP,CMP-02,B
+05069ceb477d,Post-CMP clean,Wet clean,WET-02,
+05069ceb477d,Source/drain implant,Implant,IMP-02,
+05069ceb477d,Anneal,Thermal,RTP-01,
+05069ceb477d,Probe test,Test,T3 (simulated),
+1247e139ef32,Coat and expose,Lithography,SCAN-02,
+1247e139ef32,Poly etch,Etch,ETCH-02,B
+1247e139ef32,Oxide CVD,Deposition,CVD-02,A
+1247e139ef32,Oxide CMP,CMP,CMP-01,A
+1247e139ef32,Post-CMP clean,Wet clean,WET-03,
+1247e139ef32,Source/drain implant,Implant,IMP-01,
+1247e139ef32,Anneal,Thermal,RTP-02,
+1247e139ef32,Probe test,Test,T4 (simulated),
+5ae4e8c42d09,Coat and expose,Lithography,SCAN-02,
+5ae4e8c42d09,Poly etch,Etch,ETCH-02,B
+5ae4e8c42d09,Oxide CVD,Deposition,CVD-02,A
+5ae4e8c42d09,Oxide CMP,CMP,CMP-02,A
+5ae4e8c42d09,Post-CMP clean,Wet clean,WET-02,
+5ae4e8c42d09,Source/drain implant,Implant,IMP-01,
+5ae4e8c42d09,Anneal,Thermal,RTP-01,
+5ae4e8c42d09,Probe test,Test,T1 (simulated),
+7d424b8bb0e3,Coat and expose,Lithography,SCAN-03,
+7d424b8bb0e3,Poly etch,Etch,ETCH-03,B
+7d424b8bb0e3,Oxide CVD,Deposition,CVD-02,A
+7d424b8bb0e3,Oxide CMP,CMP,CMP-01,B
+7d424b8bb0e3,Post-CMP clean,Wet clean,WET-01,
+7d424b8bb0e3,Source/drain implant,Implant,IMP-01,
+7d424b8bb0e3,Anneal,Thermal,RTP-01,
+7d424b8bb0e3,Probe test,Test,T2 (simulated),
+5688dfc30598,Coat and expose,Lithography,SCAN-01,
+5688dfc30598,Poly etch,Etch,ETCH-01,A
+5688dfc30598,Oxide CVD,Deposition,CVD-01,A
+5688dfc30598,Oxide CMP,CMP,CMP-01,B
+5688dfc30598,Post-CMP clean,Wet clean,WET-02,
+5688dfc30598,Source/drain implant,Implant,IMP-02,
+5688dfc30598,Anneal,Thermal,RTP-01,
+5688dfc30598,Probe test,Test,T3 (simulated),
+fc8b4797e6d4,Coat and expose,Lithography,SCAN-02,
+fc8b4797e6d4,Poly etch,Etch,ETCH-03,B
+fc8b4797e6d4,Oxide CVD,Deposition,CVD-01,A
+fc8b4797e6d4,Oxide CMP,CMP,CMP-01,B
+fc8b4797e6d4,Post-CMP clean,Wet clean,WET-03,
+fc8b4797e6d4,Source/drain implant,Implant,IMP-01,
+fc8b4797e6d4,Anneal,Thermal,RTP-01,
+fc8b4797e6d4,Probe test,Test,T4 (simulated),
+62160553f2bb,Coat and expose,Lithography,SCAN-03,
+62160553f2bb,Poly etch,Etch,ETCH-01,B
+62160553f2bb,Oxide CVD,Deposition,CVD-01,B
+62160553f2bb,Oxide CMP,CMP,CMP-02,A
+62160553f2bb,Post-CMP clean,Wet clean,WET-03,
+62160553f2bb,Source/drain implant,Implant,IMP-01,
+62160553f2bb,Anneal,Thermal,RTP-02,
+62160553f2bb,Probe test,Test,T1 (simulated),
+6aff19888273,Coat and expose,Lithography,SCAN-01,
+6aff19888273,Poly etch,Etch,ETCH-02,B
+6aff19888273,Oxide CVD,Deposition,CVD-02,A
+6aff19888273,Oxide CMP,CMP,CMP-01,B
+6aff19888273,Post-CMP clean,Wet clean,WET-01,
+6aff19888273,Source/drain implant,Implant,IMP-01,
+6aff19888273,Anneal,Thermal,RTP-02,
+6aff19888273,Probe test,Test,T2 (simulated),
+4b8b9c005854,Coat and expose,Lithography,SCAN-01,
+4b8b9c005854,Poly etch,Etch,ETCH-03,A
+4b8b9c005854,Oxide CVD,Deposition,CVD-03,B
+4b8b9c005854,Oxide CMP,CMP,CMP-01,B
+4b8b9c005854,Post-CMP clean,Wet clean,WET-03,
+4b8b9c005854,Source/drain implant,Implant,IMP-02,
+4b8b9c005854,Anneal,Thermal,RTP-01,
+4b8b9c005854,Probe test,Test,T3 (simulated),
+2d58badfca8d,Coat and expose,Lithography,SCAN-02,
+2d58badfca8d,Poly etch,Etch,ETCH-02,A
+2d58badfca8d,Oxide CVD,Deposition,CVD-03,B
+2d58badfca8d,Oxide CMP,CMP,CMP-01,B
+2d58badfca8d,Post-CMP clean,Wet clean,WET-02,
+2d58badfca8d,Source/drain implant,Implant,IMP-02,
+2d58badfca8d,Anneal,Thermal,RTP-01,
+2d58badfca8d,Probe test,Test,T4 (simulated),
+ff0d8386a8a9,Coat and expose,Lithography,SCAN-02,
+ff0d8386a8a9,Poly etch,Etch,ETCH-01,A
+ff0d8386a8a9,Oxide CVD,Deposition,CVD-02,A
+ff0d8386a8a9,Oxide CMP,CMP,CMP-02,B
+ff0d8386a8a9,Post-CMP clean,Wet clean,WET-01,
+ff0d8386a8a9,Source/drain implant,Implant,IMP-02,
+ff0d8386a8a9,Anneal,Thermal,RTP-01,
+ff0d8386a8a9,Probe test,Test,T1 (simulated),
+d04fae6b509a,Coat and expose,Lithography,SCAN-03,
+d04fae6b509a,Poly etch,Etch,ETCH-01,A
+d04fae6b509a,Oxide CVD,Deposition,CVD-01,B
+d04fae6b509a,Oxide CMP,CMP,CMP-01,A
+d04fae6b509a,Post-CMP clean,Wet clean,WET-01,
+d04fae6b509a,Source/drain implant,Implant,IMP-02,
+d04fae6b509a,Anneal,Thermal,RTP-02,
+d04fae6b509a,Probe test,Test,T2 (simulated),
+2afed96872e0,Coat and expose,Lithography,SCAN-03,
+2afed96872e0,Poly etch,Etch,ETCH-02,B
+2afed96872e0,Oxide CVD,Deposition,CVD-02,B
+2afed96872e0,Oxide CMP,CMP,CMP-02,B
+2afed96872e0,Post-CMP clean,Wet clean,WET-03,
+2afed96872e0,Source/drain implant,Implant,IMP-02,
+2afed96872e0,Anneal,Thermal,RTP-02,
+2afed96872e0,Probe test,Test,T3 (simulated),
+4934f27ccec4,Coat and expose,Lithography,SCAN-01,
+4934f27ccec4,Poly etch,Etch,ETCH-01,A
+4934f27ccec4,Oxide CVD,Deposition,CVD-01,A
+4934f27ccec4,Oxide CMP,CMP,CMP-01,B
+4934f27ccec4,Post-CMP clean,Wet clean,WET-03,
+4934f27ccec4,Source/drain implant,Implant,IMP-02,
+4934f27ccec4,Anneal,Thermal,RTP-01,
+4934f27ccec4,Probe test,Test,T4 (simulated),
+9ece069b911d,Coat and expose,Lithography,SCAN-02,
+9ece069b911d,Poly etch,Etch,ETCH-01,B
+9ece069b911d,Oxide CVD,Deposition,CVD-01,B
+9ece069b911d,Oxide CMP,CMP,CMP-01,B
+9ece069b911d,Post-CMP clean,Wet clean,WET-03,
+9ece069b911d,Source/drain implant,Implant,IMP-01,
+9ece069b911d,Anneal,Thermal,RTP-02,
+9ece069b911d,Probe test,Test,T1 (simulated),
+d4e377327bcf,Coat and expose,Lithography,SCAN-02,
+d4e377327bcf,Poly etch,Etch,ETCH-02,A
+d4e377327bcf,Oxide CVD,Deposition,CVD-03,A
+d4e377327bcf,Oxide CMP,CMP,CMP-01,A
+d4e377327bcf,Post-CMP clean,Wet clean,WET-02,
+d4e377327bcf,Source/drain implant,Implant,IMP-01,
+d4e377327bcf,Anneal,Thermal,RTP-02,
+d4e377327bcf,Probe test,Test,T2 (simulated),
+99adf9f6dae0,Coat and expose,Lithography,SCAN-02,
+99adf9f6dae0,Poly etch,Etch,ETCH-02,B
+99adf9f6dae0,Oxide CVD,Deposition,CVD-01,A
+99adf9f6dae0,Oxide CMP,CMP,CMP-01,B
+99adf9f6dae0,Post-CMP clean,Wet clean,WET-03,
+99adf9f6dae0,Source/drain implant,Implant,IMP-01,
+99adf9f6dae0,Anneal,Thermal,RTP-02,
+99adf9f6dae0,Probe test,Test,T3 (simulated),
+20d4d127df79,Coat and expose,Lithography,SCAN-02,
+20d4d127df79,Poly etch,Etch,ETCH-01,A
+20d4d127df79,Oxide CVD,Deposition,CVD-02,B
+20d4d127df79,Oxide CMP,CMP,CMP-01,A
+20d4d127df79,Post-CMP clean,Wet clean,WET-02,
+20d4d127df79,Source/drain implant,Implant,IMP-02,
+20d4d127df79,Anneal,Thermal,RTP-02,
+20d4d127df79,Probe test,Test,T4 (simulated),
+92e56abcccb0,Coat and expose,Lithography,SCAN-01,
+92e56abcccb0,Poly etch,Etch,ETCH-03,B
+92e56abcccb0,Oxide CVD,Deposition,CVD-01,B
+92e56abcccb0,Oxide CMP,CMP,CMP-02,B
+92e56abcccb0,Post-CMP clean,Wet clean,WET-02,
+92e56abcccb0,Source/drain implant,Implant,IMP-02,
+92e56abcccb0,Anneal,Thermal,RTP-01,
+92e56abcccb0,Probe test,Test,T1 (simulated),
+f4c2d126e21b,Coat and expose,Lithography,SCAN-03,
+f4c2d126e21b,Poly etch,Etch,ETCH-03,B
+f4c2d126e21b,Oxide CVD,Deposition,CVD-02,A
+f4c2d126e21b,Oxide CMP,CMP,CMP-02,B
+f4c2d126e21b,Post-CMP clean,Wet clean,WET-03,
+f4c2d126e21b,Source/drain implant,Implant,IMP-02,
+f4c2d126e21b,Anneal,Thermal,RTP-02,
+f4c2d126e21b,Probe test,Test,T2 (simulated),
+99683d96dc54,Coat and expose,Lithography,SCAN-01,
+99683d96dc54,Poly etch,Etch,ETCH-01,B
+99683d96dc54,Oxide CVD,Deposition,CVD-01,A
+99683d96dc54,Oxide CMP,CMP,CMP-02,B
+99683d96dc54,Post-CMP clean,Wet clean,WET-02,
+99683d96dc54,Source/drain implant,Implant,IMP-01,
+99683d96dc54,Anneal,Thermal,RTP-01,
+99683d96dc54,Probe test,Test,T3 (simulated),
+22cba4886ca8,Coat and expose,Lithography,SCAN-02,
+22cba4886ca8,Poly etch,Etch,ETCH-03,A
+22cba4886ca8,Oxide CVD,Deposition,CVD-03,A
+22cba4886ca8,Oxide CMP,CMP,CMP-01,A
+22cba4886ca8,Post-CMP clean,Wet clean,WET-01,
+22cba4886ca8,Source/drain implant,Implant,IMP-02,
+22cba4886ca8,Anneal,Thermal,RTP-02,
+22cba4886ca8,Probe test,Test,T4 (simulated),
+e09dd98261fd,Coat and expose,Lithography,SCAN-01,
+e09dd98261fd,Poly etch,Etch,ETCH-02,A
+e09dd98261fd,Oxide CVD,Deposition,CVD-02,A
+e09dd98261fd,Oxide CMP,CMP,CMP-02,A
+e09dd98261fd,Post-CMP clean,Wet clean,WET-02,
+e09dd98261fd,Source/drain implant,Implant,IMP-02,
+e09dd98261fd,Anneal,Thermal,RTP-02,
+e09dd98261fd,Probe test,Test,T1 (simulated),
+ba6f94b8f7fc,Coat and expose,Lithography,SCAN-03,
+ba6f94b8f7fc,Poly etch,Etch,ETCH-01,A
+ba6f94b8f7fc,Oxide CVD,Deposition,CVD-01,B
+ba6f94b8f7fc,Oxide CMP,CMP,CMP-02,A
+ba6f94b8f7fc,Post-CMP clean,Wet clean,WET-01,
+ba6f94b8f7fc,Source/drain implant,Implant,IMP-02,
+ba6f94b8f7fc,Anneal,Thermal,RTP-02,
+ba6f94b8f7fc,Probe test,Test,T2 (simulated),
+201203f8e74e,Coat and expose,Lithography,SCAN-02,
+201203f8e74e,Poly etch,Etch,ETCH-03,B
+201203f8e74e,Oxide CVD,Deposition,CVD-02,A
+201203f8e74e,Oxide CMP,CMP,CMP-02,B
+201203f8e74e,Post-CMP clean,Wet clean,WET-02,
+201203f8e74e,Source/drain implant,Implant,IMP-02,
+201203f8e74e,Anneal,Thermal,RTP-01,
+201203f8e74e,Probe test,Test,T3 (simulated),
+271d155db309,Coat and expose,Lithography,SCAN-03,
+271d155db309,Poly etch,Etch,ETCH-01,B
+271d155db309,Oxide CVD,Deposition,CVD-02,B
+271d155db309,Oxide CMP,CMP,CMP-02,B
+271d155db309,Post-CMP clean,Wet clean,WET-02,
+271d155db309,Source/drain implant,Implant,IMP-02,
+271d155db309,Anneal,Thermal,RTP-02,
+271d155db309,Probe test,Test,T4 (simulated),
+48be268d9a5b,Coat and expose,Lithography,SCAN-03,
+48be268d9a5b,Poly etch,Etch,ETCH-02,B
+48be268d9a5b,Oxide CVD,Deposition,CVD-03,B
+48be268d9a5b,Oxide CMP,CMP,CMP-01,A
+48be268d9a5b,Post-CMP clean,Wet clean,WET-03,
+48be268d9a5b,Source/drain implant,Implant,IMP-02,
+48be268d9a5b,Anneal,Thermal,RTP-01,
+48be268d9a5b,Probe test,Test,T1 (simulated),
+3de426ddad8e,Coat and expose,Lithography,SCAN-03,
+3de426ddad8e,Poly etch,Etch,ETCH-02,A
+3de426ddad8e,Oxide CVD,Deposition,CVD-03,A
+3de426ddad8e,Oxide CMP,CMP,CMP-02,B
+3de426ddad8e,Post-CMP clean,Wet clean,WET-02,
+3de426ddad8e,Source/drain implant,Implant,IMP-02,
+3de426ddad8e,Anneal,Thermal,RTP-02,
+3de426ddad8e,Probe test,Test,T2 (simulated),
+9a1245687a18,Coat and expose,Lithography,SCAN-03,
+9a1245687a18,Poly etch,Etch,ETCH-03,A
+9a1245687a18,Oxide CVD,Deposition,CVD-03,A
+9a1245687a18,Oxide CMP,CMP,CMP-01,A
+9a1245687a18,Post-CMP clean,Wet clean,WET-02,
+9a1245687a18,Source/drain implant,Implant,IMP-01,
+9a1245687a18,Anneal,Thermal,RTP-01,
+9a1245687a18,Probe test,Test,T3 (simulated),
+d57eb2bce7d6,Coat and expose,Lithography,SCAN-01,
+d57eb2bce7d6,Poly etch,Etch,ETCH-03,A
+d57eb2bce7d6,Oxide CVD,Deposition,CVD-03,A
+d57eb2bce7d6,Oxide CMP,CMP,CMP-01,B
+d57eb2bce7d6,Post-CMP clean,Wet clean,WET-03,
+d57eb2bce7d6,Source/drain implant,Implant,IMP-02,
+d57eb2bce7d6,Anneal,Thermal,RTP-02,
+d57eb2bce7d6,Probe test,Test,T4 (simulated),
+e6207a39196d,Coat and expose,Lithography,SCAN-01,
+e6207a39196d,Poly etch,Etch,ETCH-02,B
+e6207a39196d,Oxide CVD,Deposition,CVD-01,B
+e6207a39196d,Oxide CMP,CMP,CMP-02,A
+e6207a39196d,Post-CMP clean,Wet clean,WET-01,
+e6207a39196d,Source/drain implant,Implant,IMP-01,
+e6207a39196d,Anneal,Thermal,RTP-01,
+e6207a39196d,Probe test,Test,T1 (simulated),
+4f4394477017,Coat and expose,Lithography,SCAN-03,
+4f4394477017,Poly etch,Etch,ETCH-02,B
+4f4394477017,Oxide CVD,Deposition,CVD-02,A
+4f4394477017,Oxide CMP,CMP,CMP-01,B
+4f4394477017,Post-CMP clean,Wet clean,WET-02,
+4f4394477017,Source/drain implant,Implant,IMP-01,
+4f4394477017,Anneal,Thermal,RTP-01,
+4f4394477017,Probe test,Test,T2 (simulated),
+248beaba34af,Coat and expose,Lithography,SCAN-03,
+248beaba34af,Poly etch,Etch,ETCH-03,B
+248beaba34af,Oxide CVD,Deposition,CVD-02,B
+248beaba34af,Oxide CMP,CMP,CMP-01,A
+248beaba34af,Post-CMP clean,Wet clean,WET-02,
+248beaba34af,Source/drain implant,Implant,IMP-02,
+248beaba34af,Anneal,Thermal,RTP-02,
+248beaba34af,Probe test,Test,T3 (simulated),
+ce23eca19e11,Coat and expose,Lithography,SCAN-02,
+ce23eca19e11,Poly etch,Etch,ETCH-01,A
+ce23eca19e11,Oxide CVD,Deposition,CVD-02,B
+ce23eca19e11,Oxide CMP,CMP,CMP-01,A
+ce23eca19e11,Post-CMP clean,Wet clean,WET-03,
+ce23eca19e11,Source/drain implant,Implant,IMP-02,
+ce23eca19e11,Anneal,Thermal,RTP-02,
+ce23eca19e11,Probe test,Test,T4 (simulated),
+4a3dd4c31b37,Coat and expose,Lithography,SCAN-02,
+4a3dd4c31b37,Poly etch,Etch,ETCH-02,A
+4a3dd4c31b37,Oxide CVD,Deposition,CVD-03,A
+4a3dd4c31b37,Oxide CMP,CMP,CMP-02,B
+4a3dd4c31b37,Post-CMP clean,Wet clean,WET-02,
+4a3dd4c31b37,Source/drain implant,Implant,IMP-01,
+4a3dd4c31b37,Anneal,Thermal,RTP-02,
+4a3dd4c31b37,Probe test,Test,T1 (simulated),
+9387f06c989b,Coat and expose,Lithography,SCAN-02,
+9387f06c989b,Poly etch,Etch,ETCH-03,A
+9387f06c989b,Oxide CVD,Deposition,CVD-03,B
+9387f06c989b,Oxide CMP,CMP,CMP-02,A
+9387f06c989b,Post-CMP clean,Wet clean,WET-03,
+9387f06c989b,Source/drain implant,Implant,IMP-02,
+9387f06c989b,Anneal,Thermal,RTP-02,
+9387f06c989b,Probe test,Test,T2 (simulated),
+1e4c3f6e288a,Coat and expose,Lithography,SCAN-02,
+1e4c3f6e288a,Poly etch,Etch,ETCH-02,B
+1e4c3f6e288a,Oxide CVD,Deposition,CVD-01,A
+1e4c3f6e288a,Oxide CMP,CMP,CMP-01,B
+1e4c3f6e288a,Post-CMP clean,Wet clean,WET-02,
+1e4c3f6e288a,Source/drain implant,Implant,IMP-01,
+1e4c3f6e288a,Anneal,Thermal,RTP-01,
+1e4c3f6e288a,Probe test,Test,T3 (simulated),
+e6db4446b665,Coat and expose,Lithography,SCAN-01,
+e6db4446b665,Poly etch,Etch,ETCH-01,A
+e6db4446b665,Oxide CVD,Deposition,CVD-01,A
+e6db4446b665,Oxide CMP,CMP,CMP-01,A
+e6db4446b665,Post-CMP clean,Wet clean,WET-03,
+e6db4446b665,Source/drain implant,Implant,IMP-01,
+e6db4446b665,Anneal,Thermal,RTP-01,
+e6db4446b665,Probe test,Test,T4 (simulated),
+ba234e7815c5,Coat and expose,Lithography,SCAN-02,
+ba234e7815c5,Poly etch,Etch,ETCH-03,B
+ba234e7815c5,Oxide CVD,Deposition,CVD-03,B
+ba234e7815c5,Oxide CMP,CMP,CMP-02,A
+ba234e7815c5,Post-CMP clean,Wet clean,WET-01,
+ba234e7815c5,Source/drain implant,Implant,IMP-02,
+ba234e7815c5,Anneal,Thermal,RTP-02,
+ba234e7815c5,Probe test,Test,T1 (simulated),
+0eb65c4a2341,Coat and expose,Lithography,SCAN-02,
+0eb65c4a2341,Poly etch,Etch,ETCH-03,A
+0eb65c4a2341,Oxide CVD,Deposition,CVD-02,B
+0eb65c4a2341,Oxide CMP,CMP,CMP-02,A
+0eb65c4a2341,Post-CMP clean,Wet clean,WET-01,
+0eb65c4a2341,Source/drain implant,Implant,IMP-02,
+0eb65c4a2341,Anneal,Thermal,RTP-01,
+0eb65c4a2341,Probe test,Test,T2 (simulated),
+e53d9b436a3a,Coat and expose,Lithography,SCAN-01,
+e53d9b436a3a,Poly etch,Etch,ETCH-01,B
+e53d9b436a3a,Oxide CVD,Deposition,CVD-02,A
+e53d9b436a3a,Oxide CMP,CMP,CMP-01,A
+e53d9b436a3a,Post-CMP clean,Wet clean,WET-02,
+e53d9b436a3a,Source/drain implant,Implant,IMP-01,
+e53d9b436a3a,Anneal,Thermal,RTP-02,
+e53d9b436a3a,Probe test,Test,T3 (simulated),
+a4bf8134be2a,Coat and expose,Lithography,SCAN-01,
+a4bf8134be2a,Poly etch,Etch,ETCH-03,A
+a4bf8134be2a,Oxide CVD,Deposition,CVD-02,B
+a4bf8134be2a,Oxide CMP,CMP,CMP-01,B
+a4bf8134be2a,Post-CMP clean,Wet clean,WET-01,
+a4bf8134be2a,Source/drain implant,Implant,IMP-02,
+a4bf8134be2a,Anneal,Thermal,RTP-02,
+a4bf8134be2a,Probe test,Test,T4 (simulated),
+c92ca8845c8a,Coat and expose,Lithography,SCAN-01,
+c92ca8845c8a,Poly etch,Etch,ETCH-02,A
+c92ca8845c8a,Oxide CVD,Deposition,CVD-02,B
+c92ca8845c8a,Oxide CMP,CMP,CMP-02,A
+c92ca8845c8a,Post-CMP clean,Wet clean,WET-02,
+c92ca8845c8a,Source/drain implant,Implant,IMP-01,
+c92ca8845c8a,Anneal,Thermal,RTP-01,
+c92ca8845c8a,Probe test,Test,T1 (simulated),
+f4a30ebed0fb,Coat and expose,Lithography,SCAN-02,
+f4a30ebed0fb,Poly etch,Etch,ETCH-02,A
+f4a30ebed0fb,Oxide CVD,Deposition,CVD-02,A
+f4a30ebed0fb,Oxide CMP,CMP,CMP-01,B
+f4a30ebed0fb,Post-CMP clean,Wet clean,WET-01,
+f4a30ebed0fb,Source/drain implant,Implant,IMP-01,
+f4a30ebed0fb,Anneal,Thermal,RTP-01,
+f4a30ebed0fb,Probe test,Test,T2 (simulated),
+4243edae8e14,Coat and expose,Lithography,SCAN-02,
+4243edae8e14,Poly etch,Etch,ETCH-03,A
+4243edae8e14,Oxide CVD,Deposition,CVD-02,A
+4243edae8e14,Oxide CMP,CMP,CMP-01,A
+4243edae8e14,Post-CMP clean,Wet clean,WET-02,
+4243edae8e14,Source/drain implant,Implant,IMP-02,
+4243edae8e14,Anneal,Thermal,RTP-02,
+4243edae8e14,Probe test,Test,T3 (simulated),
+0d9d819377ee,Coat and expose,Lithography,SCAN-03,
+0d9d819377ee,Poly etch,Etch,ETCH-02,B
+0d9d819377ee,Oxide CVD,Deposition,CVD-03,A
+0d9d819377ee,Oxide CMP,CMP,CMP-01,A
+0d9d819377ee,Post-CMP clean,Wet clean,WET-01,
+0d9d819377ee,Source/drain implant,Implant,IMP-02,
+0d9d819377ee,Anneal,Thermal,RTP-02,
+0d9d819377ee,Probe test,Test,T4 (simulated),
+db502588e56c,Coat and expose,Lithography,SCAN-03,
+db502588e56c,Poly etch,Etch,ETCH-03,B
+db502588e56c,Oxide CVD,Deposition,CVD-01,B
+db502588e56c,Oxide CMP,CMP,CMP-02,B
+db502588e56c,Post-CMP clean,Wet clean,WET-01,
+db502588e56c,Source/drain implant,Implant,IMP-02,
+db502588e56c,Anneal,Thermal,RTP-02,
+db502588e56c,Probe test,Test,T1 (simulated),
+06e2937ce56e,Coat and expose,Lithography,SCAN-03,
+06e2937ce56e,Poly etch,Etch,ETCH-02,B
+06e2937ce56e,Oxide CVD,Deposition,CVD-02,B
+06e2937ce56e,Oxide CMP,CMP,CMP-01,A
+06e2937ce56e,Post-CMP clean,Wet clean,WET-03,
+06e2937ce56e,Source/drain implant,Implant,IMP-02,
+06e2937ce56e,Anneal,Thermal,RTP-01,
+06e2937ce56e,Probe test,Test,T2 (simulated),
+325549fe1cad,Coat and expose,Lithography,SCAN-03,
+325549fe1cad,Poly etch,Etch,ETCH-02,A
+325549fe1cad,Oxide CVD,Deposition,CVD-03,B
+325549fe1cad,Oxide CMP,CMP,CMP-01,B
+325549fe1cad,Post-CMP clean,Wet clean,WET-03,
+325549fe1cad,Source/drain implant,Implant,IMP-01,
+325549fe1cad,Anneal,Thermal,RTP-02,
+325549fe1cad,Probe test,Test,T3 (simulated),
+46cedb34ad57,Coat and expose,Lithography,SCAN-02,
+46cedb34ad57,Poly etch,Etch,ETCH-02,A
+46cedb34ad57,Oxide CVD,Deposition,CVD-03,A
+46cedb34ad57,Oxide CMP,CMP,CMP-01,A
+46cedb34ad57,Post-CMP clean,Wet clean,WET-03,
+46cedb34ad57,Source/drain implant,Implant,IMP-02,
+46cedb34ad57,Anneal,Thermal,RTP-02,
+46cedb34ad57,Probe test,Test,T4 (simulated),
+fb4dc3a33d15,Coat and expose,Lithography,SCAN-01,
+fb4dc3a33d15,Poly etch,Etch,ETCH-03,A
+fb4dc3a33d15,Oxide CVD,Deposition,CVD-02,B
+fb4dc3a33d15,Oxide CMP,CMP,CMP-02,B
+fb4dc3a33d15,Post-CMP clean,Wet clean,WET-03,
+fb4dc3a33d15,Source/drain implant,Implant,IMP-01,
+fb4dc3a33d15,Anneal,Thermal,RTP-01,
+fb4dc3a33d15,Probe test,Test,T1 (simulated),
+a9ddc3192782,Coat and expose,Lithography,SCAN-02,
+a9ddc3192782,Poly etch,Etch,ETCH-02,A
+a9ddc3192782,Oxide CVD,Deposition,CVD-03,A
+a9ddc3192782,Oxide CMP,CMP,CMP-01,B
+a9ddc3192782,Post-CMP clean,Wet clean,WET-03,
+a9ddc3192782,Source/drain implant,Implant,IMP-01,
+a9ddc3192782,Anneal,Thermal,RTP-02,
+a9ddc3192782,Probe test,Test,T2 (simulated),
+fad141b787c8,Coat and expose,Lithography,SCAN-01,
+fad141b787c8,Poly etch,Etch,ETCH-01,B
+fad141b787c8,Oxide CVD,Deposition,CVD-02,B
+fad141b787c8,Oxide CMP,CMP,CMP-02,B
+fad141b787c8,Post-CMP clean,Wet clean,WET-02,
+fad141b787c8,Source/drain implant,Implant,IMP-02,
+fad141b787c8,Anneal,Thermal,RTP-01,
+fad141b787c8,Probe test,Test,T3 (simulated),
+4114f3204184,Coat and expose,Lithography,SCAN-01,
+4114f3204184,Poly etch,Etch,ETCH-03,B
+4114f3204184,Oxide CVD,Deposition,CVD-03,B
+4114f3204184,Oxide CMP,CMP,CMP-02,B
+4114f3204184,Post-CMP clean,Wet clean,WET-02,
+4114f3204184,Source/drain implant,Implant,IMP-02,
+4114f3204184,Anneal,Thermal,RTP-01,
+4114f3204184,Probe test,Test,T4 (simulated),
+8105ca999c0c,Coat and expose,Lithography,SCAN-01,
+8105ca999c0c,Poly etch,Etch,ETCH-03,A
+8105ca999c0c,Oxide CVD,Deposition,CVD-03,B
+8105ca999c0c,Oxide CMP,CMP,CMP-02,B
+8105ca999c0c,Post-CMP clean,Wet clean,WET-01,
+8105ca999c0c,Source/drain implant,Implant,IMP-01,
+8105ca999c0c,Anneal,Thermal,RTP-01,
+8105ca999c0c,Probe test,Test,T1 (simulated),
+8ca5e0ff90e9,Coat and expose,Lithography,SCAN-01,
+8ca5e0ff90e9,Poly etch,Etch,ETCH-01,B
+8ca5e0ff90e9,Oxide CVD,Deposition,CVD-03,B
+8ca5e0ff90e9,Oxide CMP,CMP,CMP-01,A
+8ca5e0ff90e9,Post-CMP clean,Wet clean,WET-01,
+8ca5e0ff90e9,Source/drain implant,Implant,IMP-01,
+8ca5e0ff90e9,Anneal,Thermal,RTP-01,
+8ca5e0ff90e9,Probe test,Test,T2 (simulated),
+4131055185ae,Coat and expose,Lithography,SCAN-03,
+4131055185ae,Poly etch,Etch,ETCH-01,A
+4131055185ae,Oxide CVD,Deposition,CVD-02,B
+4131055185ae,Oxide CMP,CMP,CMP-02,B
+4131055185ae,Post-CMP clean,Wet clean,WET-03,
+4131055185ae,Source/drain implant,Implant,IMP-01,
+4131055185ae,Anneal,Thermal,RTP-01,
+4131055185ae,Probe test,Test,T3 (simulated),
+dac4961d8de4,Coat and expose,Lithography,SCAN-03,
+dac4961d8de4,Poly etch,Etch,ETCH-02,A
+dac4961d8de4,Oxide CVD,Deposition,CVD-01,A
+dac4961d8de4,Oxide CMP,CMP,CMP-01,B
+dac4961d8de4,Post-CMP clean,Wet clean,WET-01,
+dac4961d8de4,Source/drain implant,Implant,IMP-02,
+dac4961d8de4,Anneal,Thermal,RTP-01,
+dac4961d8de4,Probe test,Test,T4 (simulated),
+5a70e675de8e,Coat and expose,Lithography,SCAN-01,
+5a70e675de8e,Poly etch,Etch,ETCH-01,B
+5a70e675de8e,Oxide CVD,Deposition,CVD-03,A
+5a70e675de8e,Oxide CMP,CMP,CMP-02,B
+5a70e675de8e,Post-CMP clean,Wet clean,WET-01,
+5a70e675de8e,Source/drain implant,Implant,IMP-01,
+5a70e675de8e,Anneal,Thermal,RTP-02,
+5a70e675de8e,Probe test,Test,T1 (simulated),
+d71d838e0785,Coat and expose,Lithography,SCAN-03,
+d71d838e0785,Poly etch,Etch,ETCH-01,B
+d71d838e0785,Oxide CVD,Deposition,CVD-01,A
+d71d838e0785,Oxide CMP,CMP,CMP-01,B
+d71d838e0785,Post-CMP clean,Wet clean,WET-02,
+d71d838e0785,Source/drain implant,Implant,IMP-02,
+d71d838e0785,Anneal,Thermal,RTP-02,
+d71d838e0785,Probe test,Test,T2 (simulated),
+dc09633f822e,Coat and expose,Lithography,SCAN-03,
+dc09633f822e,Poly etch,Etch,ETCH-02,B
+dc09633f822e,Oxide CVD,Deposition,CVD-01,A
+dc09633f822e,Oxide CMP,CMP,CMP-02,B
+dc09633f822e,Post-CMP clean,Wet clean,WET-02,
+dc09633f822e,Source/drain implant,Implant,IMP-01,
+dc09633f822e,Anneal,Thermal,RTP-02,
+dc09633f822e,Probe test,Test,T3 (simulated),
+875d2aa5de54,Coat and expose,Lithography,SCAN-03,
+875d2aa5de54,Poly etch,Etch,ETCH-01,B
+875d2aa5de54,Oxide CVD,Deposition,CVD-01,B
+875d2aa5de54,Oxide CMP,CMP,CMP-01,B
+875d2aa5de54,Post-CMP clean,Wet clean,WET-03,
+875d2aa5de54,Source/drain implant,Implant,IMP-01,
+875d2aa5de54,Anneal,Thermal,RTP-01,
+875d2aa5de54,Probe test,Test,T4 (simulated),
+345add36b750,Coat and expose,Lithography,SCAN-01,
+345add36b750,Poly etch,Etch,ETCH-01,A
+345add36b750,Oxide CVD,Deposition,CVD-03,A
+345add36b750,Oxide CMP,CMP,CMP-02,B
+345add36b750,Post-CMP clean,Wet clean,WET-03,
+345add36b750,Source/drain implant,Implant,IMP-02,
+345add36b750,Anneal,Thermal,RTP-01,
+345add36b750,Probe test,Test,T1 (simulated),
+11b81a062dff,Coat and expose,Lithography,SCAN-01,
+11b81a062dff,Poly etch,Etch,ETCH-02,A
+11b81a062dff,Oxide CVD,Deposition,CVD-01,B
+11b81a062dff,Oxide CMP,CMP,CMP-02,B
+11b81a062dff,Post-CMP clean,Wet clean,WET-01,
+11b81a062dff,Source/drain implant,Implant,IMP-01,
+11b81a062dff,Anneal,Thermal,RTP-02,
+11b81a062dff,Probe test,Test,T2 (simulated),
+8329823df7bf,Coat and expose,Lithography,SCAN-03,
+8329823df7bf,Poly etch,Etch,ETCH-03,B
+8329823df7bf,Oxide CVD,Deposition,CVD-02,A
+8329823df7bf,Oxide CMP,CMP,CMP-01,A
+8329823df7bf,Post-CMP clean,Wet clean,WET-02,
+8329823df7bf,Source/drain implant,Implant,IMP-02,
+8329823df7bf,Anneal,Thermal,RTP-02,
+8329823df7bf,Probe test,Test,T3 (simulated),
+b1560f272118,Coat and expose,Lithography,SCAN-01,
+b1560f272118,Poly etch,Etch,ETCH-01,B
+b1560f272118,Oxide CVD,Deposition,CVD-01,A
+b1560f272118,Oxide CMP,CMP,CMP-01,A
+b1560f272118,Post-CMP clean,Wet clean,WET-01,
+b1560f272118,Source/drain implant,Implant,IMP-02,
+b1560f272118,Anneal,Thermal,RTP-02,
+b1560f272118,Probe test,Test,T4 (simulated),
+644d69db40bf,Coat and expose,Lithography,SCAN-03,
+644d69db40bf,Poly etch,Etch,ETCH-02,B
+644d69db40bf,Oxide CVD,Deposition,CVD-03,B
+644d69db40bf,Oxide CMP,CMP,CMP-01,B
+644d69db40bf,Post-CMP clean,Wet clean,WET-03,
+644d69db40bf,Source/drain implant,Implant,IMP-02,
+644d69db40bf,Anneal,Thermal,RTP-01,
+644d69db40bf,Probe test,Test,T1 (simulated),
+a91ff4918205,Coat and expose,Lithography,SCAN-01,
+a91ff4918205,Poly etch,Etch,ETCH-01,A
+a91ff4918205,Oxide CVD,Deposition,CVD-02,B
+a91ff4918205,Oxide CMP,CMP,CMP-02,B
+a91ff4918205,Post-CMP clean,Wet clean,WET-02,
+a91ff4918205,Source/drain implant,Implant,IMP-02,
+a91ff4918205,Anneal,Thermal,RTP-01,
+a91ff4918205,Probe test,Test,T2 (simulated),
+5d6fe5cf367a,Coat and expose,Lithography,SCAN-02,
+5d6fe5cf367a,Poly etch,Etch,ETCH-01,A
+5d6fe5cf367a,Oxide CVD,Deposition,CVD-03,A
+5d6fe5cf367a,Oxide CMP,CMP,CMP-01,A
+5d6fe5cf367a,Post-CMP clean,Wet clean,WET-02,
+5d6fe5cf367a,Source/drain implant,Implant,IMP-01,
+5d6fe5cf367a,Anneal,Thermal,RTP-02,
+5d6fe5cf367a,Probe test,Test,T3 (simulated),
+7f4bcbc2b269,Coat and expose,Lithography,SCAN-03,
+7f4bcbc2b269,Poly etch,Etch,ETCH-03,A
+7f4bcbc2b269,Oxide CVD,Deposition,CVD-02,A
+7f4bcbc2b269,Oxide CMP,CMP,CMP-01,B
+7f4bcbc2b269,Post-CMP clean,Wet clean,WET-02,
+7f4bcbc2b269,Source/drain implant,Implant,IMP-02,
+7f4bcbc2b269,Anneal,Thermal,RTP-01,
+7f4bcbc2b269,Probe test,Test,T4 (simulated),
+62a712b4e312,Coat and expose,Lithography,SCAN-02,
+62a712b4e312,Poly etch,Etch,ETCH-03,A
+62a712b4e312,Oxide CVD,Deposition,CVD-02,B
+62a712b4e312,Oxide CMP,CMP,CMP-01,B
+62a712b4e312,Post-CMP clean,Wet clean,WET-03,
+62a712b4e312,Source/drain implant,Implant,IMP-02,
+62a712b4e312,Anneal,Thermal,RTP-01,
+62a712b4e312,Probe test,Test,T1 (simulated),
+d9603de5baf6,Coat and expose,Lithography,SCAN-03,
+d9603de5baf6,Poly etch,Etch,ETCH-01,A
+d9603de5baf6,Oxide CVD,Deposition,CVD-03,A
+d9603de5baf6,Oxide CMP,CMP,CMP-02,B
+d9603de5baf6,Post-CMP clean,Wet clean,WET-03,
+d9603de5baf6,Source/drain implant,Implant,IMP-02,
+d9603de5baf6,Anneal,Thermal,RTP-01,
+d9603de5baf6,Probe test,Test,T2 (simulated),
+9362f405a883,Coat and expose,Lithography,SCAN-02,
+9362f405a883,Poly etch,Etch,ETCH-03,A
+9362f405a883,Oxide CVD,Deposition,CVD-02,B
+9362f405a883,Oxide CMP,CMP,CMP-02,A
+9362f405a883,Post-CMP clean,Wet clean,WET-02,
+9362f405a883,Source/drain implant,Implant,IMP-02,
+9362f405a883,Anneal,Thermal,RTP-02,
+9362f405a883,Probe test,Test,T3 (simulated),
+dad80adb87f3,Coat and expose,Lithography,SCAN-03,
+dad80adb87f3,Poly etch,Etch,ETCH-03,A
+dad80adb87f3,Oxide CVD,Deposition,CVD-02,B
+dad80adb87f3,Oxide CMP,CMP,CMP-02,A
+dad80adb87f3,Post-CMP clean,Wet clean,WET-01,
+dad80adb87f3,Source/drain implant,Implant,IMP-02,
+dad80adb87f3,Anneal,Thermal,RTP-01,
+dad80adb87f3,Probe test,Test,T4 (simulated),
+c4e73cd4f253,Coat and expose,Lithography,SCAN-01,
+c4e73cd4f253,Poly etch,Etch,ETCH-01,A
+c4e73cd4f253,Oxide CVD,Deposition,CVD-02,B
+c4e73cd4f253,Oxide CMP,CMP,CMP-01,A
+c4e73cd4f253,Post-CMP clean,Wet clean,WET-02,
+c4e73cd4f253,Source/drain implant,Implant,IMP-01,
+c4e73cd4f253,Anneal,Thermal,RTP-01,
+c4e73cd4f253,Probe test,Test,T1 (simulated),
+8e4375644eb6,Coat and expose,Lithography,SCAN-03,
+8e4375644eb6,Poly etch,Etch,ETCH-03,B
+8e4375644eb6,Oxide CVD,Deposition,CVD-03,B
+8e4375644eb6,Oxide CMP,CMP,CMP-02,B
+8e4375644eb6,Post-CMP clean,Wet clean,WET-01,
+8e4375644eb6,Source/drain implant,Implant,IMP-02,
+8e4375644eb6,Anneal,Thermal,RTP-01,
+8e4375644eb6,Probe test,Test,T2 (simulated),
+a076f5abe403,Coat and expose,Lithography,SCAN-03,
+a076f5abe403,Poly etch,Etch,ETCH-02,B
+a076f5abe403,Oxide CVD,Deposition,CVD-01,A
+a076f5abe403,Oxide CMP,CMP,CMP-01,A
+a076f5abe403,Post-CMP clean,Wet clean,WET-01,
+a076f5abe403,Source/drain implant,Implant,IMP-01,
+a076f5abe403,Anneal,Thermal,RTP-02,
+a076f5abe403,Probe test,Test,T3 (simulated),
+9c3bfd653c41,Coat and expose,Lithography,SCAN-02,
+9c3bfd653c41,Poly etch,Etch,ETCH-03,A
+9c3bfd653c41,Oxide CVD,Deposition,CVD-01,B
+9c3bfd653c41,Oxide CMP,CMP,CMP-01,A
+9c3bfd653c41,Post-CMP clean,Wet clean,WET-01,
+9c3bfd653c41,Source/drain implant,Implant,IMP-02,
+9c3bfd653c41,Anneal,Thermal,RTP-01,
+9c3bfd653c41,Probe test,Test,T4 (simulated),
+603a327ceecd,Coat and expose,Lithography,SCAN-01,
+603a327ceecd,Poly etch,Etch,ETCH-01,A
+603a327ceecd,Oxide CVD,Deposition,CVD-02,A
+603a327ceecd,Oxide CMP,CMP,CMP-01,A
+603a327ceecd,Post-CMP clean,Wet clean,WET-02,
+603a327ceecd,Source/drain implant,Implant,IMP-01,
+603a327ceecd,Anneal,Thermal,RTP-01,
+603a327ceecd,Probe test,Test,T1 (simulated),
+0600e8f38baf,Coat and expose,Lithography,SCAN-03,
+0600e8f38baf,Poly etch,Etch,ETCH-01,A
+0600e8f38baf,Oxide CVD,Deposition,CVD-01,B
+0600e8f38baf,Oxide CMP,CMP,CMP-01,A
+0600e8f38baf,Post-CMP clean,Wet clean,WET-03,
+0600e8f38baf,Source/drain implant,Implant,IMP-02,
+0600e8f38baf,Anneal,Thermal,RTP-02,
+0600e8f38baf,Probe test,Test,T2 (simulated),
+b5f63d206216,Coat and expose,Lithography,SCAN-02,
+b5f63d206216,Poly etch,Etch,ETCH-02,A
+b5f63d206216,Oxide CVD,Deposition,CVD-03,A
+b5f63d206216,Oxide CMP,CMP,CMP-01,A
+b5f63d206216,Post-CMP clean,Wet clean,WET-01,
+b5f63d206216,Source/drain implant,Implant,IMP-01,
+b5f63d206216,Anneal,Thermal,RTP-02,
+b5f63d206216,Probe test,Test,T3 (simulated),
+7dd683517030,Coat and expose,Lithography,SCAN-03,
+7dd683517030,Poly etch,Etch,ETCH-02,A
+7dd683517030,Oxide CVD,Deposition,CVD-01,A
+7dd683517030,Oxide CMP,CMP,CMP-01,B
+7dd683517030,Post-CMP clean,Wet clean,WET-03,
+7dd683517030,Source/drain implant,Implant,IMP-01,
+7dd683517030,Anneal,Thermal,RTP-02,
+7dd683517030,Probe test,Test,T4 (simulated),
+f5b8d7fceec0,Coat and expose,Lithography,SCAN-02,
+f5b8d7fceec0,Poly etch,Etch,ETCH-03,B
+f5b8d7fceec0,Oxide CVD,Deposition,CVD-03,A
+f5b8d7fceec0,Oxide CMP,CMP,CMP-01,A
+f5b8d7fceec0,Post-CMP clean,Wet clean,WET-03,
+f5b8d7fceec0,Source/drain implant,Implant,IMP-02,
+f5b8d7fceec0,Anneal,Thermal,RTP-01,
+f5b8d7fceec0,Probe test,Test,T1 (simulated),
+d37304a6bdf9,Coat and expose,Lithography,SCAN-03,
+d37304a6bdf9,Poly etch,Etch,ETCH-03,B
+d37304a6bdf9,Oxide CVD,Deposition,CVD-01,B
+d37304a6bdf9,Oxide CMP,CMP,CMP-02,A
+d37304a6bdf9,Post-CMP clean,Wet clean,WET-03,
+d37304a6bdf9,Source/drain implant,Implant,IMP-01,
+d37304a6bdf9,Anneal,Thermal,RTP-01,
+d37304a6bdf9,Probe test,Test,T2 (simulated),
+e4a86d888586,Coat and expose,Lithography,SCAN-03,
+e4a86d888586,Poly etch,Etch,ETCH-02,A
+e4a86d888586,Oxide CVD,Deposition,CVD-01,A
+e4a86d888586,Oxide CMP,CMP,CMP-02,A
+e4a86d888586,Post-CMP clean,Wet clean,WET-01,
+e4a86d888586,Source/drain implant,Implant,IMP-01,
+e4a86d888586,Anneal,Thermal,RTP-02,
+e4a86d888586,Probe test,Test,T3 (simulated),
+2a05ffb127b4,Coat and expose,Lithography,SCAN-01,
+2a05ffb127b4,Poly etch,Etch,ETCH-03,A
+2a05ffb127b4,Oxide CVD,Deposition,CVD-01,A
+2a05ffb127b4,Oxide CMP,CMP,CMP-01,A
+2a05ffb127b4,Post-CMP clean,Wet clean,WET-01,
+2a05ffb127b4,Source/drain implant,Implant,IMP-01,
+2a05ffb127b4,Anneal,Thermal,RTP-02,
+2a05ffb127b4,Probe test,Test,T4 (simulated),
+3cf3131dacb2,Coat and expose,Lithography,SCAN-02,
+3cf3131dacb2,Poly etch,Etch,ETCH-03,B
+3cf3131dacb2,Oxide CVD,Deposition,CVD-02,A
+3cf3131dacb2,Oxide CMP,CMP,CMP-02,A
+3cf3131dacb2,Post-CMP clean,Wet clean,WET-02,
+3cf3131dacb2,Source/drain implant,Implant,IMP-01,
+3cf3131dacb2,Anneal,Thermal,RTP-01,
+3cf3131dacb2,Probe test,Test,T1 (simulated),
+2893825c25e9,Coat and expose,Lithography,SCAN-02,
+2893825c25e9,Poly etch,Etch,ETCH-01,A
+2893825c25e9,Oxide CVD,Deposition,CVD-01,A
+2893825c25e9,Oxide CMP,CMP,CMP-02,B
+2893825c25e9,Post-CMP clean,Wet clean,WET-03,
+2893825c25e9,Source/drain implant,Implant,IMP-02,
+2893825c25e9,Anneal,Thermal,RTP-02,
+2893825c25e9,Probe test,Test,T2 (simulated),
+984c0aa4e465,Coat and expose,Lithography,SCAN-01,
+984c0aa4e465,Poly etch,Etch,ETCH-03,A
+984c0aa4e465,Oxide CVD,Deposition,CVD-02,A
+984c0aa4e465,Oxide CMP,CMP,CMP-02,B
+984c0aa4e465,Post-CMP clean,Wet clean,WET-02,
+984c0aa4e465,Source/drain implant,Implant,IMP-01,
+984c0aa4e465,Anneal,Thermal,RTP-02,
+984c0aa4e465,Probe test,Test,T3 (simulated),
+76f494d32b22,Coat and expose,Lithography,SCAN-01,
+76f494d32b22,Poly etch,Etch,ETCH-03,B
+76f494d32b22,Oxide CVD,Deposition,CVD-03,A
+76f494d32b22,Oxide CMP,CMP,CMP-01,B
+76f494d32b22,Post-CMP clean,Wet clean,WET-03,
+76f494d32b22,Source/drain implant,Implant,IMP-02,
+76f494d32b22,Anneal,Thermal,RTP-02,
+76f494d32b22,Probe test,Test,T4 (simulated),
+f2e529f461f0,Coat and expose,Lithography,SCAN-02,
+f2e529f461f0,Poly etch,Etch,ETCH-03,B
+f2e529f461f0,Oxide CVD,Deposition,CVD-02,B
+f2e529f461f0,Oxide CMP,CMP,CMP-01,B
+f2e529f461f0,Post-CMP clean,Wet clean,WET-02,
+f2e529f461f0,Source/drain implant,Implant,IMP-02,
+f2e529f461f0,Anneal,Thermal,RTP-01,
+f2e529f461f0,Probe test,Test,T1 (simulated),
+a8a049416cc2,Coat and expose,Lithography,SCAN-01,
+a8a049416cc2,Poly etch,Etch,ETCH-02,A
+a8a049416cc2,Oxide CVD,Deposition,CVD-01,B
+a8a049416cc2,Oxide CMP,CMP,CMP-01,B
+a8a049416cc2,Post-CMP clean,Wet clean,WET-03,
+a8a049416cc2,Source/drain implant,Implant,IMP-02,
+a8a049416cc2,Anneal,Thermal,RTP-02,
+a8a049416cc2,Probe test,Test,T2 (simulated),
+6064a2f9a621,Coat and expose,Lithography,SCAN-03,
+6064a2f9a621,Poly etch,Etch,ETCH-01,A
+6064a2f9a621,Oxide CVD,Deposition,CVD-03,A
+6064a2f9a621,Oxide CMP,CMP,CMP-02,A
+6064a2f9a621,Post-CMP clean,Wet clean,WET-01,
+6064a2f9a621,Source/drain implant,Implant,IMP-01,
+6064a2f9a621,Anneal,Thermal,RTP-01,
+6064a2f9a621,Probe test,Test,T3 (simulated),
+35726566407e,Coat and expose,Lithography,SCAN-02,
+35726566407e,Poly etch,Etch,ETCH-01,A
+35726566407e,Oxide CVD,Deposition,CVD-02,B
+35726566407e,Oxide CMP,CMP,CMP-01,A
+35726566407e,Post-CMP clean,Wet clean,WET-02,
+35726566407e,Source/drain implant,Implant,IMP-01,
+35726566407e,Anneal,Thermal,RTP-01,
+35726566407e,Probe test,Test,T4 (simulated),
+1a0ec3e8e02e,Coat and expose,Lithography,SCAN-01,
+1a0ec3e8e02e,Poly etch,Etch,ETCH-03,A
+1a0ec3e8e02e,Oxide CVD,Deposition,CVD-02,A
+1a0ec3e8e02e,Oxide CMP,CMP,CMP-01,A
+1a0ec3e8e02e,Post-CMP clean,Wet clean,WET-03,
+1a0ec3e8e02e,Source/drain implant,Implant,IMP-02,
+1a0ec3e8e02e,Anneal,Thermal,RTP-02,
+1a0ec3e8e02e,Probe test,Test,T1 (simulated),
+439cd1128190,Coat and expose,Lithography,SCAN-02,
+439cd1128190,Poly etch,Etch,ETCH-02,B
+439cd1128190,Oxide CVD,Deposition,CVD-03,A
+439cd1128190,Oxide CMP,CMP,CMP-02,A
+439cd1128190,Post-CMP clean,Wet clean,WET-02,
+439cd1128190,Source/drain implant,Implant,IMP-01,
+439cd1128190,Anneal,Thermal,RTP-01,
+439cd1128190,Probe test,Test,T2 (simulated),
+e3e48ad9e3f5,Coat and expose,Lithography,SCAN-02,
+e3e48ad9e3f5,Poly etch,Etch,ETCH-01,A
+e3e48ad9e3f5,Oxide CVD,Deposition,CVD-01,B
+e3e48ad9e3f5,Oxide CMP,CMP,CMP-01,B
+e3e48ad9e3f5,Post-CMP clean,Wet clean,WET-02,
+e3e48ad9e3f5,Source/drain implant,Implant,IMP-01,
+e3e48ad9e3f5,Anneal,Thermal,RTP-01,
+e3e48ad9e3f5,Probe test,Test,T3 (simulated),
+4e72b28b8234,Coat and expose,Lithography,SCAN-02,
+4e72b28b8234,Poly etch,Etch,ETCH-02,A
+4e72b28b8234,Oxide CVD,Deposition,CVD-03,B
+4e72b28b8234,Oxide CMP,CMP,CMP-01,A
+4e72b28b8234,Post-CMP clean,Wet clean,WET-02,
+4e72b28b8234,Source/drain implant,Implant,IMP-02,
+4e72b28b8234,Anneal,Thermal,RTP-01,
+4e72b28b8234,Probe test,Test,T4 (simulated),
+4b507fb74271,Coat and expose,Lithography,SCAN-03,
+4b507fb74271,Poly etch,Etch,ETCH-01,A
+4b507fb74271,Oxide CVD,Deposition,CVD-03,A
+4b507fb74271,Oxide CMP,CMP,CMP-01,A
+4b507fb74271,Post-CMP clean,Wet clean,WET-03,
+4b507fb74271,Source/drain implant,Implant,IMP-01,
+4b507fb74271,Anneal,Thermal,RTP-01,
+4b507fb74271,Probe test,Test,T1 (simulated),
+dd4fc4045775,Coat and expose,Lithography,SCAN-01,
+dd4fc4045775,Poly etch,Etch,ETCH-01,B
+dd4fc4045775,Oxide CVD,Deposition,CVD-02,A
+dd4fc4045775,Oxide CMP,CMP,CMP-02,A
+dd4fc4045775,Post-CMP clean,Wet clean,WET-03,
+dd4fc4045775,Source/drain implant,Implant,IMP-01,
+dd4fc4045775,Anneal,Thermal,RTP-01,
+dd4fc4045775,Probe test,Test,T2 (simulated),
+6f92cc3ea8ad,Coat and expose,Lithography,SCAN-01,
+6f92cc3ea8ad,Poly etch,Etch,ETCH-01,B
+6f92cc3ea8ad,Oxide CVD,Deposition,CVD-03,B
+6f92cc3ea8ad,Oxide CMP,CMP,CMP-01,B
+6f92cc3ea8ad,Post-CMP clean,Wet clean,WET-03,
+6f92cc3ea8ad,Source/drain implant,Implant,IMP-01,
+6f92cc3ea8ad,Anneal,Thermal,RTP-02,
+6f92cc3ea8ad,Probe test,Test,T3 (simulated),
+b9f67d7c6484,Coat and expose,Lithography,SCAN-02,
+b9f67d7c6484,Poly etch,Etch,ETCH-01,A
+b9f67d7c6484,Oxide CVD,Deposition,CVD-02,A
+b9f67d7c6484,Oxide CMP,CMP,CMP-01,B
+b9f67d7c6484,Post-CMP clean,Wet clean,WET-01,
+b9f67d7c6484,Source/drain implant,Implant,IMP-01,
+b9f67d7c6484,Anneal,Thermal,RTP-01,
+b9f67d7c6484,Probe test,Test,T4 (simulated),
+2c3dace7b6f0,Coat and expose,Lithography,SCAN-03,
+2c3dace7b6f0,Poly etch,Etch,ETCH-01,B
+2c3dace7b6f0,Oxide CVD,Deposition,CVD-01,A
+2c3dace7b6f0,Oxide CMP,CMP,CMP-02,B
+2c3dace7b6f0,Post-CMP clean,Wet clean,WET-03,
+2c3dace7b6f0,Source/drain implant,Implant,IMP-01,
+2c3dace7b6f0,Anneal,Thermal,RTP-01,
+2c3dace7b6f0,Probe test,Test,T1 (simulated),
+daa57bb46481,Coat and expose,Lithography,SCAN-02,
+daa57bb46481,Poly etch,Etch,ETCH-02,B
+daa57bb46481,Oxide CVD,Deposition,CVD-03,A
+daa57bb46481,Oxide CMP,CMP,CMP-01,B
+daa57bb46481,Post-CMP clean,Wet clean,WET-03,
+daa57bb46481,Source/drain implant,Implant,IMP-01,
+daa57bb46481,Anneal,Thermal,RTP-01,
+daa57bb46481,Probe test,Test,T2 (simulated),
+b81a47be8728,Coat and expose,Lithography,SCAN-02,
+b81a47be8728,Poly etch,Etch,ETCH-02,A
+b81a47be8728,Oxide CVD,Deposition,CVD-03,A
+b81a47be8728,Oxide CMP,CMP,CMP-01,B
+b81a47be8728,Post-CMP clean,Wet clean,WET-02,
+b81a47be8728,Source/drain implant,Implant,IMP-02,
+b81a47be8728,Anneal,Thermal,RTP-01,
+b81a47be8728,Probe test,Test,T3 (simulated),
+e8dcfddf48b0,Coat and expose,Lithography,SCAN-03,
+e8dcfddf48b0,Poly etch,Etch,ETCH-03,B
+e8dcfddf48b0,Oxide CVD,Deposition,CVD-01,B
+e8dcfddf48b0,Oxide CMP,CMP,CMP-01,B
+e8dcfddf48b0,Post-CMP clean,Wet clean,WET-01,
+e8dcfddf48b0,Source/drain implant,Implant,IMP-02,
+e8dcfddf48b0,Anneal,Thermal,RTP-02,
+e8dcfddf48b0,Probe test,Test,T4 (simulated),
+91e8e313108b,Coat and expose,Lithography,SCAN-01,
+91e8e313108b,Poly etch,Etch,ETCH-03,A
+91e8e313108b,Oxide CVD,Deposition,CVD-01,B
+91e8e313108b,Oxide CMP,CMP,CMP-01,A
+91e8e313108b,Post-CMP clean,Wet clean,WET-02,
+91e8e313108b,Source/drain implant,Implant,IMP-02,
+91e8e313108b,Anneal,Thermal,RTP-02,
+91e8e313108b,Probe test,Test,T1 (simulated),
+44feef94685b,Coat and expose,Lithography,SCAN-01,
+44feef94685b,Poly etch,Etch,ETCH-03,B
+44feef94685b,Oxide CVD,Deposition,CVD-02,A
+44feef94685b,Oxide CMP,CMP,CMP-01,A
+44feef94685b,Post-CMP clean,Wet clean,WET-03,
+44feef94685b,Source/drain implant,Implant,IMP-02,
+44feef94685b,Anneal,Thermal,RTP-02,
+44feef94685b,Probe test,Test,T2 (simulated),
+9d8dfd356b79,Coat and expose,Lithography,SCAN-03,
+9d8dfd356b79,Poly etch,Etch,ETCH-03,A
+9d8dfd356b79,Oxide CVD,Deposition,CVD-02,A
+9d8dfd356b79,Oxide CMP,CMP,CMP-01,B
+9d8dfd356b79,Post-CMP clean,Wet clean,WET-02,
+9d8dfd356b79,Source/drain implant,Implant,IMP-01,
+9d8dfd356b79,Anneal,Thermal,RTP-02,
+9d8dfd356b79,Probe test,Test,T3 (simulated),
+42b04ab72682,Coat and expose,Lithography,SCAN-01,
+42b04ab72682,Poly etch,Etch,ETCH-02,A
+42b04ab72682,Oxide CVD,Deposition,CVD-03,A
+42b04ab72682,Oxide CMP,CMP,CMP-02,A
+42b04ab72682,Post-CMP clean,Wet clean,WET-03,
+42b04ab72682,Source/drain implant,Implant,IMP-01,
+42b04ab72682,Anneal,Thermal,RTP-02,
+42b04ab72682,Probe test,Test,T4 (simulated),
+eec6afedd511,Coat and expose,Lithography,SCAN-03,
+eec6afedd511,Poly etch,Etch,ETCH-01,A
+eec6afedd511,Oxide CVD,Deposition,CVD-02,B
+eec6afedd511,Oxide CMP,CMP,CMP-02,B
+eec6afedd511,Post-CMP clean,Wet clean,WET-01,
+eec6afedd511,Source/drain implant,Implant,IMP-02,
+eec6afedd511,Anneal,Thermal,RTP-02,
+eec6afedd511,Probe test,Test,T1 (simulated),
+f367a5e27c27,Coat and expose,Lithography,SCAN-03,
+f367a5e27c27,Poly etch,Etch,ETCH-01,B
+f367a5e27c27,Oxide CVD,Deposition,CVD-02,A
+f367a5e27c27,Oxide CMP,CMP,CMP-01,B
+f367a5e27c27,Post-CMP clean,Wet clean,WET-03,
+f367a5e27c27,Source/drain implant,Implant,IMP-02,
+f367a5e27c27,Anneal,Thermal,RTP-01,
+f367a5e27c27,Probe test,Test,T2 (simulated),
+33d3306f2cba,Coat and expose,Lithography,SCAN-01,
+33d3306f2cba,Poly etch,Etch,ETCH-02,B
+33d3306f2cba,Oxide CVD,Deposition,CVD-01,B
+33d3306f2cba,Oxide CMP,CMP,CMP-02,A
+33d3306f2cba,Post-CMP clean,Wet clean,WET-02,
+33d3306f2cba,Source/drain implant,Implant,IMP-01,
+33d3306f2cba,Anneal,Thermal,RTP-02,
+33d3306f2cba,Probe test,Test,T3 (simulated),
+8f0cff2e1c12,Coat and expose,Lithography,SCAN-02,
+8f0cff2e1c12,Poly etch,Etch,ETCH-01,B
+8f0cff2e1c12,Oxide CVD,Deposition,CVD-01,B
+8f0cff2e1c12,Oxide CMP,CMP,CMP-02,A
+8f0cff2e1c12,Post-CMP clean,Wet clean,WET-03,
+8f0cff2e1c12,Source/drain implant,Implant,IMP-02,
+8f0cff2e1c12,Anneal,Thermal,RTP-02,
+8f0cff2e1c12,Probe test,Test,T4 (simulated),
+3c8f64d3f061,Coat and expose,Lithography,SCAN-02,
+3c8f64d3f061,Poly etch,Etch,ETCH-02,B
+3c8f64d3f061,Oxide CVD,Deposition,CVD-02,B
+3c8f64d3f061,Oxide CMP,CMP,CMP-02,B
+3c8f64d3f061,Post-CMP clean,Wet clean,WET-02,
+3c8f64d3f061,Source/drain implant,Implant,IMP-02,
+3c8f64d3f061,Anneal,Thermal,RTP-01,
+3c8f64d3f061,Probe test,Test,T1 (simulated),
+ff22763438be,Coat and expose,Lithography,SCAN-01,
+ff22763438be,Poly etch,Etch,ETCH-01,B
+ff22763438be,Oxide CVD,Deposition,CVD-03,A
+ff22763438be,Oxide CMP,CMP,CMP-02,A
+ff22763438be,Post-CMP clean,Wet clean,WET-02,
+ff22763438be,Source/drain implant,Implant,IMP-01,
+ff22763438be,Anneal,Thermal,RTP-01,
+ff22763438be,Probe test,Test,T2 (simulated),
+4cd979be9e38,Coat and expose,Lithography,SCAN-02,
+4cd979be9e38,Poly etch,Etch,ETCH-03,B
+4cd979be9e38,Oxide CVD,Deposition,CVD-03,B
+4cd979be9e38,Oxide CMP,CMP,CMP-01,B
+4cd979be9e38,Post-CMP clean,Wet clean,WET-03,
+4cd979be9e38,Source/drain implant,Implant,IMP-02,
+4cd979be9e38,Anneal,Thermal,RTP-01,
+4cd979be9e38,Probe test,Test,T3 (simulated),
+f5f75e14a1c4,Coat and expose,Lithography,SCAN-01,
+f5f75e14a1c4,Poly etch,Etch,ETCH-03,A
+f5f75e14a1c4,Oxide CVD,Deposition,CVD-02,B
+f5f75e14a1c4,Oxide CMP,CMP,CMP-01,A
+f5f75e14a1c4,Post-CMP clean,Wet clean,WET-02,
+f5f75e14a1c4,Source/drain implant,Implant,IMP-01,
+f5f75e14a1c4,Anneal,Thermal,RTP-01,
+f5f75e14a1c4,Probe test,Test,T4 (simulated),
+6b8ce004d1ec,Coat and expose,Lithography,SCAN-01,
+6b8ce004d1ec,Poly etch,Etch,ETCH-03,A
+6b8ce004d1ec,Oxide CVD,Deposition,CVD-03,B
+6b8ce004d1ec,Oxide CMP,CMP,CMP-02,B
+6b8ce004d1ec,Post-CMP clean,Wet clean,WET-03,
+6b8ce004d1ec,Source/drain implant,Implant,IMP-01,
+6b8ce004d1ec,Anneal,Thermal,RTP-02,
+6b8ce004d1ec,Probe test,Test,T1 (simulated),
+ae9724e4f585,Coat and expose,Lithography,SCAN-03,
+ae9724e4f585,Poly etch,Etch,ETCH-02,B
+ae9724e4f585,Oxide CVD,Deposition,CVD-02,A
+ae9724e4f585,Oxide CMP,CMP,CMP-01,A
+ae9724e4f585,Post-CMP clean,Wet clean,WET-02,
+ae9724e4f585,Source/drain implant,Implant,IMP-02,
+ae9724e4f585,Anneal,Thermal,RTP-02,
+ae9724e4f585,Probe test,Test,T2 (simulated),
+1e70c18375ef,Coat and expose,Lithography,SCAN-02,
+1e70c18375ef,Poly etch,Etch,ETCH-02,A
+1e70c18375ef,Oxide CVD,Deposition,CVD-02,B
+1e70c18375ef,Oxide CMP,CMP,CMP-01,A
+1e70c18375ef,Post-CMP clean,Wet clean,WET-03,
+1e70c18375ef,Source/drain implant,Implant,IMP-01,
+1e70c18375ef,Anneal,Thermal,RTP-02,
+1e70c18375ef,Probe test,Test,T3 (simulated),
+789dd291ddcd,Coat and expose,Lithography,SCAN-03,
+789dd291ddcd,Poly etch,Etch,ETCH-03,B
+789dd291ddcd,Oxide CVD,Deposition,CVD-03,A
+789dd291ddcd,Oxide CMP,CMP,CMP-01,B
+789dd291ddcd,Post-CMP clean,Wet clean,WET-02,
+789dd291ddcd,Source/drain implant,Implant,IMP-02,
+789dd291ddcd,Anneal,Thermal,RTP-01,
+789dd291ddcd,Probe test,Test,T4 (simulated),
+9c5cb7ada94b,Coat and expose,Lithography,SCAN-01,
+9c5cb7ada94b,Poly etch,Etch,ETCH-03,B
+9c5cb7ada94b,Oxide CVD,Deposition,CVD-02,A
+9c5cb7ada94b,Oxide CMP,CMP,CMP-02,B
+9c5cb7ada94b,Post-CMP clean,Wet clean,WET-03,
+9c5cb7ada94b,Source/drain implant,Implant,IMP-01,
+9c5cb7ada94b,Anneal,Thermal,RTP-01,
+9c5cb7ada94b,Probe test,Test,T1 (simulated),
+55a532078757,Coat and expose,Lithography,SCAN-02,
+55a532078757,Poly etch,Etch,ETCH-02,A
+55a532078757,Oxide CVD,Deposition,CVD-01,B
+55a532078757,Oxide CMP,CMP,CMP-01,B
+55a532078757,Post-CMP clean,Wet clean,WET-01,
+55a532078757,Source/drain implant,Implant,IMP-02,
+55a532078757,Anneal,Thermal,RTP-02,
+55a532078757,Probe test,Test,T2 (simulated),
+d03f7fe86aa1,Coat and expose,Lithography,SCAN-01,
+d03f7fe86aa1,Poly etch,Etch,ETCH-02,A
+d03f7fe86aa1,Oxide CVD,Deposition,CVD-03,A
+d03f7fe86aa1,Oxide CMP,CMP,CMP-01,B
+d03f7fe86aa1,Post-CMP clean,Wet clean,WET-02,
+d03f7fe86aa1,Source/drain implant,Implant,IMP-02,
+d03f7fe86aa1,Anneal,Thermal,RTP-02,
+d03f7fe86aa1,Probe test,Test,T3 (simulated),
+6488519780e2,Coat and expose,Lithography,SCAN-02,
+6488519780e2,Poly etch,Etch,ETCH-03,B
+6488519780e2,Oxide CVD,Deposition,CVD-03,B
+6488519780e2,Oxide CMP,CMP,CMP-02,B
+6488519780e2,Post-CMP clean,Wet clean,WET-01,
+6488519780e2,Source/drain implant,Implant,IMP-02,
+6488519780e2,Anneal,Thermal,RTP-01,
+6488519780e2,Probe test,Test,T4 (simulated),
+0cb0ab34ff89,Coat and expose,Lithography,SCAN-01,
+0cb0ab34ff89,Poly etch,Etch,ETCH-03,A
+0cb0ab34ff89,Oxide CVD,Deposition,CVD-01,A
+0cb0ab34ff89,Oxide CMP,CMP,CMP-01,A
+0cb0ab34ff89,Post-CMP clean,Wet clean,WET-02,
+0cb0ab34ff89,Source/drain implant,Implant,IMP-02,
+0cb0ab34ff89,Anneal,Thermal,RTP-02,
+0cb0ab34ff89,Probe test,Test,T1 (simulated),
+258f45f57a18,Coat and expose,Lithography,SCAN-03,
+258f45f57a18,Poly etch,Etch,ETCH-03,B
+258f45f57a18,Oxide CVD,Deposition,CVD-03,B
+258f45f57a18,Oxide CMP,CMP,CMP-02,B
+258f45f57a18,Post-CMP clean,Wet clean,WET-01,
+258f45f57a18,Source/drain implant,Implant,IMP-01,
+258f45f57a18,Anneal,Thermal,RTP-01,
+258f45f57a18,Probe test,Test,T2 (simulated),
+5279c2cf130f,Coat and expose,Lithography,SCAN-02,
+5279c2cf130f,Poly etch,Etch,ETCH-02,B
+5279c2cf130f,Oxide CVD,Deposition,CVD-03,B
+5279c2cf130f,Oxide CMP,CMP,CMP-02,A
+5279c2cf130f,Post-CMP clean,Wet clean,WET-03,
+5279c2cf130f,Source/drain implant,Implant,IMP-02,
+5279c2cf130f,Anneal,Thermal,RTP-01,
+5279c2cf130f,Probe test,Test,T3 (simulated),
+359271154250,Coat and expose,Lithography,SCAN-02,
+359271154250,Poly etch,Etch,ETCH-02,B
+359271154250,Oxide CVD,Deposition,CVD-01,A
+359271154250,Oxide CMP,CMP,CMP-01,A
+359271154250,Post-CMP clean,Wet clean,WET-03,
+359271154250,Source/drain implant,Implant,IMP-02,
+359271154250,Anneal,Thermal,RTP-02,
+359271154250,Probe test,Test,T4 (simulated),
+7c821904dd70,Coat and expose,Lithography,SCAN-02,
+7c821904dd70,Poly etch,Etch,ETCH-03,B
+7c821904dd70,Oxide CVD,Deposition,CVD-01,A
+7c821904dd70,Oxide CMP,CMP,CMP-02,B
+7c821904dd70,Post-CMP clean,Wet clean,WET-01,
+7c821904dd70,Source/drain implant,Implant,IMP-01,
+7c821904dd70,Anneal,Thermal,RTP-02,
+7c821904dd70,Probe test,Test,T1 (simulated),
+a4590da2a2f9,Coat and expose,Lithography,SCAN-02,
+a4590da2a2f9,Poly etch,Etch,ETCH-02,B
+a4590da2a2f9,Oxide CVD,Deposition,CVD-02,A
+a4590da2a2f9,Oxide CMP,CMP,CMP-02,B
+a4590da2a2f9,Post-CMP clean,Wet clean,WET-01,
+a4590da2a2f9,Source/drain implant,Implant,IMP-02,
+a4590da2a2f9,Anneal,Thermal,RTP-01,
+a4590da2a2f9,Probe test,Test,T2 (simulated),
+565eff076758,Coat and expose,Lithography,SCAN-03,
+565eff076758,Poly etch,Etch,ETCH-03,B
+565eff076758,Oxide CVD,Deposition,CVD-03,B
+565eff076758,Oxide CMP,CMP,CMP-02,B
+565eff076758,Post-CMP clean,Wet clean,WET-02,
+565eff076758,Source/drain implant,Implant,IMP-01,
+565eff076758,Anneal,Thermal,RTP-02,
+565eff076758,Probe test,Test,T3 (simulated),
+78cdfb798d01,Coat and expose,Lithography,SCAN-03,
+78cdfb798d01,Poly etch,Etch,ETCH-02,A
+78cdfb798d01,Oxide CVD,Deposition,CVD-02,B
+78cdfb798d01,Oxide CMP,CMP,CMP-01,A
+78cdfb798d01,Post-CMP clean,Wet clean,WET-03,
+78cdfb798d01,Source/drain implant,Implant,IMP-01,
+78cdfb798d01,Anneal,Thermal,RTP-02,
+78cdfb798d01,Probe test,Test,T4 (simulated),
+5654fd468e95,Coat and expose,Lithography,SCAN-01,
+5654fd468e95,Poly etch,Etch,ETCH-02,A
+5654fd468e95,Oxide CVD,Deposition,CVD-01,B
+5654fd468e95,Oxide CMP,CMP,CMP-02,A
+5654fd468e95,Post-CMP clean,Wet clean,WET-02,
+5654fd468e95,Source/drain implant,Implant,IMP-02,
+5654fd468e95,Anneal,Thermal,RTP-02,
+5654fd468e95,Probe test,Test,T1 (simulated),
+36c31d5f1134,Coat and expose,Lithography,SCAN-02,
+36c31d5f1134,Poly etch,Etch,ETCH-01,B
+36c31d5f1134,Oxide CVD,Deposition,CVD-01,A
+36c31d5f1134,Oxide CMP,CMP,CMP-01,B
+36c31d5f1134,Post-CMP clean,Wet clean,WET-01,
+36c31d5f1134,Source/drain implant,Implant,IMP-02,
+36c31d5f1134,Anneal,Thermal,RTP-01,
+36c31d5f1134,Probe test,Test,T2 (simulated),
+72eeede788f6,Coat and expose,Lithography,SCAN-02,
+72eeede788f6,Poly etch,Etch,ETCH-03,B
+72eeede788f6,Oxide CVD,Deposition,CVD-01,A
+72eeede788f6,Oxide CMP,CMP,CMP-02,A
+72eeede788f6,Post-CMP clean,Wet clean,WET-01,
+72eeede788f6,Source/drain implant,Implant,IMP-02,
+72eeede788f6,Anneal,Thermal,RTP-01,
+72eeede788f6,Probe test,Test,T3 (simulated),
+05365bf6e628,Coat and expose,Lithography,SCAN-01,
+05365bf6e628,Poly etch,Etch,ETCH-01,B
+05365bf6e628,Oxide CVD,Deposition,CVD-01,B
+05365bf6e628,Oxide CMP,CMP,CMP-02,B
+05365bf6e628,Post-CMP clean,Wet clean,WET-02,
+05365bf6e628,Source/drain implant,Implant,IMP-01,
+05365bf6e628,Anneal,Thermal,RTP-01,
+05365bf6e628,Probe test,Test,T4 (simulated),
+707f95547ab9,Coat and expose,Lithography,SCAN-01,
+707f95547ab9,Poly etch,Etch,ETCH-02,B
+707f95547ab9,Oxide CVD,Deposition,CVD-01,A
+707f95547ab9,Oxide CMP,CMP,CMP-01,B
+707f95547ab9,Post-CMP clean,Wet clean,WET-03,
+707f95547ab9,Source/drain implant,Implant,IMP-01,
+707f95547ab9,Anneal,Thermal,RTP-01,
+707f95547ab9,Probe test,Test,T1 (simulated),
+1dc5f42a0cd7,Coat and expose,Lithography,SCAN-02,
+1dc5f42a0cd7,Poly etch,Etch,ETCH-02,B
+1dc5f42a0cd7,Oxide CVD,Deposition,CVD-03,A
+1dc5f42a0cd7,Oxide CMP,CMP,CMP-01,A
+1dc5f42a0cd7,Post-CMP clean,Wet clean,WET-03,
+1dc5f42a0cd7,Source/drain implant,Implant,IMP-02,
+1dc5f42a0cd7,Anneal,Thermal,RTP-01,
+1dc5f42a0cd7,Probe test,Test,T2 (simulated),
+d409c9eb65af,Coat and expose,Lithography,SCAN-01,
+d409c9eb65af,Poly etch,Etch,ETCH-01,B
+d409c9eb65af,Oxide CVD,Deposition,CVD-03,A
+d409c9eb65af,Oxide CMP,CMP,CMP-02,A
+d409c9eb65af,Post-CMP clean,Wet clean,WET-03,
+d409c9eb65af,Source/drain implant,Implant,IMP-01,
+d409c9eb65af,Anneal,Thermal,RTP-01,
+d409c9eb65af,Probe test,Test,T3 (simulated),
+b8025724c88b,Coat and expose,Lithography,SCAN-01,
+b8025724c88b,Poly etch,Etch,ETCH-03,B
+b8025724c88b,Oxide CVD,Deposition,CVD-01,B
+b8025724c88b,Oxide CMP,CMP,CMP-02,A
+b8025724c88b,Post-CMP clean,Wet clean,WET-01,
+b8025724c88b,Source/drain implant,Implant,IMP-01,
+b8025724c88b,Anneal,Thermal,RTP-02,
+b8025724c88b,Probe test,Test,T4 (simulated),
+29595117e408,Coat and expose,Lithography,SCAN-02,
+29595117e408,Poly etch,Etch,ETCH-03,A
+29595117e408,Oxide CVD,Deposition,CVD-02,B
+29595117e408,Oxide CMP,CMP,CMP-02,B
+29595117e408,Post-CMP clean,Wet clean,WET-02,
+29595117e408,Source/drain implant,Implant,IMP-02,
+29595117e408,Anneal,Thermal,RTP-02,
+29595117e408,Probe test,Test,T1 (simulated),
+6a3981c73564,Coat and expose,Lithography,SCAN-02,
+6a3981c73564,Poly etch,Etch,ETCH-03,A
+6a3981c73564,Oxide CVD,Deposition,CVD-03,B
+6a3981c73564,Oxide CMP,CMP,CMP-01,A
+6a3981c73564,Post-CMP clean,Wet clean,WET-02,
+6a3981c73564,Source/drain implant,Implant,IMP-01,
+6a3981c73564,Anneal,Thermal,RTP-02,
+6a3981c73564,Probe test,Test,T2 (simulated),
+cef2557d5119,Coat and expose,Lithography,SCAN-02,
+cef2557d5119,Poly etch,Etch,ETCH-03,B
+cef2557d5119,Oxide CVD,Deposition,CVD-01,B
+cef2557d5119,Oxide CMP,CMP,CMP-02,A
+cef2557d5119,Post-CMP clean,Wet clean,WET-02,
+cef2557d5119,Source/drain implant,Implant,IMP-01,
+cef2557d5119,Anneal,Thermal,RTP-01,
+cef2557d5119,Probe test,Test,T3 (simulated),
+cab5b13255fb,Coat and expose,Lithography,SCAN-01,
+cab5b13255fb,Poly etch,Etch,ETCH-01,A
+cab5b13255fb,Oxide CVD,Deposition,CVD-03,B
+cab5b13255fb,Oxide CMP,CMP,CMP-01,A
+cab5b13255fb,Post-CMP clean,Wet clean,WET-03,
+cab5b13255fb,Source/drain implant,Implant,IMP-02,
+cab5b13255fb,Anneal,Thermal,RTP-02,
+cab5b13255fb,Probe test,Test,T4 (simulated),
+eac489226fce,Coat and expose,Lithography,SCAN-02,
+eac489226fce,Poly etch,Etch,ETCH-02,B
+eac489226fce,Oxide CVD,Deposition,CVD-02,A
+eac489226fce,Oxide CMP,CMP,CMP-01,A
+eac489226fce,Post-CMP clean,Wet clean,WET-03,
+eac489226fce,Source/drain implant,Implant,IMP-01,
+eac489226fce,Anneal,Thermal,RTP-01,
+eac489226fce,Probe test,Test,T1 (simulated),
+c14b8d779c83,Coat and expose,Lithography,SCAN-03,
+c14b8d779c83,Poly etch,Etch,ETCH-01,B
+c14b8d779c83,Oxide CVD,Deposition,CVD-02,A
+c14b8d779c83,Oxide CMP,CMP,CMP-02,B
+c14b8d779c83,Post-CMP clean,Wet clean,WET-02,
+c14b8d779c83,Source/drain implant,Implant,IMP-02,
+c14b8d779c83,Anneal,Thermal,RTP-02,
+c14b8d779c83,Probe test,Test,T2 (simulated),
+a45ce5485101,Coat and expose,Lithography,SCAN-01,
+a45ce5485101,Poly etch,Etch,ETCH-03,B
+a45ce5485101,Oxide CVD,Deposition,CVD-02,B
+a45ce5485101,Oxide CMP,CMP,CMP-01,B
+a45ce5485101,Post-CMP clean,Wet clean,WET-01,
+a45ce5485101,Source/drain implant,Implant,IMP-01,
+a45ce5485101,Anneal,Thermal,RTP-01,
+a45ce5485101,Probe test,Test,T3 (simulated),
+33ea302c9a4a,Coat and expose,Lithography,SCAN-01,
+33ea302c9a4a,Poly etch,Etch,ETCH-02,B
+33ea302c9a4a,Oxide CVD,Deposition,CVD-02,A
+33ea302c9a4a,Oxide CMP,CMP,CMP-01,B
+33ea302c9a4a,Post-CMP clean,Wet clean,WET-01,
+33ea302c9a4a,Source/drain implant,Implant,IMP-01,
+33ea302c9a4a,Anneal,Thermal,RTP-02,
+33ea302c9a4a,Probe test,Test,T4 (simulated),
+8ad27fe1fca9,Coat and expose,Lithography,SCAN-03,
+8ad27fe1fca9,Poly etch,Etch,ETCH-03,B
+8ad27fe1fca9,Oxide CVD,Deposition,CVD-02,A
+8ad27fe1fca9,Oxide CMP,CMP,CMP-02,A
+8ad27fe1fca9,Post-CMP clean,Wet clean,WET-03,
+8ad27fe1fca9,Source/drain implant,Implant,IMP-02,
+8ad27fe1fca9,Anneal,Thermal,RTP-02,
+8ad27fe1fca9,Probe test,Test,T1 (simulated),
+38bac8ea5891,Coat and expose,Lithography,SCAN-02,
+38bac8ea5891,Poly etch,Etch,ETCH-03,A
+38bac8ea5891,Oxide CVD,Deposition,CVD-02,B
+38bac8ea5891,Oxide CMP,CMP,CMP-01,B
+38bac8ea5891,Post-CMP clean,Wet clean,WET-02,
+38bac8ea5891,Source/drain implant,Implant,IMP-01,
+38bac8ea5891,Anneal,Thermal,RTP-01,
+38bac8ea5891,Probe test,Test,T2 (simulated),
+bcf237efd4d0,Coat and expose,Lithography,SCAN-03,
+bcf237efd4d0,Poly etch,Etch,ETCH-02,A
+bcf237efd4d0,Oxide CVD,Deposition,CVD-01,A
+bcf237efd4d0,Oxide CMP,CMP,CMP-02,A
+bcf237efd4d0,Post-CMP clean,Wet clean,WET-03,
+bcf237efd4d0,Source/drain implant,Implant,IMP-01,
+bcf237efd4d0,Anneal,Thermal,RTP-02,
+bcf237efd4d0,Probe test,Test,T3 (simulated),
+d4e6b841b7c4,Coat and expose,Lithography,SCAN-03,
+d4e6b841b7c4,Poly etch,Etch,ETCH-02,A
+d4e6b841b7c4,Oxide CVD,Deposition,CVD-03,A
+d4e6b841b7c4,Oxide CMP,CMP,CMP-02,B
+d4e6b841b7c4,Post-CMP clean,Wet clean,WET-02,
+d4e6b841b7c4,Source/drain implant,Implant,IMP-01,
+d4e6b841b7c4,Anneal,Thermal,RTP-02,
+d4e6b841b7c4,Probe test,Test,T4 (simulated),
+77c9ac2e2414,Coat and expose,Lithography,SCAN-01,
+77c9ac2e2414,Poly etch,Etch,ETCH-01,B
+77c9ac2e2414,Oxide CVD,Deposition,CVD-01,B
+77c9ac2e2414,Oxide CMP,CMP,CMP-02,A
+77c9ac2e2414,Post-CMP clean,Wet clean,WET-02,
+77c9ac2e2414,Source/drain implant,Implant,IMP-02,
+77c9ac2e2414,Anneal,Thermal,RTP-02,
+77c9ac2e2414,Probe test,Test,T1 (simulated),
+d769e655a16e,Coat and expose,Lithography,SCAN-01,
+d769e655a16e,Poly etch,Etch,ETCH-03,A
+d769e655a16e,Oxide CVD,Deposition,CVD-01,A
+d769e655a16e,Oxide CMP,CMP,CMP-02,A
+d769e655a16e,Post-CMP clean,Wet clean,WET-01,
+d769e655a16e,Source/drain implant,Implant,IMP-02,
+d769e655a16e,Anneal,Thermal,RTP-01,
+d769e655a16e,Probe test,Test,T2 (simulated),
+23b9ea976484,Coat and expose,Lithography,SCAN-03,
+23b9ea976484,Poly etch,Etch,ETCH-03,B
+23b9ea976484,Oxide CVD,Deposition,CVD-02,B
+23b9ea976484,Oxide CMP,CMP,CMP-01,B
+23b9ea976484,Post-CMP clean,Wet clean,WET-03,
+23b9ea976484,Source/drain implant,Implant,IMP-02,
+23b9ea976484,Anneal,Thermal,RTP-01,
+23b9ea976484,Probe test,Test,T3 (simulated),
+06829c1b65b6,Coat and expose,Lithography,SCAN-01,
+06829c1b65b6,Poly etch,Etch,ETCH-02,A
+06829c1b65b6,Oxide CVD,Deposition,CVD-01,A
+06829c1b65b6,Oxide CMP,CMP,CMP-01,B
+06829c1b65b6,Post-CMP clean,Wet clean,WET-01,
+06829c1b65b6,Source/drain implant,Implant,IMP-01,
+06829c1b65b6,Anneal,Thermal,RTP-01,
+06829c1b65b6,Probe test,Test,T4 (simulated),
+36004736a278,Coat and expose,Lithography,SCAN-03,
+36004736a278,Poly etch,Etch,ETCH-03,A
+36004736a278,Oxide CVD,Deposition,CVD-02,B
+36004736a278,Oxide CMP,CMP,CMP-01,B
+36004736a278,Post-CMP clean,Wet clean,WET-02,
+36004736a278,Source/drain implant,Implant,IMP-01,
+36004736a278,Anneal,Thermal,RTP-01,
+36004736a278,Probe test,Test,T1 (simulated),
+045d20964d67,Coat and expose,Lithography,SCAN-02,
+045d20964d67,Poly etch,Etch,ETCH-02,A
+045d20964d67,Oxide CVD,Deposition,CVD-02,B
+045d20964d67,Oxide CMP,CMP,CMP-02,B
+045d20964d67,Post-CMP clean,Wet clean,WET-02,
+045d20964d67,Source/drain implant,Implant,IMP-02,
+045d20964d67,Anneal,Thermal,RTP-02,
+045d20964d67,Probe test,Test,T2 (simulated),
+7f90ce346855,Coat and expose,Lithography,SCAN-02,
+7f90ce346855,Poly etch,Etch,ETCH-03,A
+7f90ce346855,Oxide CVD,Deposition,CVD-02,B
+7f90ce346855,Oxide CMP,CMP,CMP-02,A
+7f90ce346855,Post-CMP clean,Wet clean,WET-02,
+7f90ce346855,Source/drain implant,Implant,IMP-01,
+7f90ce346855,Anneal,Thermal,RTP-01,
+7f90ce346855,Probe test,Test,T3 (simulated),
+6899980a3a13,Coat and expose,Lithography,SCAN-02,
+6899980a3a13,Poly etch,Etch,ETCH-03,A
+6899980a3a13,Oxide CVD,Deposition,CVD-01,A
+6899980a3a13,Oxide CMP,CMP,CMP-02,B
+6899980a3a13,Post-CMP clean,Wet clean,WET-01,
+6899980a3a13,Source/drain implant,Implant,IMP-01,
+6899980a3a13,Anneal,Thermal,RTP-02,
+6899980a3a13,Probe test,Test,T4 (simulated),
+607cf2ab60d1,Coat and expose,Lithography,SCAN-02,
+607cf2ab60d1,Poly etch,Etch,ETCH-02,B
+607cf2ab60d1,Oxide CVD,Deposition,CVD-02,A
+607cf2ab60d1,Oxide CMP,CMP,CMP-02,A
+607cf2ab60d1,Post-CMP clean,Wet clean,WET-02,
+607cf2ab60d1,Source/drain implant,Implant,IMP-01,
+607cf2ab60d1,Anneal,Thermal,RTP-02,
+607cf2ab60d1,Probe test,Test,T1 (simulated),
+ad8a0233e43b,Coat and expose,Lithography,SCAN-02,
+ad8a0233e43b,Poly etch,Etch,ETCH-03,B
+ad8a0233e43b,Oxide CVD,Deposition,CVD-01,B
+ad8a0233e43b,Oxide CMP,CMP,CMP-01,A
+ad8a0233e43b,Post-CMP clean,Wet clean,WET-02,
+ad8a0233e43b,Source/drain implant,Implant,IMP-02,
+ad8a0233e43b,Anneal,Thermal,RTP-02,
+ad8a0233e43b,Probe test,Test,T2 (simulated),
+b405f73b469c,Coat and expose,Lithography,SCAN-02,
+b405f73b469c,Poly etch,Etch,ETCH-01,A
+b405f73b469c,Oxide CVD,Deposition,CVD-03,B
+b405f73b469c,Oxide CMP,CMP,CMP-01,A
+b405f73b469c,Post-CMP clean,Wet clean,WET-01,
+b405f73b469c,Source/drain implant,Implant,IMP-02,
+b405f73b469c,Anneal,Thermal,RTP-01,
+b405f73b469c,Probe test,Test,T3 (simulated),
+4e507cafbb23,Coat and expose,Lithography,SCAN-01,
+4e507cafbb23,Poly etch,Etch,ETCH-03,B
+4e507cafbb23,Oxide CVD,Deposition,CVD-01,B
+4e507cafbb23,Oxide CMP,CMP,CMP-02,A
+4e507cafbb23,Post-CMP clean,Wet clean,WET-02,
+4e507cafbb23,Source/drain implant,Implant,IMP-02,
+4e507cafbb23,Anneal,Thermal,RTP-02,
+4e507cafbb23,Probe test,Test,T4 (simulated),
+f406930ed172,Coat and expose,Lithography,SCAN-03,
+f406930ed172,Poly etch,Etch,ETCH-02,B
+f406930ed172,Oxide CVD,Deposition,CVD-03,A
+f406930ed172,Oxide CMP,CMP,CMP-01,B
+f406930ed172,Post-CMP clean,Wet clean,WET-03,
+f406930ed172,Source/drain implant,Implant,IMP-01,
+f406930ed172,Anneal,Thermal,RTP-01,
+f406930ed172,Probe test,Test,T1 (simulated),
+d3d496da0560,Coat and expose,Lithography,SCAN-02,
+d3d496da0560,Poly etch,Etch,ETCH-02,B
+d3d496da0560,Oxide CVD,Deposition,CVD-03,B
+d3d496da0560,Oxide CMP,CMP,CMP-01,A
+d3d496da0560,Post-CMP clean,Wet clean,WET-02,
+d3d496da0560,Source/drain implant,Implant,IMP-01,
+d3d496da0560,Anneal,Thermal,RTP-01,
+d3d496da0560,Probe test,Test,T2 (simulated),
+fb413014790f,Coat and expose,Lithography,SCAN-03,
+fb413014790f,Poly etch,Etch,ETCH-03,B
+fb413014790f,Oxide CVD,Deposition,CVD-03,B
+fb413014790f,Oxide CMP,CMP,CMP-02,B
+fb413014790f,Post-CMP clean,Wet clean,WET-03,
+fb413014790f,Source/drain implant,Implant,IMP-02,
+fb413014790f,Anneal,Thermal,RTP-02,
+fb413014790f,Probe test,Test,T3 (simulated),
+ce06238b230e,Coat and expose,Lithography,SCAN-01,
+ce06238b230e,Poly etch,Etch,ETCH-01,A
+ce06238b230e,Oxide CVD,Deposition,CVD-02,B
+ce06238b230e,Oxide CMP,CMP,CMP-01,B
+ce06238b230e,Post-CMP clean,Wet clean,WET-01,
+ce06238b230e,Source/drain implant,Implant,IMP-02,
+ce06238b230e,Anneal,Thermal,RTP-01,
+ce06238b230e,Probe test,Test,T4 (simulated),
+45d6d35be3d3,Coat and expose,Lithography,SCAN-02,
+45d6d35be3d3,Poly etch,Etch,ETCH-01,B
+45d6d35be3d3,Oxide CVD,Deposition,CVD-03,A
+45d6d35be3d3,Oxide CMP,CMP,CMP-01,A
+45d6d35be3d3,Post-CMP clean,Wet clean,WET-01,
+45d6d35be3d3,Source/drain implant,Implant,IMP-02,
+45d6d35be3d3,Anneal,Thermal,RTP-01,
+45d6d35be3d3,Probe test,Test,T1 (simulated),
+eb06f5b1cb04,Coat and expose,Lithography,SCAN-03,
+eb06f5b1cb04,Poly etch,Etch,ETCH-02,A
+eb06f5b1cb04,Oxide CVD,Deposition,CVD-01,A
+eb06f5b1cb04,Oxide CMP,CMP,CMP-01,A
+eb06f5b1cb04,Post-CMP clean,Wet clean,WET-03,
+eb06f5b1cb04,Source/drain implant,Implant,IMP-02,
+eb06f5b1cb04,Anneal,Thermal,RTP-02,
+eb06f5b1cb04,Probe test,Test,T2 (simulated),
+b1324d989669,Coat and expose,Lithography,SCAN-02,
+b1324d989669,Poly etch,Etch,ETCH-01,A
+b1324d989669,Oxide CVD,Deposition,CVD-01,B
+b1324d989669,Oxide CMP,CMP,CMP-01,B
+b1324d989669,Post-CMP clean,Wet clean,WET-02,
+b1324d989669,Source/drain implant,Implant,IMP-02,
+b1324d989669,Anneal,Thermal,RTP-01,
+b1324d989669,Probe test,Test,T3 (simulated),
+e28fb73b907d,Coat and expose,Lithography,SCAN-01,
+e28fb73b907d,Poly etch,Etch,ETCH-01,B
+e28fb73b907d,Oxide CVD,Deposition,CVD-03,A
+e28fb73b907d,Oxide CMP,CMP,CMP-02,B
+e28fb73b907d,Post-CMP clean,Wet clean,WET-01,
+e28fb73b907d,Source/drain implant,Implant,IMP-02,
+e28fb73b907d,Anneal,Thermal,RTP-02,
+e28fb73b907d,Probe test,Test,T4 (simulated),
+705f6caa0a00,Coat and expose,Lithography,SCAN-02,
+705f6caa0a00,Poly etch,Etch,ETCH-02,B
+705f6caa0a00,Oxide CVD,Deposition,CVD-02,A
+705f6caa0a00,Oxide CMP,CMP,CMP-01,A
+705f6caa0a00,Post-CMP clean,Wet clean,WET-03,
+705f6caa0a00,Source/drain implant,Implant,IMP-01,
+705f6caa0a00,Anneal,Thermal,RTP-02,
+705f6caa0a00,Probe test,Test,T1 (simulated),
+e052ae457f1f,Coat and expose,Lithography,SCAN-03,
+e052ae457f1f,Poly etch,Etch,ETCH-03,A
+e052ae457f1f,Oxide CVD,Deposition,CVD-02,B
+e052ae457f1f,Oxide CMP,CMP,CMP-01,A
+e052ae457f1f,Post-CMP clean,Wet clean,WET-03,
+e052ae457f1f,Source/drain implant,Implant,IMP-01,
+e052ae457f1f,Anneal,Thermal,RTP-01,
+e052ae457f1f,Probe test,Test,T2 (simulated),
+6508433e2cee,Coat and expose,Lithography,SCAN-01,
+6508433e2cee,Poly etch,Etch,ETCH-02,B
+6508433e2cee,Oxide CVD,Deposition,CVD-03,B
+6508433e2cee,Oxide CMP,CMP,CMP-02,A
+6508433e2cee,Post-CMP clean,Wet clean,WET-02,
+6508433e2cee,Source/drain implant,Implant,IMP-01,
+6508433e2cee,Anneal,Thermal,RTP-02,
+6508433e2cee,Probe test,Test,T3 (simulated),
+14454cd95b2c,Coat and expose,Lithography,SCAN-03,
+14454cd95b2c,Poly etch,Etch,ETCH-03,B
+14454cd95b2c,Oxide CVD,Deposition,CVD-03,B
+14454cd95b2c,Oxide CMP,CMP,CMP-02,A
+14454cd95b2c,Post-CMP clean,Wet clean,WET-02,
+14454cd95b2c,Source/drain implant,Implant,IMP-02,
+14454cd95b2c,Anneal,Thermal,RTP-02,
+14454cd95b2c,Probe test,Test,T4 (simulated),
+ff346392b289,Coat and expose,Lithography,SCAN-03,
+ff346392b289,Poly etch,Etch,ETCH-01,A
+ff346392b289,Oxide CVD,Deposition,CVD-01,B
+ff346392b289,Oxide CMP,CMP,CMP-02,A
+ff346392b289,Post-CMP clean,Wet clean,WET-03,
+ff346392b289,Source/drain implant,Implant,IMP-01,
+ff346392b289,Anneal,Thermal,RTP-02,
+ff346392b289,Probe test,Test,T1 (simulated),
+d6a235448904,Coat and expose,Lithography,SCAN-02,
+d6a235448904,Poly etch,Etch,ETCH-01,B
+d6a235448904,Oxide CVD,Deposition,CVD-03,B
+d6a235448904,Oxide CMP,CMP,CMP-01,A
+d6a235448904,Post-CMP clean,Wet clean,WET-03,
+d6a235448904,Source/drain implant,Implant,IMP-02,
+d6a235448904,Anneal,Thermal,RTP-01,
+d6a235448904,Probe test,Test,T2 (simulated),
+882a597c5eca,Coat and expose,Lithography,SCAN-01,
+882a597c5eca,Poly etch,Etch,ETCH-03,B
+882a597c5eca,Oxide CVD,Deposition,CVD-03,B
+882a597c5eca,Oxide CMP,CMP,CMP-01,A
+882a597c5eca,Post-CMP clean,Wet clean,WET-02,
+882a597c5eca,Source/drain implant,Implant,IMP-01,
+882a597c5eca,Anneal,Thermal,RTP-02,
+882a597c5eca,Probe test,Test,T3 (simulated),
+4539e1a602ba,Coat and expose,Lithography,SCAN-01,
+4539e1a602ba,Poly etch,Etch,ETCH-01,A
+4539e1a602ba,Oxide CVD,Deposition,CVD-03,B
+4539e1a602ba,Oxide CMP,CMP,CMP-02,B
+4539e1a602ba,Post-CMP clean,Wet clean,WET-03,
+4539e1a602ba,Source/drain implant,Implant,IMP-02,
+4539e1a602ba,Anneal,Thermal,RTP-01,
+4539e1a602ba,Probe test,Test,T4 (simulated),
+457a3954322b,Coat and expose,Lithography,SCAN-02,
+457a3954322b,Poly etch,Etch,ETCH-01,B
+457a3954322b,Oxide CVD,Deposition,CVD-03,A
+457a3954322b,Oxide CMP,CMP,CMP-01,A
+457a3954322b,Post-CMP clean,Wet clean,WET-03,
+457a3954322b,Source/drain implant,Implant,IMP-01,
+457a3954322b,Anneal,Thermal,RTP-01,
+457a3954322b,Probe test,Test,T1 (simulated),
+9d8237980a41,Coat and expose,Lithography,SCAN-02,
+9d8237980a41,Poly etch,Etch,ETCH-01,A
+9d8237980a41,Oxide CVD,Deposition,CVD-02,B
+9d8237980a41,Oxide CMP,CMP,CMP-01,B
+9d8237980a41,Post-CMP clean,Wet clean,WET-03,
+9d8237980a41,Source/drain implant,Implant,IMP-01,
+9d8237980a41,Anneal,Thermal,RTP-02,
+9d8237980a41,Probe test,Test,T2 (simulated),
+38124a8340f3,Coat and expose,Lithography,SCAN-02,
+38124a8340f3,Poly etch,Etch,ETCH-02,B
+38124a8340f3,Oxide CVD,Deposition,CVD-02,A
+38124a8340f3,Oxide CMP,CMP,CMP-01,A
+38124a8340f3,Post-CMP clean,Wet clean,WET-03,
+38124a8340f3,Source/drain implant,Implant,IMP-01,
+38124a8340f3,Anneal,Thermal,RTP-02,
+38124a8340f3,Probe test,Test,T3 (simulated),
+1ef2fff096c0,Coat and expose,Lithography,SCAN-03,
+1ef2fff096c0,Poly etch,Etch,ETCH-01,B
+1ef2fff096c0,Oxide CVD,Deposition,CVD-03,A
+1ef2fff096c0,Oxide CMP,CMP,CMP-02,A
+1ef2fff096c0,Post-CMP clean,Wet clean,WET-03,
+1ef2fff096c0,Source/drain implant,Implant,IMP-01,
+1ef2fff096c0,Anneal,Thermal,RTP-01,
+1ef2fff096c0,Probe test,Test,T4 (simulated),
+e7101ef2141f,Coat and expose,Lithography,SCAN-01,
+e7101ef2141f,Poly etch,Etch,ETCH-01,A
+e7101ef2141f,Oxide CVD,Deposition,CVD-01,B
+e7101ef2141f,Oxide CMP,CMP,CMP-01,A
+e7101ef2141f,Post-CMP clean,Wet clean,WET-02,
+e7101ef2141f,Source/drain implant,Implant,IMP-01,
+e7101ef2141f,Anneal,Thermal,RTP-02,
+e7101ef2141f,Probe test,Test,T1 (simulated),
+ce115eb79b5f,Coat and expose,Lithography,SCAN-03,
+ce115eb79b5f,Poly etch,Etch,ETCH-01,A
+ce115eb79b5f,Oxide CVD,Deposition,CVD-01,B
+ce115eb79b5f,Oxide CMP,CMP,CMP-01,A
+ce115eb79b5f,Post-CMP clean,Wet clean,WET-03,
+ce115eb79b5f,Source/drain implant,Implant,IMP-02,
+ce115eb79b5f,Anneal,Thermal,RTP-01,
+ce115eb79b5f,Probe test,Test,T2 (simulated),
+6e4022286517,Coat and expose,Lithography,SCAN-01,
+6e4022286517,Poly etch,Etch,ETCH-01,A
+6e4022286517,Oxide CVD,Deposition,CVD-02,A
+6e4022286517,Oxide CMP,CMP,CMP-01,B
+6e4022286517,Post-CMP clean,Wet clean,WET-01,
+6e4022286517,Source/drain implant,Implant,IMP-01,
+6e4022286517,Anneal,Thermal,RTP-01,
+6e4022286517,Probe test,Test,T3 (simulated),
+d23cd1c8706e,Coat and expose,Lithography,SCAN-02,
+d23cd1c8706e,Poly etch,Etch,ETCH-03,A
+d23cd1c8706e,Oxide CVD,Deposition,CVD-02,B
+d23cd1c8706e,Oxide CMP,CMP,CMP-01,B
+d23cd1c8706e,Post-CMP clean,Wet clean,WET-01,
+d23cd1c8706e,Source/drain implant,Implant,IMP-02,
+d23cd1c8706e,Anneal,Thermal,RTP-02,
+d23cd1c8706e,Probe test,Test,T4 (simulated),
+848a18915eb6,Coat and expose,Lithography,SCAN-01,
+848a18915eb6,Poly etch,Etch,ETCH-03,A
+848a18915eb6,Oxide CVD,Deposition,CVD-03,B
+848a18915eb6,Oxide CMP,CMP,CMP-01,A
+848a18915eb6,Post-CMP clean,Wet clean,WET-03,
+848a18915eb6,Source/drain implant,Implant,IMP-02,
+848a18915eb6,Anneal,Thermal,RTP-01,
+848a18915eb6,Probe test,Test,T1 (simulated),
+d7bcf264b3c0,Coat and expose,Lithography,SCAN-02,
+d7bcf264b3c0,Poly etch,Etch,ETCH-02,B
+d7bcf264b3c0,Oxide CVD,Deposition,CVD-02,A
+d7bcf264b3c0,Oxide CMP,CMP,CMP-01,A
+d7bcf264b3c0,Post-CMP clean,Wet clean,WET-03,
+d7bcf264b3c0,Source/drain implant,Implant,IMP-02,
+d7bcf264b3c0,Anneal,Thermal,RTP-01,
+d7bcf264b3c0,Probe test,Test,T2 (simulated),
+20c309b4400e,Coat and expose,Lithography,SCAN-02,
+20c309b4400e,Poly etch,Etch,ETCH-02,B
+20c309b4400e,Oxide CVD,Deposition,CVD-03,A
+20c309b4400e,Oxide CMP,CMP,CMP-01,B
+20c309b4400e,Post-CMP clean,Wet clean,WET-01,
+20c309b4400e,Source/drain implant,Implant,IMP-02,
+20c309b4400e,Anneal,Thermal,RTP-01,
+20c309b4400e,Probe test,Test,T3 (simulated),
+5a793af29039,Coat and expose,Lithography,SCAN-01,
+5a793af29039,Poly etch,Etch,ETCH-01,B
+5a793af29039,Oxide CVD,Deposition,CVD-03,A
+5a793af29039,Oxide CMP,CMP,CMP-02,A
+5a793af29039,Post-CMP clean,Wet clean,WET-01,
+5a793af29039,Source/drain implant,Implant,IMP-02,
+5a793af29039,Anneal,Thermal,RTP-02,
+5a793af29039,Probe test,Test,T4 (simulated),
+755a498b0d2a,Coat and expose,Lithography,SCAN-03,
+755a498b0d2a,Poly etch,Etch,ETCH-03,B
+755a498b0d2a,Oxide CVD,Deposition,CVD-02,A
+755a498b0d2a,Oxide CMP,CMP,CMP-01,A
+755a498b0d2a,Post-CMP clean,Wet clean,WET-02,
+755a498b0d2a,Source/drain implant,Implant,IMP-02,
+755a498b0d2a,Anneal,Thermal,RTP-01,
+755a498b0d2a,Probe test,Test,T1 (simulated),
+dcb7be3a31c2,Coat and expose,Lithography,SCAN-02,
+dcb7be3a31c2,Poly etch,Etch,ETCH-02,B
+dcb7be3a31c2,Oxide CVD,Deposition,CVD-01,A
+dcb7be3a31c2,Oxide CMP,CMP,CMP-02,A
+dcb7be3a31c2,Post-CMP clean,Wet clean,WET-02,
+dcb7be3a31c2,Source/drain implant,Implant,IMP-02,
+dcb7be3a31c2,Anneal,Thermal,RTP-02,
+dcb7be3a31c2,Probe test,Test,T2 (simulated),
+0601bf282984,Coat and expose,Lithography,SCAN-01,
+0601bf282984,Poly etch,Etch,ETCH-02,A
+0601bf282984,Oxide CVD,Deposition,CVD-01,A
+0601bf282984,Oxide CMP,CMP,CMP-02,B
+0601bf282984,Post-CMP clean,Wet clean,WET-03,
+0601bf282984,Source/drain implant,Implant,IMP-02,
+0601bf282984,Anneal,Thermal,RTP-02,
+0601bf282984,Probe test,Test,T3 (simulated),
+80eeb63e007c,Coat and expose,Lithography,SCAN-01,
+80eeb63e007c,Poly etch,Etch,ETCH-01,A
+80eeb63e007c,Oxide CVD,Deposition,CVD-02,B
+80eeb63e007c,Oxide CMP,CMP,CMP-02,B
+80eeb63e007c,Post-CMP clean,Wet clean,WET-03,
+80eeb63e007c,Source/drain implant,Implant,IMP-02,
+80eeb63e007c,Anneal,Thermal,RTP-01,
+80eeb63e007c,Probe test,Test,T4 (simulated),
+1db592418fd2,Coat and expose,Lithography,SCAN-02,
+1db592418fd2,Poly etch,Etch,ETCH-03,A
+1db592418fd2,Oxide CVD,Deposition,CVD-03,A
+1db592418fd2,Oxide CMP,CMP,CMP-02,A
+1db592418fd2,Post-CMP clean,Wet clean,WET-01,
+1db592418fd2,Source/drain implant,Implant,IMP-01,
+1db592418fd2,Anneal,Thermal,RTP-01,
+1db592418fd2,Probe test,Test,T1 (simulated),
+9d27884bb7ac,Coat and expose,Lithography,SCAN-03,
+9d27884bb7ac,Poly etch,Etch,ETCH-02,A
+9d27884bb7ac,Oxide CVD,Deposition,CVD-01,A
+9d27884bb7ac,Oxide CMP,CMP,CMP-01,B
+9d27884bb7ac,Post-CMP clean,Wet clean,WET-02,
+9d27884bb7ac,Source/drain implant,Implant,IMP-02,
+9d27884bb7ac,Anneal,Thermal,RTP-02,
+9d27884bb7ac,Probe test,Test,T2 (simulated),
+8e3da01566f4,Coat and expose,Lithography,SCAN-02,
+8e3da01566f4,Poly etch,Etch,ETCH-02,B
+8e3da01566f4,Oxide CVD,Deposition,CVD-03,A
+8e3da01566f4,Oxide CMP,CMP,CMP-02,A
+8e3da01566f4,Post-CMP clean,Wet clean,WET-03,
+8e3da01566f4,Source/drain implant,Implant,IMP-02,
+8e3da01566f4,Anneal,Thermal,RTP-01,
+8e3da01566f4,Probe test,Test,T3 (simulated),
+3b8c23d67b05,Coat and expose,Lithography,SCAN-02,
+3b8c23d67b05,Poly etch,Etch,ETCH-01,A
+3b8c23d67b05,Oxide CVD,Deposition,CVD-03,B
+3b8c23d67b05,Oxide CMP,CMP,CMP-02,B
+3b8c23d67b05,Post-CMP clean,Wet clean,WET-01,
+3b8c23d67b05,Source/drain implant,Implant,IMP-02,
+3b8c23d67b05,Anneal,Thermal,RTP-01,
+3b8c23d67b05,Probe test,Test,T4 (simulated),
+37919bedf0a7,Coat and expose,Lithography,SCAN-03,
+37919bedf0a7,Poly etch,Etch,ETCH-02,B
+37919bedf0a7,Oxide CVD,Deposition,CVD-03,B
+37919bedf0a7,Oxide CMP,CMP,CMP-02,B
+37919bedf0a7,Post-CMP clean,Wet clean,WET-01,
+37919bedf0a7,Source/drain implant,Implant,IMP-01,
+37919bedf0a7,Anneal,Thermal,RTP-01,
+37919bedf0a7,Probe test,Test,T1 (simulated),
+419e4603b303,Coat and expose,Lithography,SCAN-02,
+419e4603b303,Poly etch,Etch,ETCH-02,A
+419e4603b303,Oxide CVD,Deposition,CVD-01,B
+419e4603b303,Oxide CMP,CMP,CMP-01,A
+419e4603b303,Post-CMP clean,Wet clean,WET-02,
+419e4603b303,Source/drain implant,Implant,IMP-01,
+419e4603b303,Anneal,Thermal,RTP-01,
+419e4603b303,Probe test,Test,T2 (simulated),
+d018bde2091e,Coat and expose,Lithography,SCAN-02,
+d018bde2091e,Poly etch,Etch,ETCH-03,A
+d018bde2091e,Oxide CVD,Deposition,CVD-02,A
+d018bde2091e,Oxide CMP,CMP,CMP-01,B
+d018bde2091e,Post-CMP clean,Wet clean,WET-01,
+d018bde2091e,Source/drain implant,Implant,IMP-02,
+d018bde2091e,Anneal,Thermal,RTP-02,
+d018bde2091e,Probe test,Test,T3 (simulated),
+709637d1d105,Coat and expose,Lithography,SCAN-01,
+709637d1d105,Poly etch,Etch,ETCH-02,B
+709637d1d105,Oxide CVD,Deposition,CVD-02,B
+709637d1d105,Oxide CMP,CMP,CMP-02,A
+709637d1d105,Post-CMP clean,Wet clean,WET-02,
+709637d1d105,Source/drain implant,Implant,IMP-02,
+709637d1d105,Anneal,Thermal,RTP-02,
+709637d1d105,Probe test,Test,T4 (simulated),
+e11cf327bb0d,Coat and expose,Lithography,SCAN-01,
+e11cf327bb0d,Poly etch,Etch,ETCH-02,B
+e11cf327bb0d,Oxide CVD,Deposition,CVD-01,B
+e11cf327bb0d,Oxide CMP,CMP,CMP-01,A
+e11cf327bb0d,Post-CMP clean,Wet clean,WET-01,
+e11cf327bb0d,Source/drain implant,Implant,IMP-02,
+e11cf327bb0d,Anneal,Thermal,RTP-02,
+e11cf327bb0d,Probe test,Test,T1 (simulated),
+caef99f29094,Coat and expose,Lithography,SCAN-03,
+caef99f29094,Poly etch,Etch,ETCH-01,B
+caef99f29094,Oxide CVD,Deposition,CVD-02,A
+caef99f29094,Oxide CMP,CMP,CMP-02,A
+caef99f29094,Post-CMP clean,Wet clean,WET-02,
+caef99f29094,Source/drain implant,Implant,IMP-01,
+caef99f29094,Anneal,Thermal,RTP-01,
+caef99f29094,Probe test,Test,T2 (simulated),
+dd012699a160,Coat and expose,Lithography,SCAN-02,
+dd012699a160,Poly etch,Etch,ETCH-03,B
+dd012699a160,Oxide CVD,Deposition,CVD-03,A
+dd012699a160,Oxide CMP,CMP,CMP-02,B
+dd012699a160,Post-CMP clean,Wet clean,WET-03,
+dd012699a160,Source/drain implant,Implant,IMP-02,
+dd012699a160,Anneal,Thermal,RTP-02,
+dd012699a160,Probe test,Test,T3 (simulated),
+7a78da21e04f,Coat and expose,Lithography,SCAN-03,
+7a78da21e04f,Poly etch,Etch,ETCH-02,B
+7a78da21e04f,Oxide CVD,Deposition,CVD-02,A
+7a78da21e04f,Oxide CMP,CMP,CMP-02,A
+7a78da21e04f,Post-CMP clean,Wet clean,WET-01,
+7a78da21e04f,Source/drain implant,Implant,IMP-02,
+7a78da21e04f,Anneal,Thermal,RTP-02,
+7a78da21e04f,Probe test,Test,T4 (simulated),
+c8665f5fb40a,Coat and expose,Lithography,SCAN-02,
+c8665f5fb40a,Poly etch,Etch,ETCH-01,A
+c8665f5fb40a,Oxide CVD,Deposition,CVD-02,B
+c8665f5fb40a,Oxide CMP,CMP,CMP-01,A
+c8665f5fb40a,Post-CMP clean,Wet clean,WET-02,
+c8665f5fb40a,Source/drain implant,Implant,IMP-02,
+c8665f5fb40a,Anneal,Thermal,RTP-02,
+c8665f5fb40a,Probe test,Test,T1 (simulated),
+1070b26f6c76,Coat and expose,Lithography,SCAN-02,
+1070b26f6c76,Poly etch,Etch,ETCH-01,B
+1070b26f6c76,Oxide CVD,Deposition,CVD-02,A
+1070b26f6c76,Oxide CMP,CMP,CMP-02,B
+1070b26f6c76,Post-CMP clean,Wet clean,WET-03,
+1070b26f6c76,Source/drain implant,Implant,IMP-01,
+1070b26f6c76,Anneal,Thermal,RTP-02,
+1070b26f6c76,Probe test,Test,T2 (simulated),
+6240a1975514,Coat and expose,Lithography,SCAN-01,
+6240a1975514,Poly etch,Etch,ETCH-03,B
+6240a1975514,Oxide CVD,Deposition,CVD-03,B
+6240a1975514,Oxide CMP,CMP,CMP-01,B
+6240a1975514,Post-CMP clean,Wet clean,WET-03,
+6240a1975514,Source/drain implant,Implant,IMP-02,
+6240a1975514,Anneal,Thermal,RTP-01,
+6240a1975514,Probe test,Test,T3 (simulated),
+e87ea95b0eaf,Coat and expose,Lithography,SCAN-02,
+e87ea95b0eaf,Poly etch,Etch,ETCH-02,B
+e87ea95b0eaf,Oxide CVD,Deposition,CVD-01,A
+e87ea95b0eaf,Oxide CMP,CMP,CMP-01,A
+e87ea95b0eaf,Post-CMP clean,Wet clean,WET-03,
+e87ea95b0eaf,Source/drain implant,Implant,IMP-02,
+e87ea95b0eaf,Anneal,Thermal,RTP-02,
+e87ea95b0eaf,Probe test,Test,T4 (simulated),
+32d3b38b20cc,Coat and expose,Lithography,SCAN-01,
+32d3b38b20cc,Poly etch,Etch,ETCH-03,B
+32d3b38b20cc,Oxide CVD,Deposition,CVD-02,A
+32d3b38b20cc,Oxide CMP,CMP,CMP-01,A
+32d3b38b20cc,Post-CMP clean,Wet clean,WET-02,
+32d3b38b20cc,Source/drain implant,Implant,IMP-02,
+32d3b38b20cc,Anneal,Thermal,RTP-02,
+32d3b38b20cc,Probe test,Test,T1 (simulated),
+27204f0ee93a,Coat and expose,Lithography,SCAN-02,
+27204f0ee93a,Poly etch,Etch,ETCH-01,A
+27204f0ee93a,Oxide CVD,Deposition,CVD-03,A
+27204f0ee93a,Oxide CMP,CMP,CMP-01,A
+27204f0ee93a,Post-CMP clean,Wet clean,WET-03,
+27204f0ee93a,Source/drain implant,Implant,IMP-01,
+27204f0ee93a,Anneal,Thermal,RTP-02,
+27204f0ee93a,Probe test,Test,T2 (simulated),
+485edc50c50e,Coat and expose,Lithography,SCAN-02,
+485edc50c50e,Poly etch,Etch,ETCH-03,B
+485edc50c50e,Oxide CVD,Deposition,CVD-02,A
+485edc50c50e,Oxide CMP,CMP,CMP-01,B
+485edc50c50e,Post-CMP clean,Wet clean,WET-01,
+485edc50c50e,Source/drain implant,Implant,IMP-02,
+485edc50c50e,Anneal,Thermal,RTP-01,
+485edc50c50e,Probe test,Test,T3 (simulated),
+12833043e3d0,Coat and expose,Lithography,SCAN-02,
+12833043e3d0,Poly etch,Etch,ETCH-01,A
+12833043e3d0,Oxide CVD,Deposition,CVD-01,B
+12833043e3d0,Oxide CMP,CMP,CMP-02,B
+12833043e3d0,Post-CMP clean,Wet clean,WET-02,
+12833043e3d0,Source/drain implant,Implant,IMP-02,
+12833043e3d0,Anneal,Thermal,RTP-02,
+12833043e3d0,Probe test,Test,T4 (simulated),
+cab16d68b4ce,Coat and expose,Lithography,SCAN-01,
+cab16d68b4ce,Poly etch,Etch,ETCH-02,A
+cab16d68b4ce,Oxide CVD,Deposition,CVD-02,B
+cab16d68b4ce,Oxide CMP,CMP,CMP-02,B
+cab16d68b4ce,Post-CMP clean,Wet clean,WET-02,
+cab16d68b4ce,Source/drain implant,Implant,IMP-01,
+cab16d68b4ce,Anneal,Thermal,RTP-01,
+cab16d68b4ce,Probe test,Test,T1 (simulated),
+465dbe165564,Coat and expose,Lithography,SCAN-02,
+465dbe165564,Poly etch,Etch,ETCH-03,A
+465dbe165564,Oxide CVD,Deposition,CVD-01,A
+465dbe165564,Oxide CMP,CMP,CMP-02,B
+465dbe165564,Post-CMP clean,Wet clean,WET-01,
+465dbe165564,Source/drain implant,Implant,IMP-02,
+465dbe165564,Anneal,Thermal,RTP-02,
+465dbe165564,Probe test,Test,T2 (simulated),
+e98ffe300949,Coat and expose,Lithography,SCAN-03,
+e98ffe300949,Poly etch,Etch,ETCH-01,A
+e98ffe300949,Oxide CVD,Deposition,CVD-01,A
+e98ffe300949,Oxide CMP,CMP,CMP-01,A
+e98ffe300949,Post-CMP clean,Wet clean,WET-03,
+e98ffe300949,Source/drain implant,Implant,IMP-02,
+e98ffe300949,Anneal,Thermal,RTP-02,
+e98ffe300949,Probe test,Test,T3 (simulated),
+682fe3a51684,Coat and expose,Lithography,SCAN-01,
+682fe3a51684,Poly etch,Etch,ETCH-02,B
+682fe3a51684,Oxide CVD,Deposition,CVD-02,A
+682fe3a51684,Oxide CMP,CMP,CMP-01,B
+682fe3a51684,Post-CMP clean,Wet clean,WET-01,
+682fe3a51684,Source/drain implant,Implant,IMP-01,
+682fe3a51684,Anneal,Thermal,RTP-02,
+682fe3a51684,Probe test,Test,T4 (simulated),
+4102d6bc2850,Coat and expose,Lithography,SCAN-02,
+4102d6bc2850,Poly etch,Etch,ETCH-01,A
+4102d6bc2850,Oxide CVD,Deposition,CVD-03,A
+4102d6bc2850,Oxide CMP,CMP,CMP-01,B
+4102d6bc2850,Post-CMP clean,Wet clean,WET-03,
+4102d6bc2850,Source/drain implant,Implant,IMP-01,
+4102d6bc2850,Anneal,Thermal,RTP-01,
+4102d6bc2850,Probe test,Test,T1 (simulated),
+6d7f1831b161,Coat and expose,Lithography,SCAN-03,
+6d7f1831b161,Poly etch,Etch,ETCH-02,B
+6d7f1831b161,Oxide CVD,Deposition,CVD-03,B
+6d7f1831b161,Oxide CMP,CMP,CMP-01,A
+6d7f1831b161,Post-CMP clean,Wet clean,WET-01,
+6d7f1831b161,Source/drain implant,Implant,IMP-02,
+6d7f1831b161,Anneal,Thermal,RTP-02,
+6d7f1831b161,Probe test,Test,T2 (simulated),
+43083ee42a6e,Coat and expose,Lithography,SCAN-02,
+43083ee42a6e,Poly etch,Etch,ETCH-02,A
+43083ee42a6e,Oxide CVD,Deposition,CVD-02,B
+43083ee42a6e,Oxide CMP,CMP,CMP-02,A
+43083ee42a6e,Post-CMP clean,Wet clean,WET-01,
+43083ee42a6e,Source/drain implant,Implant,IMP-02,
+43083ee42a6e,Anneal,Thermal,RTP-02,
+43083ee42a6e,Probe test,Test,T3 (simulated),
+59190786a685,Coat and expose,Lithography,SCAN-03,
+59190786a685,Poly etch,Etch,ETCH-03,B
+59190786a685,Oxide CVD,Deposition,CVD-02,B
+59190786a685,Oxide CMP,CMP,CMP-01,B
+59190786a685,Post-CMP clean,Wet clean,WET-02,
+59190786a685,Source/drain implant,Implant,IMP-01,
+59190786a685,Anneal,Thermal,RTP-02,
+59190786a685,Probe test,Test,T4 (simulated),
+10642e299855,Coat and expose,Lithography,SCAN-01,
+10642e299855,Poly etch,Etch,ETCH-01,B
+10642e299855,Oxide CVD,Deposition,CVD-02,A
+10642e299855,Oxide CMP,CMP,CMP-01,B
+10642e299855,Post-CMP clean,Wet clean,WET-02,
+10642e299855,Source/drain implant,Implant,IMP-01,
+10642e299855,Anneal,Thermal,RTP-02,
+10642e299855,Probe test,Test,T1 (simulated),
+1f00aac33a9d,Coat and expose,Lithography,SCAN-03,
+1f00aac33a9d,Poly etch,Etch,ETCH-02,B
+1f00aac33a9d,Oxide CVD,Deposition,CVD-03,A
+1f00aac33a9d,Oxide CMP,CMP,CMP-01,B
+1f00aac33a9d,Post-CMP clean,Wet clean,WET-01,
+1f00aac33a9d,Source/drain implant,Implant,IMP-02,
+1f00aac33a9d,Anneal,Thermal,RTP-02,
+1f00aac33a9d,Probe test,Test,T2 (simulated),
+e5c0d8a07ad4,Coat and expose,Lithography,SCAN-03,
+e5c0d8a07ad4,Poly etch,Etch,ETCH-02,B
+e5c0d8a07ad4,Oxide CVD,Deposition,CVD-01,B
+e5c0d8a07ad4,Oxide CMP,CMP,CMP-01,B
+e5c0d8a07ad4,Post-CMP clean,Wet clean,WET-01,
+e5c0d8a07ad4,Source/drain implant,Implant,IMP-01,
+e5c0d8a07ad4,Anneal,Thermal,RTP-01,
+e5c0d8a07ad4,Probe test,Test,T3 (simulated),
+9259bb4e34bb,Coat and expose,Lithography,SCAN-01,
+9259bb4e34bb,Poly etch,Etch,ETCH-03,B
+9259bb4e34bb,Oxide CVD,Deposition,CVD-02,B
+9259bb4e34bb,Oxide CMP,CMP,CMP-02,A
+9259bb4e34bb,Post-CMP clean,Wet clean,WET-01,
+9259bb4e34bb,Source/drain implant,Implant,IMP-02,
+9259bb4e34bb,Anneal,Thermal,RTP-01,
+9259bb4e34bb,Probe test,Test,T4 (simulated),
+eb448e959b2d,Coat and expose,Lithography,SCAN-01,
+eb448e959b2d,Poly etch,Etch,ETCH-03,B
+eb448e959b2d,Oxide CVD,Deposition,CVD-02,B
+eb448e959b2d,Oxide CMP,CMP,CMP-02,B
+eb448e959b2d,Post-CMP clean,Wet clean,WET-01,
+eb448e959b2d,Source/drain implant,Implant,IMP-01,
+eb448e959b2d,Anneal,Thermal,RTP-01,
+eb448e959b2d,Probe test,Test,T1 (simulated),
+e2fa3313736d,Coat and expose,Lithography,SCAN-03,
+e2fa3313736d,Poly etch,Etch,ETCH-02,A
+e2fa3313736d,Oxide CVD,Deposition,CVD-03,A
+e2fa3313736d,Oxide CMP,CMP,CMP-01,A
+e2fa3313736d,Post-CMP clean,Wet clean,WET-02,
+e2fa3313736d,Source/drain implant,Implant,IMP-01,
+e2fa3313736d,Anneal,Thermal,RTP-01,
+e2fa3313736d,Probe test,Test,T2 (simulated),
+ca7b128b3bb7,Coat and expose,Lithography,SCAN-01,
+ca7b128b3bb7,Poly etch,Etch,ETCH-01,B
+ca7b128b3bb7,Oxide CVD,Deposition,CVD-03,B
+ca7b128b3bb7,Oxide CMP,CMP,CMP-01,B
+ca7b128b3bb7,Post-CMP clean,Wet clean,WET-03,
+ca7b128b3bb7,Source/drain implant,Implant,IMP-02,
+ca7b128b3bb7,Anneal,Thermal,RTP-02,
+ca7b128b3bb7,Probe test,Test,T3 (simulated),
+b2b75be3a9b2,Coat and expose,Lithography,SCAN-03,
+b2b75be3a9b2,Poly etch,Etch,ETCH-02,B
+b2b75be3a9b2,Oxide CVD,Deposition,CVD-02,A
+b2b75be3a9b2,Oxide CMP,CMP,CMP-01,A
+b2b75be3a9b2,Post-CMP clean,Wet clean,WET-03,
+b2b75be3a9b2,Source/drain implant,Implant,IMP-02,
+b2b75be3a9b2,Anneal,Thermal,RTP-01,
+b2b75be3a9b2,Probe test,Test,T4 (simulated),
+73ed1641f875,Coat and expose,Lithography,SCAN-01,
+73ed1641f875,Poly etch,Etch,ETCH-01,A
+73ed1641f875,Oxide CVD,Deposition,CVD-02,B
+73ed1641f875,Oxide CMP,CMP,CMP-02,A
+73ed1641f875,Post-CMP clean,Wet clean,WET-03,
+73ed1641f875,Source/drain implant,Implant,IMP-01,
+73ed1641f875,Anneal,Thermal,RTP-01,
+73ed1641f875,Probe test,Test,T1 (simulated),
+8836cd37f917,Coat and expose,Lithography,SCAN-02,
+8836cd37f917,Poly etch,Etch,ETCH-02,B
+8836cd37f917,Oxide CVD,Deposition,CVD-03,B
+8836cd37f917,Oxide CMP,CMP,CMP-02,A
+8836cd37f917,Post-CMP clean,Wet clean,WET-03,
+8836cd37f917,Source/drain implant,Implant,IMP-01,
+8836cd37f917,Anneal,Thermal,RTP-02,
+8836cd37f917,Probe test,Test,T2 (simulated),
+582d0744454f,Coat and expose,Lithography,SCAN-01,
+582d0744454f,Poly etch,Etch,ETCH-01,B
+582d0744454f,Oxide CVD,Deposition,CVD-02,B
+582d0744454f,Oxide CMP,CMP,CMP-02,A
+582d0744454f,Post-CMP clean,Wet clean,WET-01,
+582d0744454f,Source/drain implant,Implant,IMP-02,
+582d0744454f,Anneal,Thermal,RTP-02,
+582d0744454f,Probe test,Test,T3 (simulated),
+d03fed6be173,Coat and expose,Lithography,SCAN-02,
+d03fed6be173,Poly etch,Etch,ETCH-01,B
+d03fed6be173,Oxide CVD,Deposition,CVD-03,B
+d03fed6be173,Oxide CMP,CMP,CMP-02,A
+d03fed6be173,Post-CMP clean,Wet clean,WET-03,
+d03fed6be173,Source/drain implant,Implant,IMP-01,
+d03fed6be173,Anneal,Thermal,RTP-02,
+d03fed6be173,Probe test,Test,T4 (simulated),
+6f1d238c67b3,Coat and expose,Lithography,SCAN-01,
+6f1d238c67b3,Poly etch,Etch,ETCH-03,A
+6f1d238c67b3,Oxide CVD,Deposition,CVD-03,A
+6f1d238c67b3,Oxide CMP,CMP,CMP-01,A
+6f1d238c67b3,Post-CMP clean,Wet clean,WET-01,
+6f1d238c67b3,Source/drain implant,Implant,IMP-01,
+6f1d238c67b3,Anneal,Thermal,RTP-01,
+6f1d238c67b3,Probe test,Test,T1 (simulated),
+9cfce8b8652c,Coat and expose,Lithography,SCAN-03,
+9cfce8b8652c,Poly etch,Etch,ETCH-03,B
+9cfce8b8652c,Oxide CVD,Deposition,CVD-03,A
+9cfce8b8652c,Oxide CMP,CMP,CMP-01,A
+9cfce8b8652c,Post-CMP clean,Wet clean,WET-02,
+9cfce8b8652c,Source/drain implant,Implant,IMP-02,
+9cfce8b8652c,Anneal,Thermal,RTP-02,
+9cfce8b8652c,Probe test,Test,T2 (simulated),
+5e64a1dfe0c6,Coat and expose,Lithography,SCAN-03,
+5e64a1dfe0c6,Poly etch,Etch,ETCH-02,B
+5e64a1dfe0c6,Oxide CVD,Deposition,CVD-01,B
+5e64a1dfe0c6,Oxide CMP,CMP,CMP-01,B
+5e64a1dfe0c6,Post-CMP clean,Wet clean,WET-03,
+5e64a1dfe0c6,Source/drain implant,Implant,IMP-01,
+5e64a1dfe0c6,Anneal,Thermal,RTP-02,
+5e64a1dfe0c6,Probe test,Test,T3 (simulated),
+b19ee13a1418,Coat and expose,Lithography,SCAN-03,
+b19ee13a1418,Poly etch,Etch,ETCH-02,A
+b19ee13a1418,Oxide CVD,Deposition,CVD-02,A
+b19ee13a1418,Oxide CMP,CMP,CMP-02,B
+b19ee13a1418,Post-CMP clean,Wet clean,WET-01,
+b19ee13a1418,Source/drain implant,Implant,IMP-01,
+b19ee13a1418,Anneal,Thermal,RTP-02,
+b19ee13a1418,Probe test,Test,T4 (simulated),
+c133ffadf0ab,Coat and expose,Lithography,SCAN-03,
+c133ffadf0ab,Poly etch,Etch,ETCH-02,B
+c133ffadf0ab,Oxide CVD,Deposition,CVD-03,B
+c133ffadf0ab,Oxide CMP,CMP,CMP-02,A
+c133ffadf0ab,Post-CMP clean,Wet clean,WET-01,
+c133ffadf0ab,Source/drain implant,Implant,IMP-02,
+c133ffadf0ab,Anneal,Thermal,RTP-02,
+c133ffadf0ab,Probe test,Test,T1 (simulated),
+a18523f1e0c4,Coat and expose,Lithography,SCAN-02,
+a18523f1e0c4,Poly etch,Etch,ETCH-03,B
+a18523f1e0c4,Oxide CVD,Deposition,CVD-02,A
+a18523f1e0c4,Oxide CMP,CMP,CMP-01,B
+a18523f1e0c4,Post-CMP clean,Wet clean,WET-01,
+a18523f1e0c4,Source/drain implant,Implant,IMP-01,
+a18523f1e0c4,Anneal,Thermal,RTP-01,
+a18523f1e0c4,Probe test,Test,T2 (simulated),
+460969cd179f,Coat and expose,Lithography,SCAN-03,
+460969cd179f,Poly etch,Etch,ETCH-01,A
+460969cd179f,Oxide CVD,Deposition,CVD-02,A
+460969cd179f,Oxide CMP,CMP,CMP-02,B
+460969cd179f,Post-CMP clean,Wet clean,WET-03,
+460969cd179f,Source/drain implant,Implant,IMP-01,
+460969cd179f,Anneal,Thermal,RTP-02,
+460969cd179f,Probe test,Test,T3 (simulated),
+b6d36c5905bd,Coat and expose,Lithography,SCAN-01,
+b6d36c5905bd,Poly etch,Etch,ETCH-01,A
+b6d36c5905bd,Oxide CVD,Deposition,CVD-03,B
+b6d36c5905bd,Oxide CMP,CMP,CMP-02,A
+b6d36c5905bd,Post-CMP clean,Wet clean,WET-03,
+b6d36c5905bd,Source/drain implant,Implant,IMP-02,
+b6d36c5905bd,Anneal,Thermal,RTP-02,
+b6d36c5905bd,Probe test,Test,T4 (simulated),
+11da093a133d,Coat and expose,Lithography,SCAN-01,
+11da093a133d,Poly etch,Etch,ETCH-03,A
+11da093a133d,Oxide CVD,Deposition,CVD-02,A
+11da093a133d,Oxide CMP,CMP,CMP-02,B
+11da093a133d,Post-CMP clean,Wet clean,WET-03,
+11da093a133d,Source/drain implant,Implant,IMP-01,
+11da093a133d,Anneal,Thermal,RTP-02,
+11da093a133d,Probe test,Test,T1 (simulated),
+eef2efdc4dad,Coat and expose,Lithography,SCAN-01,
+eef2efdc4dad,Poly etch,Etch,ETCH-01,A
+eef2efdc4dad,Oxide CVD,Deposition,CVD-01,A
+eef2efdc4dad,Oxide CMP,CMP,CMP-01,A
+eef2efdc4dad,Post-CMP clean,Wet clean,WET-02,
+eef2efdc4dad,Source/drain implant,Implant,IMP-01,
+eef2efdc4dad,Anneal,Thermal,RTP-02,
+eef2efdc4dad,Probe test,Test,T2 (simulated),
+cd8d4890ec7d,Coat and expose,Lithography,SCAN-02,
+cd8d4890ec7d,Poly etch,Etch,ETCH-03,A
+cd8d4890ec7d,Oxide CVD,Deposition,CVD-02,B
+cd8d4890ec7d,Oxide CMP,CMP,CMP-01,B
+cd8d4890ec7d,Post-CMP clean,Wet clean,WET-03,
+cd8d4890ec7d,Source/drain implant,Implant,IMP-02,
+cd8d4890ec7d,Anneal,Thermal,RTP-01,
+cd8d4890ec7d,Probe test,Test,T3 (simulated),
+be1224e9f2c8,Coat and expose,Lithography,SCAN-01,
+be1224e9f2c8,Poly etch,Etch,ETCH-01,A
+be1224e9f2c8,Oxide CVD,Deposition,CVD-01,B
+be1224e9f2c8,Oxide CMP,CMP,CMP-01,A
+be1224e9f2c8,Post-CMP clean,Wet clean,WET-02,
+be1224e9f2c8,Source/drain implant,Implant,IMP-01,
+be1224e9f2c8,Anneal,Thermal,RTP-02,
+be1224e9f2c8,Probe test,Test,T4 (simulated),
+3f8806de4dec,Coat and expose,Lithography,SCAN-03,
+3f8806de4dec,Poly etch,Etch,ETCH-03,A
+3f8806de4dec,Oxide CVD,Deposition,CVD-02,B
+3f8806de4dec,Oxide CMP,CMP,CMP-02,B
+3f8806de4dec,Post-CMP clean,Wet clean,WET-02,
+3f8806de4dec,Source/drain implant,Implant,IMP-02,
+3f8806de4dec,Anneal,Thermal,RTP-01,
+3f8806de4dec,Probe test,Test,T1 (simulated),
+4954bbdae172,Coat and expose,Lithography,SCAN-03,
+4954bbdae172,Poly etch,Etch,ETCH-02,A
+4954bbdae172,Oxide CVD,Deposition,CVD-02,B
+4954bbdae172,Oxide CMP,CMP,CMP-01,B
+4954bbdae172,Post-CMP clean,Wet clean,WET-03,
+4954bbdae172,Source/drain implant,Implant,IMP-02,
+4954bbdae172,Anneal,Thermal,RTP-01,
+4954bbdae172,Probe test,Test,T2 (simulated),
+a42f8d2bd4ac,Coat and expose,Lithography,SCAN-02,
+a42f8d2bd4ac,Poly etch,Etch,ETCH-02,B
+a42f8d2bd4ac,Oxide CVD,Deposition,CVD-02,B
+a42f8d2bd4ac,Oxide CMP,CMP,CMP-01,A
+a42f8d2bd4ac,Post-CMP clean,Wet clean,WET-03,
+a42f8d2bd4ac,Source/drain implant,Implant,IMP-02,
+a42f8d2bd4ac,Anneal,Thermal,RTP-02,
+a42f8d2bd4ac,Probe test,Test,T3 (simulated),
+bf5ffbddaf0c,Coat and expose,Lithography,SCAN-03,
+bf5ffbddaf0c,Poly etch,Etch,ETCH-02,A
+bf5ffbddaf0c,Oxide CVD,Deposition,CVD-03,B
+bf5ffbddaf0c,Oxide CMP,CMP,CMP-01,A
+bf5ffbddaf0c,Post-CMP clean,Wet clean,WET-02,
+bf5ffbddaf0c,Source/drain implant,Implant,IMP-02,
+bf5ffbddaf0c,Anneal,Thermal,RTP-01,
+bf5ffbddaf0c,Probe test,Test,T4 (simulated),
+56233d34a593,Coat and expose,Lithography,SCAN-03,
+56233d34a593,Poly etch,Etch,ETCH-03,B
+56233d34a593,Oxide CVD,Deposition,CVD-03,A
+56233d34a593,Oxide CMP,CMP,CMP-01,B
+56233d34a593,Post-CMP clean,Wet clean,WET-03,
+56233d34a593,Source/drain implant,Implant,IMP-01,
+56233d34a593,Anneal,Thermal,RTP-02,
+56233d34a593,Probe test,Test,T1 (simulated),
+ecd0785afbe8,Coat and expose,Lithography,SCAN-02,
+ecd0785afbe8,Poly etch,Etch,ETCH-01,A
+ecd0785afbe8,Oxide CVD,Deposition,CVD-02,B
+ecd0785afbe8,Oxide CMP,CMP,CMP-02,A
+ecd0785afbe8,Post-CMP clean,Wet clean,WET-03,
+ecd0785afbe8,Source/drain implant,Implant,IMP-02,
+ecd0785afbe8,Anneal,Thermal,RTP-02,
+ecd0785afbe8,Probe test,Test,T2 (simulated),
+7623778d0404,Coat and expose,Lithography,SCAN-02,
+7623778d0404,Poly etch,Etch,ETCH-01,A
+7623778d0404,Oxide CVD,Deposition,CVD-02,B
+7623778d0404,Oxide CMP,CMP,CMP-01,B
+7623778d0404,Post-CMP clean,Wet clean,WET-03,
+7623778d0404,Source/drain implant,Implant,IMP-01,
+7623778d0404,Anneal,Thermal,RTP-01,
+7623778d0404,Probe test,Test,T3 (simulated),
+3db851458123,Coat and expose,Lithography,SCAN-01,
+3db851458123,Poly etch,Etch,ETCH-01,A
+3db851458123,Oxide CVD,Deposition,CVD-01,A
+3db851458123,Oxide CMP,CMP,CMP-02,B
+3db851458123,Post-CMP clean,Wet clean,WET-02,
+3db851458123,Source/drain implant,Implant,IMP-01,
+3db851458123,Anneal,Thermal,RTP-02,
+3db851458123,Probe test,Test,T4 (simulated),
+07d804234c16,Coat and expose,Lithography,SCAN-02,
+07d804234c16,Poly etch,Etch,ETCH-03,B
+07d804234c16,Oxide CVD,Deposition,CVD-03,B
+07d804234c16,Oxide CMP,CMP,CMP-01,A
+07d804234c16,Post-CMP clean,Wet clean,WET-02,
+07d804234c16,Source/drain implant,Implant,IMP-01,
+07d804234c16,Anneal,Thermal,RTP-02,
+07d804234c16,Probe test,Test,T1 (simulated),
+aae3fb44a635,Coat and expose,Lithography,SCAN-02,
+aae3fb44a635,Poly etch,Etch,ETCH-03,A
+aae3fb44a635,Oxide CVD,Deposition,CVD-03,B
+aae3fb44a635,Oxide CMP,CMP,CMP-02,A
+aae3fb44a635,Post-CMP clean,Wet clean,WET-01,
+aae3fb44a635,Source/drain implant,Implant,IMP-01,
+aae3fb44a635,Anneal,Thermal,RTP-02,
+aae3fb44a635,Probe test,Test,T2 (simulated),
+3610a73e9639,Coat and expose,Lithography,SCAN-02,
+3610a73e9639,Poly etch,Etch,ETCH-02,B
+3610a73e9639,Oxide CVD,Deposition,CVD-01,A
+3610a73e9639,Oxide CMP,CMP,CMP-01,B
+3610a73e9639,Post-CMP clean,Wet clean,WET-03,
+3610a73e9639,Source/drain implant,Implant,IMP-01,
+3610a73e9639,Anneal,Thermal,RTP-02,
+3610a73e9639,Probe test,Test,T3 (simulated),
+394253b92a62,Coat and expose,Lithography,SCAN-02,
+394253b92a62,Poly etch,Etch,ETCH-02,A
+394253b92a62,Oxide CVD,Deposition,CVD-01,A
+394253b92a62,Oxide CMP,CMP,CMP-02,A
+394253b92a62,Post-CMP clean,Wet clean,WET-03,
+394253b92a62,Source/drain implant,Implant,IMP-02,
+394253b92a62,Anneal,Thermal,RTP-02,
+394253b92a62,Probe test,Test,T4 (simulated),
+a69bce4d40db,Coat and expose,Lithography,SCAN-01,
+a69bce4d40db,Poly etch,Etch,ETCH-01,B
+a69bce4d40db,Oxide CVD,Deposition,CVD-03,B
+a69bce4d40db,Oxide CMP,CMP,CMP-01,A
+a69bce4d40db,Post-CMP clean,Wet clean,WET-01,
+a69bce4d40db,Source/drain implant,Implant,IMP-02,
+a69bce4d40db,Anneal,Thermal,RTP-02,
+a69bce4d40db,Probe test,Test,T1 (simulated),
+41c29784685a,Coat and expose,Lithography,SCAN-03,
+41c29784685a,Poly etch,Etch,ETCH-02,B
+41c29784685a,Oxide CVD,Deposition,CVD-02,A
+41c29784685a,Oxide CMP,CMP,CMP-02,B
+41c29784685a,Post-CMP clean,Wet clean,WET-02,
+41c29784685a,Source/drain implant,Implant,IMP-01,
+41c29784685a,Anneal,Thermal,RTP-02,
+41c29784685a,Probe test,Test,T2 (simulated),
+e5616987ba5e,Coat and expose,Lithography,SCAN-02,
+e5616987ba5e,Poly etch,Etch,ETCH-03,A
+e5616987ba5e,Oxide CVD,Deposition,CVD-03,B
+e5616987ba5e,Oxide CMP,CMP,CMP-01,B
+e5616987ba5e,Post-CMP clean,Wet clean,WET-03,
+e5616987ba5e,Source/drain implant,Implant,IMP-02,
+e5616987ba5e,Anneal,Thermal,RTP-02,
+e5616987ba5e,Probe test,Test,T3 (simulated),
+d720a0631c84,Coat and expose,Lithography,SCAN-03,
+d720a0631c84,Poly etch,Etch,ETCH-03,B
+d720a0631c84,Oxide CVD,Deposition,CVD-02,B
+d720a0631c84,Oxide CMP,CMP,CMP-02,A
+d720a0631c84,Post-CMP clean,Wet clean,WET-01,
+d720a0631c84,Source/drain implant,Implant,IMP-01,
+d720a0631c84,Anneal,Thermal,RTP-02,
+d720a0631c84,Probe test,Test,T4 (simulated),
+7d62a284e3fc,Coat and expose,Lithography,SCAN-01,
+7d62a284e3fc,Poly etch,Etch,ETCH-01,A
+7d62a284e3fc,Oxide CVD,Deposition,CVD-02,B
+7d62a284e3fc,Oxide CMP,CMP,CMP-02,A
+7d62a284e3fc,Post-CMP clean,Wet clean,WET-03,
+7d62a284e3fc,Source/drain implant,Implant,IMP-01,
+7d62a284e3fc,Anneal,Thermal,RTP-02,
+7d62a284e3fc,Probe test,Test,T1 (simulated),
+187b5cb95ff7,Coat and expose,Lithography,SCAN-01,
+187b5cb95ff7,Poly etch,Etch,ETCH-01,A
+187b5cb95ff7,Oxide CVD,Deposition,CVD-01,B
+187b5cb95ff7,Oxide CMP,CMP,CMP-02,B
+187b5cb95ff7,Post-CMP clean,Wet clean,WET-01,
+187b5cb95ff7,Source/drain implant,Implant,IMP-02,
+187b5cb95ff7,Anneal,Thermal,RTP-01,
+187b5cb95ff7,Probe test,Test,T2 (simulated),
+a3f3db9c8847,Coat and expose,Lithography,SCAN-02,
+a3f3db9c8847,Poly etch,Etch,ETCH-01,B
+a3f3db9c8847,Oxide CVD,Deposition,CVD-03,B
+a3f3db9c8847,Oxide CMP,CMP,CMP-01,A
+a3f3db9c8847,Post-CMP clean,Wet clean,WET-01,
+a3f3db9c8847,Source/drain implant,Implant,IMP-01,
+a3f3db9c8847,Anneal,Thermal,RTP-01,
+a3f3db9c8847,Probe test,Test,T3 (simulated),
+522a907fcbe7,Coat and expose,Lithography,SCAN-01,
+522a907fcbe7,Poly etch,Etch,ETCH-01,A
+522a907fcbe7,Oxide CVD,Deposition,CVD-02,A
+522a907fcbe7,Oxide CMP,CMP,CMP-01,B
+522a907fcbe7,Post-CMP clean,Wet clean,WET-03,
+522a907fcbe7,Source/drain implant,Implant,IMP-02,
+522a907fcbe7,Anneal,Thermal,RTP-02,
+522a907fcbe7,Probe test,Test,T4 (simulated),
+b91b8ec655c8,Coat and expose,Lithography,SCAN-01,
+b91b8ec655c8,Poly etch,Etch,ETCH-02,B
+b91b8ec655c8,Oxide CVD,Deposition,CVD-03,A
+b91b8ec655c8,Oxide CMP,CMP,CMP-01,B
+b91b8ec655c8,Post-CMP clean,Wet clean,WET-03,
+b91b8ec655c8,Source/drain implant,Implant,IMP-02,
+b91b8ec655c8,Anneal,Thermal,RTP-02,
+b91b8ec655c8,Probe test,Test,T1 (simulated),
+e5d693bb4802,Coat and expose,Lithography,SCAN-03,
+e5d693bb4802,Poly etch,Etch,ETCH-01,A
+e5d693bb4802,Oxide CVD,Deposition,CVD-03,A
+e5d693bb4802,Oxide CMP,CMP,CMP-02,B
+e5d693bb4802,Post-CMP clean,Wet clean,WET-01,
+e5d693bb4802,Source/drain implant,Implant,IMP-01,
+e5d693bb4802,Anneal,Thermal,RTP-01,
+e5d693bb4802,Probe test,Test,T2 (simulated),
+b5ca3f1209f3,Coat and expose,Lithography,SCAN-02,
+b5ca3f1209f3,Poly etch,Etch,ETCH-03,A
+b5ca3f1209f3,Oxide CVD,Deposition,CVD-03,B
+b5ca3f1209f3,Oxide CMP,CMP,CMP-01,B
+b5ca3f1209f3,Post-CMP clean,Wet clean,WET-03,
+b5ca3f1209f3,Source/drain implant,Implant,IMP-02,
+b5ca3f1209f3,Anneal,Thermal,RTP-02,
+b5ca3f1209f3,Probe test,Test,T3 (simulated),
+86b7fda39a5d,Coat and expose,Lithography,SCAN-01,
+86b7fda39a5d,Poly etch,Etch,ETCH-01,A
+86b7fda39a5d,Oxide CVD,Deposition,CVD-01,A
+86b7fda39a5d,Oxide CMP,CMP,CMP-02,A
+86b7fda39a5d,Post-CMP clean,Wet clean,WET-03,
+86b7fda39a5d,Source/drain implant,Implant,IMP-02,
+86b7fda39a5d,Anneal,Thermal,RTP-01,
+86b7fda39a5d,Probe test,Test,T4 (simulated),
+418d184a6f00,Coat and expose,Lithography,SCAN-02,
+418d184a6f00,Poly etch,Etch,ETCH-02,B
+418d184a6f00,Oxide CVD,Deposition,CVD-02,A
+418d184a6f00,Oxide CMP,CMP,CMP-01,A
+418d184a6f00,Post-CMP clean,Wet clean,WET-03,
+418d184a6f00,Source/drain implant,Implant,IMP-01,
+418d184a6f00,Anneal,Thermal,RTP-01,
+418d184a6f00,Probe test,Test,T1 (simulated),
+3f48017abed8,Coat and expose,Lithography,SCAN-01,
+3f48017abed8,Poly etch,Etch,ETCH-02,B
+3f48017abed8,Oxide CVD,Deposition,CVD-03,B
+3f48017abed8,Oxide CMP,CMP,CMP-02,A
+3f48017abed8,Post-CMP clean,Wet clean,WET-02,
+3f48017abed8,Source/drain implant,Implant,IMP-01,
+3f48017abed8,Anneal,Thermal,RTP-02,
+3f48017abed8,Probe test,Test,T2 (simulated),
+5e0dbdc08625,Coat and expose,Lithography,SCAN-03,
+5e0dbdc08625,Poly etch,Etch,ETCH-01,B
+5e0dbdc08625,Oxide CVD,Deposition,CVD-01,A
+5e0dbdc08625,Oxide CMP,CMP,CMP-02,B
+5e0dbdc08625,Post-CMP clean,Wet clean,WET-03,
+5e0dbdc08625,Source/drain implant,Implant,IMP-02,
+5e0dbdc08625,Anneal,Thermal,RTP-01,
+5e0dbdc08625,Probe test,Test,T3 (simulated),
+95929ea5d593,Coat and expose,Lithography,SCAN-02,
+95929ea5d593,Poly etch,Etch,ETCH-03,A
+95929ea5d593,Oxide CVD,Deposition,CVD-03,B
+95929ea5d593,Oxide CMP,CMP,CMP-02,A
+95929ea5d593,Post-CMP clean,Wet clean,WET-01,
+95929ea5d593,Source/drain implant,Implant,IMP-01,
+95929ea5d593,Anneal,Thermal,RTP-01,
+95929ea5d593,Probe test,Test,T4 (simulated),
