@@ -59,7 +59,7 @@ python process/wafer/export_model.py <wafer dir> reports/process/wafer models/pr
 python src/check_etch_twin.py    <wafer dir>                                            # NumPy twin check
 ```
 
-The Wafer model is in the demo app as the **Etch sensors** page (`app/pages/3_Etch_sensors.py`),
+The Wafer model is in the demo app as the **Etch sensors** page (`app/views/3_Etch_sensors.py`),
 scored by NumPy only (`src/etch_np.py`, `models/process/etch_np.npz`). Its example wafers are
 synthetic, drawn from group-average traces, because the raw data cannot be redistributed.
 

@@ -4,36 +4,115 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <title>Wafer map triage</title>
+  <meta name="description" content="Finds and names defect patterns on semiconductor wafer maps. Runs entirely in your browser." />
+  <link rel="icon" type="image/svg+xml" href="./app/static/mark.svg" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css" />
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("./app/static/plex-sans-400.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("./app/static/plex-sans-600.woff2") format("woff2"); }
+    body { margin: 0; background: #10222e; }
+    #loading { position: fixed; inset: 0; z-index: 10; overflow: auto; display: grid; grid-template-columns: auto minmax(0, 27rem); justify-content: center; align-content: center;
+      align-items: center; gap: 3.5rem; padding: 2rem 1.5rem; box-sizing: border-box; background: #10222e; color: #dbe6ec;
+      font: 400 1.0625rem/1.55 "IBM Plex Sans", system-ui, sans-serif; transition: opacity .35s; }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #loading h1 { font-size: 2.25rem; line-height: 1.15; font-weight: 600; margin: 0 0 .75rem; color: #f3f8fa; }
+    #loading p { margin: 0 0 1rem; text-wrap: pretty; }
+    #loading .status { font-size: .9375rem; color: #a9bfcc; margin: 0; }
+    #loading .status.failed { color: #ff9d8b; }
+    #loading canvas { width: min(20rem, 62vw); height: min(20rem, 62vw); display: block; }
+    @media (max-width: 720px) {
+      #loading { grid-template-columns: minmax(0, 27rem); gap: 1.75rem; }
+      #loading h1 { font-size: 1.75rem; }
+    }
+  </style>
 </head>
 <body>
   <div id="root"></div>
+  <div id="loading">
+    <canvas id="wafer" width="640" height="640" aria-hidden="true"></canvas>
+    <div>
+      <h1>Wafer map triage</h1>
+      <p>Finds and names defect patterns on semiconductor wafer maps. The models run inside this tab, so your files are never uploaded.</p>
+      <p class="status" id="status" role="status">Loading the app. The first visit takes 20 to 40 seconds.</p>
+    </div>
+  </div>
+  <script>
+    // Loading screen: a wafer being probed die by die, row by row, until the app's first page is up.
+    (function () {
+      const box = document.getElementById("loading"), status = document.getElementById("status");
+      const g = document.getElementById("wafer").getContext("2d"), N = 27, S = 640 / N, c = (N - 1) / 2;
+      const dies = [];
+      for (let y = 0; y < N; y++) for (let i = 0; i < N; i++) {
+        const x = y % 2 ? N - 1 - i : i;   // back and forth, the way a prober steps
+        if (Math.hypot(x - c, y - c) < c - 0.2) dies.push([x, y]);
+      }
+      const patterns = [
+        (x, y) => Math.abs(Math.hypot(x - 1, y - 27) - 17) < 0.62 && x > 5,                    // scratch
+        (x, y) => { const r = Math.hypot(x - c, y - c); return r > 4.2 && r < 7 && !(x < c - 1 && y > c + 1); },   // donut
+        (x, y) => Math.hypot(x - c, y - c) > 10.6 && x > c + 2 && y > c - 3,                   // edge-loc
+        (x, y) => Math.hypot(x - c, y - c) < 3.1,                                              // center
+      ];
+      const noise = (x, y, k) => { const v = Math.sin(x * 12.9898 + y * 78.233 + k * 37.7) * 43758.5453; return v - Math.floor(v) < 0.035; };
+      const draw = ([x, y], colour) => { g.fillStyle = colour; g.fillRect(x * S + 1.5, y * S + 1.5, S - 3, S - 3); };
+      const result = ([x, y], k) => patterns[k](x, y) || noise(x, y, k) ? "#ef6a55" : "#7fa3b9";
+      let k = 0, n = 0, last = 0, over = false;
+      dies.forEach((d) => draw(d, "#1d3443"));
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) dies.forEach((d) => draw(d, result(d, 0)));
+      else requestAnimationFrame(function step(t) {
+        if (over) return;
+        if (!last) last = t;
+        const due = Math.min(Math.floor((t - last) / 9), dies.length + 130);   // about 5 s a wafer, then a short hold
+        for (; n < Math.min(due, dies.length); n++) draw(dies[n], result(dies[n], k));
+        if (due >= dies.length + 130) { k = (k + 1) % patterns.length; n = 0; last = t; g.clearRect(0, 0, 640, 640); dies.forEach((d) => draw(d, "#1d3443")); }
+        requestAnimationFrame(step);
+      });
+      const slow = setTimeout(() => { status.textContent = "Still loading. A slow connection can take a minute or two."; }, 45000);
+      const seen = new MutationObserver(() => {
+        if (document.querySelector(".Toastify__toast--error")) { seen.disconnect(); over = true; return window.loadingFailed("startup error"); }
+        if (!document.querySelector('#root [data-testid="stMain"] h1, #root [data-testid="stException"]')) return;
+        seen.disconnect(); clearTimeout(slow); over = true; box.classList.add("done"); setTimeout(() => box.remove(), 400);
+      });
+      seen.observe(document.body, { childList: true, subtree: true });
+      window.loadingFailed = (e) => {
+        console.error(e); clearTimeout(slow); status.classList.add("failed");
+        status.textContent = "The app could not load. Check your connection, then reload the page. It needs a current version of Chrome, Edge, Firefox or Safari.";
+      };
+    })();
+  </script>
   <script type="module">
-    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
     const files = [
-      "app/streamlit_app.py", "app/demo_batch.npz",
-      "app/pages/0_Try_your_own_maps.py", "src/image_map.py",
+      "app/streamlit_app.py", "app/home.py", "app/ui.py", "app/demo_batch.npz",
+      "app/static/logo.svg", "app/static/mark.svg",
+      "app/static/plex-sans-400.woff2", "app/static/plex-sans-500.woff2", "app/static/plex-sans-600.woff2", "app/static/plex-mono-400.woff2",
+      "app/views/0_Try_your_own_maps.py", "src/image_map.py",
       "app/demo_own/SYN-LOT1.stdf", "app/demo_own/SYN-LOT2_w03.e142.xml", "app/demo_own/SYN-LOT3_w07.csv",
-      "app/demo_own/scratch_plot.png", "app/demo_own/donut_screenshot.jpg", "app/demo_own/truth.json", "app/pages/1_Reviewer_workspace.py", "app/demo_review.npz",
-      "app/pages/2_Trends.py", "app/demo_history.sqlite", "app/demo_product_config.json",
+      "app/demo_own/scratch_plot.png", "app/demo_own/donut_screenshot.jpg", "app/demo_own/truth.json", "app/views/1_Reviewer_workspace.py", "app/demo_review.npz",
+      "app/views/2_Trends.py", "app/demo_history.sqlite", "app/demo_product_config.json",
       "app/demo_bins/LOT1-5e0dbd.stdf", "app/demo_bins/LOT2-872b72.stdf", "app/demo_bins/LOT3-3bb7e4.stdf",
       "src/fab_io.py", "src/product_config.py", "src/bin_pattern.py", "src/trends.py", "src/results_store.py",
       "models/final/sensitivity.json",
       "src/wt_infer_np.py", "src/wt_shape_np.py",
       "models/final/model_np.npz", "models/final/checker_np.npz", "models/final/multilabel_np.npz", "models/final/multilabel_synth_np.npz", "models/final/similar_bank.npz", "models/final/calibration.json", "models/final/known_shapes.json",
       "models/final/novelty_ref.npz", "reports/calibration.png",
-      "app/pages/4_Process_causes.py", "app/demo_routes.csv", "src/process_causes.py", "src/commonality.py", "reports/commonality_eval.json",
-      "app/pages/3_Etch_sensors.py", "src/etch_np.py",
+      "app/views/4_Process_causes.py", "app/demo_routes.csv", "src/process_causes.py", "src/commonality.py", "reports/commonality_eval.json",
+      "app/views/3_Etch_sensors.py", "src/etch_np.py",
       "models/process/etch_np.npz", "models/process/etch_meta.json", "models/process/etch_demo.npz",
     ];
-    mount(
-      {
-        requirements: ["matplotlib", "pillow"],
-        entrypoint: "app/streamlit_app.py",
-        files: Object.fromEntries(files.map((f) => [f, { url: "./" + f }])),
-      },
-      document.getElementById("root"),
-    );
+    try {
+      const { mount } = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js");
+      mount(
+        {
+          requirements: ["pillow"],
+          entrypoint: "app/streamlit_app.py",
+          files: {
+            ...Object.fromEntries(files.map((f) => [f, { url: "./" + f }])),
+            ".streamlit/config.toml": { url: "./app/config.toml" },   // published without the dot folder, which hosts may not serve
+          },
+          disableProgressToasts: true,   // the loading screen says it
+        },
+        document.getElementById("root"),
+      );
+    } catch (e) { window.loadingFailed(e); }
   </script>
 </body>
 </html>

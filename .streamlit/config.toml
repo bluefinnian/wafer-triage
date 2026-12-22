@@ -1,0 +1,59 @@
+# Look of the app, locally and on the hosted demo (hf_space/index.html loads this same file).
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+font = "'IBM Plex Sans', system-ui, sans-serif"
+codeFont = "'IBM Plex Mono', ui-monospace, monospace"
+baseRadius = "6px"
+buttonRadius = "6px"
+headingFontSizes = ["2.25rem", "1.6rem", "1.25rem"]
+headingFontWeights = [600, 600, 600]
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/plex-sans-400.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/plex-sans-500.woff2"
+weight = 500
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/plex-sans-600.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/plex-mono-400.woff2"
+weight = 400
+
+[theme.light]
+primaryColor = "#1f6f9f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef2f5"
+textColor = "#15242e"
+borderColor = "#d5dee4"
+
+[theme.light.sidebar]
+backgroundColor = "#10222e"
+secondaryBackgroundColor = "#1d3443"
+textColor = "#dbe6ec"
+borderColor = "#2a4354"
+primaryColor = "#6db3dc"
+
+[theme.dark]
+primaryColor = "#4a9fd0"
+backgroundColor = "#0f1a21"
+secondaryBackgroundColor = "#1a2932"
+textColor = "#e3ebef"
+borderColor = "#2c3e49"
+
+[theme.dark.sidebar]
+backgroundColor = "#0a1319"
+secondaryBackgroundColor = "#172730"
+textColor = "#dbe6ec"
+borderColor = "#22333d"
+primaryColor = "#6db3dc"

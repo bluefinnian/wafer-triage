@@ -6,7 +6,8 @@ import numpy as np
 import streamlit as st
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "app")]
+import ui
 try:
     import torch  # noqa: F401  (full install)
     from wt_infer import Triage
@@ -18,9 +19,7 @@ from image_map import read_image
 IN_BROWSER = sys.platform == "emscripten"
 DEMO = os.path.join(ROOT, "app", "demo_own")
 IMG_EXT = (".png", ".jpg", ".jpeg", ".bmp", ".gif", ".webp", ".tif", ".tiff")
-COL = np.array([[242, 242, 242], [127, 167, 217], [192, 57, 43]], np.uint8)
 
-st.set_page_config(page_title="Try it on your own maps", layout="wide")
 
 
 @st.cache_resource
@@ -32,36 +31,36 @@ def is_image(name, data):
     return name.lower().endswith(IMG_EXT) or data[:8].startswith((b"\x89PNG", b"\xff\xd8", b"GIF8", b"BM", b"RIFF", b"II*\x00", b"MM\x00*"))
 
 
-def picture(m, px=150):
-    m = np.asarray(m); s = max(1, px // max(m.shape)); return np.repeat(np.repeat(COL[np.clip(m, 0, 2)], s, 0), s, 1)
-
-
-st.title("Try it on your own maps")
+ui.page("Try it on your own maps", "Drop in tester files or even a screenshot of a wafer map. Each wafer gets a call (defect or none), "
+        "the defect types found, and a confidence.")
 if IN_BROWSER:
     st.success("**Your files stay on your computer.** This page runs entirely inside your browser tab (Python compiled to WebAssembly). "
                "Files you choose are read and scored in the tab and are never uploaded to any server, including this website's. "
-               "To check: once the page has loaded, turn off Wi-Fi and drop a file in; it still works.")
+               "To check: once the page has loaded, turn off Wi-Fi and drop a file in; it still works.", icon=":material/lock:")
 else:
     st.success("**Your files stay on this machine.** This copy of the app runs on the computer that started it; files are read and scored "
-               "there and sent nowhere else.")
-st.markdown("Drop in one or more files. Accepted: **STDF V4** wafer-sort files (`.stdf`, `.std`), **SEMI E142** map XML, "
-            "**CSV** die lists (columns `x`, `y` and `pass` or `bin`; optional `lot`, `wafer`, `product`), `.npz` maps (one 2-D array of "
-            "0 = no die, 1 = pass, 2 = fail per wafer) and **pictures of wafer maps** (PNG, JPEG, BMP, GIF: an exported plot or a screenshot "
-            "cropped to the map). Each wafer gets a call (defect or none), the defect types found, and a confidence.")
-
+               "there and sent nowhere else.", icon=":material/lock:")
 ss = st.session_state
-c1, c2 = st.columns([3, 2])
-ups = c1.file_uploader("Your wafer files", accept_multiple_files=True,
-                       type=["stdf", "std", "xml", "e142", "csv", "txt", "npz", "png", "jpg", "jpeg", "bmp", "gif", "webp", "tif", "tiff"])
+c1, c2 = st.columns([3, 2], gap="large")
+with c1:
+    ups = st.file_uploader("Your wafer files", accept_multiple_files=True,
+                           type=["stdf", "std", "xml", "e142", "csv", "txt", "npz", "png", "jpg", "jpeg", "bmp", "gif", "webp", "tif", "tiff"])
+    with st.expander("Which files work"):
+        st.markdown("- **STDF V4** wafer-sort files (`.stdf`, `.std`)\n- **SEMI E142** map XML\n"
+                    "- **CSV** die lists: columns `x`, `y` and `pass` or `bin`; optional `lot`, `wafer`, `product`\n"
+                    "- `.npz` maps: one 2-D array of 0 = no die, 1 = pass, 2 = fail per wafer\n"
+                    "- **Pictures of wafer maps** (PNG, JPEG, BMP, GIF): an exported plot or a screenshot cropped to the map")
 with c2:
-    st.write("No files to hand? Use the examples: one STDF lot of 10 wafers, an E142 map, a CSV die list and two pictures, "
-             "all drawn by the synthetic map generator (so the right answers are known).")
-    if st.button("Use the example files"):
+    st.markdown("**No files to hand?** The examples are one STDF lot of 10 wafers, an E142 map, a CSV die list and two pictures, "
+                "all drawn by the synthetic map generator, so the right answers are known.")
+    b1, b2 = st.columns(2)
+    if b1.button("Use the example files", type="primary", width="stretch"):
         ss.own_demo = True
     if os.path.isdir(DEMO):
-        for f in sorted(os.listdir(DEMO)):
-            if f != "truth.json":
-                st.download_button("Download " + f, open(os.path.join(DEMO, f), "rb").read(), file_name=f, key="dl_" + f)
+        with b2.popover("Download them", width="stretch"):
+            for f in sorted(os.listdir(DEMO)):
+                if f != "truth.json":
+                    st.download_button(f, open(os.path.join(DEMO, f), "rb").read(), file_name=f, key="dl_" + f, icon=":material/download:", type="tertiary")
 
 files = [(u.name, u.getvalue()) for u in ups] if ups else []
 truth = {}
@@ -98,7 +97,12 @@ for p in problems: st.error("Could not read " + p)
 if not maps: st.stop()
 
 tri = load()
-rows, _ = tri.triage(maps)
+parts, bar = [], st.progress(0.0, text="Scoring %d wafers" % len(maps))
+for i in range(0, len(maps), ui.CHUNK):
+    time.sleep(0.02)   # in the browser build this lets the page draw the progress bar
+    parts.append(tri.triage(maps[i:i + ui.CHUNK])[0])
+    bar.progress(min(i + ui.CHUNK, len(maps)) / len(maps), text="Scored %d of %d wafers" % (min(i + ui.CHUNK, len(maps)), len(maps)))
+bar.empty(); rows = ui.join_scored(parts, True)
 elapsed = time.time() - t0
 out = []
 for r in sorted(rows, key=lambda r: r["index"]):
@@ -119,39 +123,42 @@ for r in sorted(rows, key=lambda r: r["index"]):
     out.append(row)
 
 n_def = sum(o["defect"] for o in out)
-m1, m2, m3 = st.columns(3)
-m1.metric("Wafers", len(out)); m2.metric("Called a defect", n_def); m3.metric("Time to read and score", "%.1f s" % elapsed)
-st.dataframe(out, hide_index=True, width="stretch")
+ui.tiles(("Wafers", len(out)), ("Called a defect", n_def), ("Time to read and score", "%.1f s" % elapsed))
 
-buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
-d1, d2 = st.columns(2)
-d1.download_button("Download results (CSV)", buf.getvalue(), file_name="wafer_triage_results.csv")
-d2.download_button("Download results (JSON)", json.dumps(out, indent=1), file_name="wafer_triage_results.json")
-
-st.subheader("Maps, defects first")
+st.subheader("Maps, defects first", anchor=False); ui.pass_fail_key()
 order = sorted(range(len(out)), key=lambda k: -out[k]["p_any_defect"])
-cols = st.columns(6)
-for j, k in enumerate(order[:60]):
-    cols[j % 6].image(picture(maps[k]), caption="%s: %s" % (out[k]["wafer"], out[k]["call"]))
+ui.gallery([{"map": maps[k], "title": out[k]["call"], "note": out[k]["wafer"]} for k in order[:60]], width=140)
+
+st.subheader("All wafers", anchor=False)
+shown = [{**o, "p_any_defect": 100 * o["p_any_defect"], "confidence": 100 * o["confidence"]} for o in out]
+st.dataframe(shown, hide_index=True, width="stretch", column_config={
+    "wafer": "Wafer", "call": "Call", "defect": "Defect", "p_any_defect": ui.percent_column("P(any defect)"), "confidence": ui.percent_column("Confidence"),
+    "caution": st.column_config.TextColumn("Caution", width="medium"), "grid": "Grid", "dies": "Dies", "failing": "Failing", "source": "Source",
+    "true (example)": "True (example)"})
+buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
+with st.container(horizontal=True):
+    st.download_button("Download results (CSV)", buf.getvalue(), file_name="wafer_triage_results.csv", icon=":material/download:")
+    st.download_button("Download results (JSON)", json.dumps(out, indent=1), file_name="wafer_triage_results.json", icon=":material/download:")
 
 if img_info:
-    st.subheader("How your pictures were read")
+    st.subheader("How your pictures were read", anchor=False)
     st.caption("A picture is turned into a die grid by finding the background, the passing and failing colours and the die size. "
                "Check that the grid on the right matches your picture. If it doesn't, set the number of dies across and down, "
                "or swap the colours, and the wafer is scored again.")
     for name, (data, info) in img_info.items():
-        a, b, c = st.columns([2, 2, 3])
-        a.image(data, caption=name, width=220)
-        k = names.index(name); b.image(picture(maps[k], 220), caption="read as %d x %d dies" % tuple(maps[k].shape))
+        a, b, c = st.columns([2, 2, 3], gap="large")
+        a.image(data, caption=name, width=240)
+        k = names.index(name)
+        with b: ui.show_wafer(maps[k], max_width=250); st.caption("read as %d x %d dies" % tuple(maps[k].shape))
         with c:
             col = info["colours"]
-            st.markdown("Failing colour: <span style='background:rgb%s'>&nbsp;&nbsp;&nbsp;&nbsp;</span> &nbsp; passing colour: "
-                        "<span style='background:rgb%s'>&nbsp;&nbsp;&nbsp;&nbsp;</span> &nbsp; grid confidence %.2f"
-                        % (tuple(col["fail"]), tuple(col["good"]), info["grid_confidence"]), unsafe_allow_html=True)
+            ui.key(("rgb%s" % (tuple(int(v) for v in col["fail"]),), "read as failing"), ("rgb%s" % (tuple(int(v) for v in col["good"]),), "read as passing"))
+            st.caption("Grid confidence %.2f" % info["grid_confidence"])
             o = ss.setdefault("img_override", {}).setdefault(name, {})
             with st.form("fix_" + name):
-                dx = st.number_input("Dies across", 0, 400, int(o.get("dies_x") or maps[k].shape[1]), key="dx_" + name)
-                dy = st.number_input("Dies down", 0, 400, int(o.get("dies_y") or maps[k].shape[0]), key="dy_" + name)
+                n1, n2 = st.columns(2)
+                dx = n1.number_input("Dies across", 0, 400, int(o.get("dies_x") or maps[k].shape[1]), key="dx_" + name)
+                dy = n2.number_input("Dies down", 0, 400, int(o.get("dies_y") or maps[k].shape[0]), key="dy_" + name)
                 sw = st.checkbox("Swap failing and passing colours", value=bool(o.get("swap")), key="sw_" + name)
                 if st.form_submit_button("Re-read this picture"):
                     o.update(dies_x=int(dx) or None, dies_y=int(dy) or None, swap=sw); st.rerun()

@@ -62,6 +62,6 @@ def test_demo_routes_find_planted_cause():
 
 def test_page_runs():
     st_testing = pytest.importorskip("streamlit.testing.v1")
-    at = st_testing.AppTest.from_file(os.path.join(ROOT, "app", "pages", "4_Process_causes.py"), default_timeout=60).run()
+    at = st_testing.AppTest.from_file(os.path.join(ROOT, "app", "views", "4_Process_causes.py"), default_timeout=60).run()
     assert not at.exception
     assert any("ETCH-02 chamber B" in e.value for e in at.error)
