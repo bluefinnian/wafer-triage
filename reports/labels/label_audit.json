@@ -1,0 +1,87 @@
+{
+ "rule": "(fixed before looking at the outcome counts):\n   review says the given label is right ............................... keep\n   review names the same class as the model ........................... relabel to that class\n   review names a third class, or no clear call ........................ exclude (no two sources agree on a label)\n   flagged with suggested-class probability < 0.8 (not reviewed) ....... keep (model alone is not enough to override)\n   identical map elsewhere with a different label ...................... exclude",
+ "labelled_maps": 172950,
+ "oof_macro_f1": 0.8267850607160177,
+ "confident_learning_thresholds": {
+  "none": 0.9340000152587891,
+  "Center": 0.8799999952316284,
+  "Donut": 0.8330000042915344,
+  "Edge-Loc": 0.7549999952316284,
+  "Edge-Ring": 0.9599999785423279,
+  "Loc": 0.6259999871253967,
+  "Near-full": 0.949999988079071,
+  "Random": 0.8799999952316284,
+  "Scratch": 0.5540000200271606
+ },
+ "flagged": 1530,
+ "reviewed": 922,
+ "identical_map_label_conflicts": 28,
+ "review_calls": {
+  "K": 206,
+  "?": 587,
+  "Center": 16,
+  "Edge-Loc": 32,
+  "none": 14,
+  "Scratch": 6,
+  "Random": 57,
+  "Edge-Ring": 4
+ },
+ "status_by_split": {
+  "exclude/test": 85,
+  "exclude/train": 469,
+  "exclude/validation": 77,
+  "keep/test": 106,
+  "keep/train": 575,
+  "keep/validation": 132,
+  "relabel/test": 32,
+  "relabel/train": 65,
+  "relabel/validation": 10
+ },
+ "relabel_pairs": {
+  "none -> Random": 45,
+  "Loc -> Edge-Loc": 24,
+  "none -> Center": 6,
+  "Edge-Loc -> none": 6,
+  "Loc -> none": 6,
+  "Loc -> Center": 5,
+  "Loc -> Scratch": 5,
+  "Edge-Ring -> Edge-Loc": 4,
+  "Center -> none": 2,
+  "Donut -> Center": 1,
+  "Edge-Loc -> Random": 1,
+  "none -> Scratch": 1,
+  "none -> Edge-Loc": 1
+ },
+ "exclude_by_original": {
+  "none": 275,
+  "Loc": 115,
+  "Edge-Loc": 100,
+  "Center": 45,
+  "Scratch": 43,
+  "Edge-Ring": 38,
+  "Donut": 9,
+  "Random": 6
+ },
+ "review_agreement_with_model": {
+  "same_class_as_model": 107,
+  "keeps_given_label": 206,
+  "third_class": 22,
+  "unclear": 587
+ },
+ "shipped_cnn_on_test": {
+  "test_maps": 25935,
+  "errors_original_labels": 981,
+  "errors_on_relabelled_maps_where_model_matches_new_label": 32,
+  "errors_on_excluded_maps": 81,
+  "errors_remaining_on_cleaned_labels": 868,
+  "macro_f1_original": 0.8261511877071561,
+  "macro_f1_cleaned": 0.8454912378984321,
+  "no_review_cnn_threshold": 0.02091878652572632,
+  "missed_defects_original": 27,
+  "miss_rate_original": 0.00705144946461217,
+  "missed_defects_cleaned": 15,
+  "miss_rate_cleaned": 0.003942181340341655,
+  "good_flagged_original": 0.2445037546367502,
+  "good_flagged_cleaned": 0.2424132456339306
+ }
+}

@@ -1,0 +1,2405 @@
+{
+"how": "Blind review of all 400 flagged MixedWM38 maps at native 52x52 (runs/review_mwm sheets), given set shown, model set hidden; reviewer = Claude (AI). Every flagged Normal map showed only a few scattered fails (given label right). On the flagged mixed maps no listed component was clearly absent and no extra component clearly present; the disputed parts (mostly a Loc under heavy background noise) could not be confirmed or ruled out by eye.",
+"calls": [
+{
+"review_number": 0,
+"index": 35152,
+"given": "Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 1,
+"index": 35966,
+"given": "Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 2,
+"index": 9918,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 3,
+"index": 23615,
+"given": "Donut+Scratch",
+"call": "?"
+},
+{
+"review_number": 4,
+"index": 21751,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 5,
+"index": 7163,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 6,
+"index": 27126,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 7,
+"index": 30824,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 8,
+"index": 27973,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 9,
+"index": 14332,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 10,
+"index": 226,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 11,
+"index": 34295,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 12,
+"index": 6334,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 13,
+"index": 2082,
+"given": "Center+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 14,
+"index": 8534,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 15,
+"index": 31187,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 16,
+"index": 34437,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 17,
+"index": 16077,
+"given": "Donut+Edge-Ring",
+"call": "?"
+},
+{
+"review_number": 18,
+"index": 10928,
+"given": "Center+Loc",
+"call": "?"
+},
+{
+"review_number": 19,
+"index": 5537,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 20,
+"index": 6348,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 21,
+"index": 28435,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 22,
+"index": 9525,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 23,
+"index": 19419,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 24,
+"index": 34138,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 25,
+"index": 17545,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 26,
+"index": 29536,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 27,
+"index": 10907,
+"given": "Center+Loc",
+"call": "?"
+},
+{
+"review_number": 28,
+"index": 6926,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 29,
+"index": 34489,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 30,
+"index": 18226,
+"given": "Donut+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 31,
+"index": 22899,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 32,
+"index": 31236,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 33,
+"index": 7566,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 34,
+"index": 34595,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 35,
+"index": 17859,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 36,
+"index": 34098,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 37,
+"index": 1792,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 38,
+"index": 34581,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 39,
+"index": 27954,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 40,
+"index": 27979,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 41,
+"index": 17505,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 42,
+"index": 9096,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 43,
+"index": 34598,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 44,
+"index": 6093,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 45,
+"index": 31436,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 46,
+"index": 15517,
+"given": "Donut+Edge-Ring+Scratch",
+"call": "?"
+},
+{
+"review_number": 47,
+"index": 5306,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 48,
+"index": 34717,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 49,
+"index": 17682,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 50,
+"index": 6227,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 51,
+"index": 7264,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 52,
+"index": 9033,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 53,
+"index": 27980,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 54,
+"index": 32495,
+"given": "Loc",
+"call": "?"
+},
+{
+"review_number": 55,
+"index": 13433,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 56,
+"index": 7867,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 57,
+"index": 34225,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 58,
+"index": 34753,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 59,
+"index": 17511,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 60,
+"index": 738,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 61,
+"index": 32862,
+"given": "Loc",
+"call": "?"
+},
+{
+"review_number": 62,
+"index": 9523,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 63,
+"index": 27488,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 64,
+"index": 6697,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 65,
+"index": 17464,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 66,
+"index": 18423,
+"given": "Donut+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 67,
+"index": 31572,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 68,
+"index": 28527,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 69,
+"index": 27829,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 70,
+"index": 27683,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 71,
+"index": 21538,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 72,
+"index": 21473,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 73,
+"index": 16019,
+"given": "Donut+Edge-Ring",
+"call": "?"
+},
+{
+"review_number": 74,
+"index": 10071,
+"given": "Center+Loc",
+"call": "?"
+},
+{
+"review_number": 75,
+"index": 9453,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 76,
+"index": 29737,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 77,
+"index": 19919,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 78,
+"index": 13918,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 79,
+"index": 36154,
+"given": "Edge-Ring+Scratch",
+"call": "?"
+},
+{
+"review_number": 80,
+"index": 31750,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 81,
+"index": 27212,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 82,
+"index": 8763,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 83,
+"index": 8316,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 84,
+"index": 27927,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 85,
+"index": 21388,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 86,
+"index": 31783,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 87,
+"index": 3062,
+"given": "Center+Edge-Ring+Scratch",
+"call": "?"
+},
+{
+"review_number": 88,
+"index": 19840,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 89,
+"index": 17290,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 90,
+"index": 32902,
+"given": "Loc",
+"call": "?"
+},
+{
+"review_number": 91,
+"index": 23773,
+"given": "Donut+Scratch",
+"call": "?"
+},
+{
+"review_number": 92,
+"index": 5943,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 93,
+"index": 6631,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 94,
+"index": 5031,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 95,
+"index": 8350,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 96,
+"index": 14415,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 97,
+"index": 9567,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 98,
+"index": 6989,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 99,
+"index": 31277,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 100,
+"index": 961,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 101,
+"index": 18034,
+"given": "Donut+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 102,
+"index": 6994,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 103,
+"index": 27709,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 104,
+"index": 30377,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 105,
+"index": 2261,
+"given": "Center+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 106,
+"index": 6195,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 107,
+"index": 20188,
+"given": "Donut+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 108,
+"index": 11075,
+"given": "Center+Scratch",
+"call": "?"
+},
+{
+"review_number": 109,
+"index": 9058,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 110,
+"index": 9100,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 111,
+"index": 3183,
+"given": "Center+Edge-Ring+Scratch",
+"call": "?"
+},
+{
+"review_number": 112,
+"index": 22375,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 113,
+"index": 27681,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 114,
+"index": 30166,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 115,
+"index": 24861,
+"given": "Donut",
+"call": "?"
+},
+{
+"review_number": 116,
+"index": 7953,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 117,
+"index": 8296,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 118,
+"index": 32205,
+"given": "Loc",
+"call": "?"
+},
+{
+"review_number": 119,
+"index": 7929,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 120,
+"index": 29150,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 121,
+"index": 34135,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 122,
+"index": 34171,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 123,
+"index": 21027,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 124,
+"index": 34052,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 125,
+"index": 31774,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 126,
+"index": 5471,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 127,
+"index": 5310,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 128,
+"index": 5452,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 129,
+"index": 14153,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 130,
+"index": 29148,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 131,
+"index": 31583,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 132,
+"index": 29318,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 133,
+"index": 30713,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 134,
+"index": 7203,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 135,
+"index": 30244,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 136,
+"index": 5276,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 137,
+"index": 3774,
+"given": "Center+Edge-Ring+Scratch",
+"call": "?"
+},
+{
+"review_number": 138,
+"index": 9121,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 139,
+"index": 7605,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 140,
+"index": 27806,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 141,
+"index": 21607,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 142,
+"index": 21602,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 143,
+"index": 7801,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 144,
+"index": 30586,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 145,
+"index": 30025,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 146,
+"index": 34657,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 147,
+"index": 34683,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 148,
+"index": 3187,
+"given": "Center+Edge-Ring+Scratch",
+"call": "?"
+},
+{
+"review_number": 149,
+"index": 29767,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 150,
+"index": 27729,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 151,
+"index": 20122,
+"given": "Donut+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 152,
+"index": 9749,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 153,
+"index": 1612,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 154,
+"index": 21202,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 155,
+"index": 10460,
+"given": "Center+Loc",
+"call": "?"
+},
+{
+"review_number": 156,
+"index": 31252,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 157,
+"index": 5204,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 158,
+"index": 34515,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 159,
+"index": 30692,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 160,
+"index": 27045,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 161,
+"index": 6177,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 162,
+"index": 34398,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 163,
+"index": 28118,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 164,
+"index": 35502,
+"given": "Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 165,
+"index": 18880,
+"given": "Donut+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 166,
+"index": 13373,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 167,
+"index": 31150,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 168,
+"index": 35455,
+"given": "Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 169,
+"index": 33929,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 170,
+"index": 5579,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 171,
+"index": 21059,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 172,
+"index": 28972,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 173,
+"index": 9768,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 174,
+"index": 7277,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 175,
+"index": 3904,
+"given": "Center+Edge-Ring+Scratch",
+"call": "?"
+},
+{
+"review_number": 176,
+"index": 36290,
+"given": "Edge-Ring+Scratch",
+"call": "?"
+},
+{
+"review_number": 177,
+"index": 2025,
+"given": "Center+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 178,
+"index": 18311,
+"given": "Donut+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 179,
+"index": 22634,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 180,
+"index": 612,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 181,
+"index": 34569,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 182,
+"index": 21835,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 183,
+"index": 28209,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 184,
+"index": 29296,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 185,
+"index": 19579,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 186,
+"index": 27802,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 187,
+"index": 14218,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 188,
+"index": 13184,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 189,
+"index": 34239,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 190,
+"index": 33958,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 191,
+"index": 31932,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 192,
+"index": 34538,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 193,
+"index": 29046,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 194,
+"index": 19384,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 195,
+"index": 34442,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 196,
+"index": 32439,
+"given": "Loc",
+"call": "?"
+},
+{
+"review_number": 197,
+"index": 9150,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 198,
+"index": 19719,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 199,
+"index": 35804,
+"given": "Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 200,
+"index": 13228,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 201,
+"index": 14466,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 202,
+"index": 34027,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 203,
+"index": 27506,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 204,
+"index": 931,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 205,
+"index": 5625,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 206,
+"index": 34461,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 207,
+"index": 13658,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 208,
+"index": 22437,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 209,
+"index": 1931,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 210,
+"index": 34064,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 211,
+"index": 30569,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 212,
+"index": 5793,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 213,
+"index": 34058,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 214,
+"index": 5008,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 215,
+"index": 27768,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 216,
+"index": 6709,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 217,
+"index": 22882,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 218,
+"index": 9742,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 219,
+"index": 5664,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 220,
+"index": 8470,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 221,
+"index": 25329,
+"given": "Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 222,
+"index": 34856,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 223,
+"index": 25438,
+"given": "Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 224,
+"index": 19313,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 225,
+"index": 34726,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 226,
+"index": 34802,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 227,
+"index": 5848,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 228,
+"index": 30760,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 229,
+"index": 34644,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 230,
+"index": 9387,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 231,
+"index": 34231,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 232,
+"index": 25155,
+"given": "Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 233,
+"index": 7183,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 234,
+"index": 28944,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 235,
+"index": 14719,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 236,
+"index": 27986,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 237,
+"index": 21766,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 238,
+"index": 14358,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 239,
+"index": 17854,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 240,
+"index": 17888,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 241,
+"index": 27674,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 242,
+"index": 31665,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 243,
+"index": 1738,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 244,
+"index": 27231,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 245,
+"index": 34550,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 246,
+"index": 21574,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 247,
+"index": 6256,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 248,
+"index": 9991,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 249,
+"index": 34546,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 250,
+"index": 18650,
+"given": "Donut+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 251,
+"index": 20652,
+"given": "Donut+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 252,
+"index": 21706,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 253,
+"index": 28451,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 254,
+"index": 25241,
+"given": "Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 255,
+"index": 19493,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 256,
+"index": 25761,
+"given": "Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 257,
+"index": 17495,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 258,
+"index": 34012,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 259,
+"index": 9186,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 260,
+"index": 31928,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 261,
+"index": 28266,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 262,
+"index": 17025,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 263,
+"index": 22143,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 264,
+"index": 34537,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 265,
+"index": 5359,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 266,
+"index": 22280,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 267,
+"index": 34852,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 268,
+"index": 18878,
+"given": "Donut+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 269,
+"index": 27497,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 270,
+"index": 9923,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 271,
+"index": 28097,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 272,
+"index": 17674,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 273,
+"index": 1226,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 274,
+"index": 22914,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 275,
+"index": 5532,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 276,
+"index": 34348,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 277,
+"index": 21498,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 278,
+"index": 6973,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 279,
+"index": 8346,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 280,
+"index": 7624,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 281,
+"index": 28915,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 282,
+"index": 7156,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 283,
+"index": 5081,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 284,
+"index": 21358,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 285,
+"index": 29039,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 286,
+"index": 4175,
+"given": "Center+Edge-Ring",
+"call": "?"
+},
+{
+"review_number": 287,
+"index": 34432,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 288,
+"index": 34421,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 289,
+"index": 32086,
+"given": "Loc",
+"call": "?"
+},
+{
+"review_number": 290,
+"index": 8035,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 291,
+"index": 9324,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 292,
+"index": 14003,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 293,
+"index": 27558,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 294,
+"index": 28876,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 295,
+"index": 35363,
+"given": "Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 296,
+"index": 13573,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 297,
+"index": 6998,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 298,
+"index": 13062,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 299,
+"index": 7242,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 300,
+"index": 23896,
+"given": "Donut+Scratch",
+"call": "?"
+},
+{
+"review_number": 301,
+"index": 30061,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 302,
+"index": 8175,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 303,
+"index": 28711,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 304,
+"index": 5363,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 305,
+"index": 30292,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 306,
+"index": 2142,
+"given": "Center+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 307,
+"index": 9634,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 308,
+"index": 19347,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 309,
+"index": 34615,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 310,
+"index": 2846,
+"given": "Center+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 311,
+"index": 19615,
+"given": "Donut+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 312,
+"index": 33905,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 313,
+"index": 5106,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 314,
+"index": 9010,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 315,
+"index": 34626,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 316,
+"index": 8376,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 317,
+"index": 30481,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 318,
+"index": 13742,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 319,
+"index": 6047,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 320,
+"index": 32712,
+"given": "Loc",
+"call": "?"
+},
+{
+"review_number": 321,
+"index": 4078,
+"given": "Center+Edge-Ring",
+"call": "?"
+},
+{
+"review_number": 322,
+"index": 5896,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 323,
+"index": 34830,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 324,
+"index": 21787,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 325,
+"index": 27105,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 326,
+"index": 28893,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 327,
+"index": 10513,
+"given": "Center+Loc",
+"call": "?"
+},
+{
+"review_number": 328,
+"index": 18676,
+"given": "Donut+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 329,
+"index": 21214,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 330,
+"index": 27038,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 331,
+"index": 9751,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 332,
+"index": 29036,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 333,
+"index": 2777,
+"given": "Center+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 334,
+"index": 17803,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 335,
+"index": 13500,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 336,
+"index": 34631,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 337,
+"index": 18575,
+"given": "Donut+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 338,
+"index": 33996,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 339,
+"index": 29360,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 340,
+"index": 26104,
+"given": "Edge-Ring",
+"call": "?"
+},
+{
+"review_number": 341,
+"index": 2031,
+"given": "Center+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 342,
+"index": 9232,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 343,
+"index": 5868,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 344,
+"index": 34456,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 345,
+"index": 11370,
+"given": "Center+Scratch",
+"call": "?"
+},
+{
+"review_number": 346,
+"index": 29632,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 347,
+"index": 8267,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 348,
+"index": 17266,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 349,
+"index": 8599,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 350,
+"index": 8154,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 351,
+"index": 25729,
+"given": "Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 352,
+"index": 13199,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 353,
+"index": 33926,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 354,
+"index": 28001,
+"given": "Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 355,
+"index": 27297,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 356,
+"index": 21561,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 357,
+"index": 6140,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 358,
+"index": 21272,
+"given": "Donut+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 359,
+"index": 30672,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 360,
+"index": 27356,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 361,
+"index": 1961,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 362,
+"index": 34763,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 363,
+"index": 5009,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 364,
+"index": 31767,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 365,
+"index": 34727,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 366,
+"index": 13565,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 367,
+"index": 792,
+"given": "Center+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 368,
+"index": 34476,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 369,
+"index": 33948,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 370,
+"index": 6588,
+"given": "Center+Edge-Loc+Loc",
+"call": "?"
+},
+{
+"review_number": 371,
+"index": 34256,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 372,
+"index": 32293,
+"given": "Loc",
+"call": "?"
+},
+{
+"review_number": 373,
+"index": 34450,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 374,
+"index": 17332,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 375,
+"index": 13684,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 376,
+"index": 29466,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 377,
+"index": 29413,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 378,
+"index": 33933,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 379,
+"index": 5188,
+"given": "Center+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 380,
+"index": 27172,
+"given": "Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 381,
+"index": 17343,
+"given": "Donut+Edge-Loc+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 382,
+"index": 13327,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 383,
+"index": 10443,
+"given": "Center+Loc",
+"call": "?"
+},
+{
+"review_number": 384,
+"index": 7241,
+"given": "Center+Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 385,
+"index": 29572,
+"given": "Edge-Ring+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 386,
+"index": 34177,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 387,
+"index": 13916,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 388,
+"index": 22658,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 389,
+"index": 30040,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 390,
+"index": 9597,
+"given": "Center+Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 391,
+"index": 22025,
+"given": "Donut+Loc",
+"call": "?"
+},
+{
+"review_number": 392,
+"index": 30833,
+"given": "Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 393,
+"index": 14477,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 394,
+"index": 31969,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 395,
+"index": 31894,
+"given": "Loc+Scratch",
+"call": "?"
+},
+{
+"review_number": 396,
+"index": 8709,
+"given": "Center+Edge-Ring+Loc",
+"call": "?"
+},
+{
+"review_number": 397,
+"index": 34255,
+"given": "Normal",
+"call": "K"
+},
+{
+"review_number": 398,
+"index": 14338,
+"given": "Donut+Edge-Loc",
+"call": "?"
+},
+{
+"review_number": 399,
+"index": 13600,
+"given": "Donut+Edge-Loc+Scratch",
+"call": "?"
+}
+]
+}

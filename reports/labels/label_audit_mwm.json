@@ -1,0 +1,12 @@
+{
+ "maps": 38015,
+ "value3_maps_excluded": 105,
+ "oof_exact_set_rate": 0.9613558427855448,
+ "flagged": 400,
+ "review": {
+  "keep_unverified": 342,
+  "keep_confirmed": 58
+ },
+ "duplicate_label_conflicts": 0,
+ "relabel_pairs": {}
+}
