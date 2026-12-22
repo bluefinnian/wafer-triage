@@ -5,7 +5,7 @@ resampled traces, trained on the 1,194 wafers of the Olszewski CMU etch data) sc
 It runs on NumPy only (src/etch_np.py), so the page also works in the in-browser demo.
 The raw etch data has no licence, so the examples here are synthetic wafers built from group averages.
 """
-import io, os, sys
+import os, sys
 
 import numpy as np
 import pandas as pd
@@ -15,6 +15,7 @@ import altair as alt
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "app")]
 import ui
+from table_text import read_rows
 from etch_np import EtchModel, SENSOR_NAMES, SENSOR_FILES, features, read_sensor_file
 
 MD = os.path.join(ROOT, "models", "process")
@@ -58,17 +59,34 @@ def sensor_chart(i, s, meta, colour):
 
 def parse_upload(files):
     """Either one CSV with the six sensor columns, or six raw files ending .6 .7 .8 .11 .12 .15."""
-    if len(files) == 1 and files[0].name.lower().endswith(".csv"):
-        df = pd.read_csv(files[0])
-        missing = [c for c in SENSOR_NAMES if c not in df.columns]
+    if any(f.name.lower().endswith(".csv") for f in files):
+        if len(files) > 1: raise ValueError("One wafer at a time: with a CSV, remove the other files from the list above")
+        cols, rows = read_rows(files[0].getvalue())
+        missing = [c for c in SENSOR_NAMES if c not in cols]
         if missing:
             raise ValueError("CSV is missing columns: " + ", ".join(missing))
-        return [df[c].dropna().to_numpy(np.float32) for c in SENSOR_NAMES]
+        out = []
+        for c in SENSOR_NAMES:
+            v = [(ln, r[c]) for ln, r in rows if r[c].lower() not in ("", "nan")]
+            for ln, t in v:
+                try: ok = np.isfinite(float(t))
+                except ValueError: ok = False
+                if not ok: raise ValueError("Line %d: %s is '%s', not a number" % (ln, c, t))
+            out.append(np.array([float(t) for _, t in v], np.float32))
+        short = [c for c, v in zip(SENSOR_NAMES, out) if len(v) < 2]
+        if short: raise ValueError("Each sensor needs at least 2 samples; too few for: " + ", ".join(short))
+        return out
     by_suffix = {f.name.rsplit(".", 1)[-1]: f for f in files if "." in f.name}
     missing = [s for s in SENSOR_FILES if s not in by_suffix]
     if missing:
         raise ValueError("Missing sensor files ending ." + ", .".join(missing))
-    return [read_sensor_file(by_suffix[s].getvalue().decode("utf-8", "replace")) for s in SENSOR_FILES]
+    out = []
+    for s in SENSOR_FILES:
+        try: v = read_sensor_file(by_suffix[s].getvalue().decode("utf-8", "replace"))
+        except ValueError: v = np.array([])
+        if len(v) < 2 or not np.isfinite(v).all(): raise ValueError("%s is not a sensor file: it needs one number per line, at least 2 lines" % by_suffix[s].name)
+        out.append(v)
+    return out
 
 
 m = load_model(); meta = m.meta; demo = load_demo()

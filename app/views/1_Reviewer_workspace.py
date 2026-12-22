@@ -3,7 +3,7 @@ confirmed wafers, accept or correct the call with the keyboard, look at whole lo
 (reviews/corrections.csv plus the map itself) as labelled data for retraining.
 Input: tester files (STDF, SEMI E142 XML, CSV), or .npz with one 2-D map per array (values 0/1/2, arrays named
 LOT__WAFER). Files with bin codes also get a bin view: which bins the flagged pattern is made of."""
-import os, sys, io, csv, json, time, hashlib, datetime, tempfile
+import os, sys, csv, hashlib, datetime
 import numpy as np
 import streamlit as st
 
@@ -19,7 +19,7 @@ except ImportError:  # in-browser demo: NumPy twins, checked by src/check_numpy_
     from wt_infer_np import Triage, CLASSES
     from wt_shape_np import features, explain
 IN_BROWSER = sys.platform == "emscripten"
-from fab_io import read_any
+from fab_io import read_upload
 from product_config import ProductConfig, apply_good_bins
 from bin_pattern import pattern_bins, pattern_mask
 
@@ -49,18 +49,25 @@ def bin_colours(m, b):
 def hexc(c): return "#%02x%02x%02x" % tuple(int(v) for v in c)
 
 
-def load_files(files, pc):
-    """Tester files -> names, maps, bins (None when the file has pass/fail only), products."""
-    names, maps, bins, prods = [], [], [], []
-    for name, data in files:
-        with tempfile.TemporaryDirectory() as d:
-            p = os.path.join(d, os.path.basename(name)); open(p, "wb").write(data)
-            for w in read_any(p):
-                apply_good_bins(w, pc.good_bins(w.meta.get("product")))
-                names.append("%s__%s" % (w.meta.get("lot") or os.path.splitext(os.path.basename(name))[0], w.meta.get("wafer") or len(names) + 1))
-                maps.append(w.map); prods.append(w.meta.get("product", ""))
-                bins.append(None if w.meta.get("bin_kind") == "pass_fail" else w.bins)
-    return names, maps, bins, prods
+def load_batch(files, pc, name):
+    """Tester files -> the batch in ss: names, maps, bins (None when a file has pass/fail only) and products."""
+    names, maps, bins, prods, problems = [], [], [], [], []
+    for fn, data in files:
+        try: got, said = read_upload(fn, data)
+        except Exception as e: problems.append("%s: %s" % (fn, e)); continue   # one unreadable file should not stop the rest
+        problems += ["%s, in part: %s" % (fn, s) for s in said]
+        for w in got:
+            apply_good_bins(w, pc.good_bins(w.meta.get("product")))
+            names.append("%s__%s" % (w.meta.get("lot") or os.path.splitext(fn)[0], w.meta.get("wafer") or len(names) + 1))
+            maps.append(w.map); prods.append(w.meta.get("product", ""))
+            bins.append(None if w.meta.get("bin_kind") == "pass_fail" else w.bins)
+    ss.update(pc=pc, names=ui.unique(names), maps=maps, bins=bins, prods=prods, problems=problems, batch_name=name[:120],
+              batch_id=ui.fingerprint(files), pos=0)
+    ss.pop("rows", None)
+
+
+def forget_batch():
+    for k in ("maps", "rows", "batch_id"): ss.pop(k, None)
 
 
 def lot_of(name): return name.split("__")[0] if "__" in name else "(no lot)"
@@ -85,7 +92,7 @@ def log_review(r, reviewer_types, note):
         w = csv.DictWriter(f, fieldnames=FIELDS)
         if new: w.writeheader()
         w.writerow(rec)
-    ss.done[r["name"]] = rec["reviewer_types"]
+    done[r["name"]] = rec["reviewer_types"]
 
 
 tri = load(); ss = st.session_state
@@ -99,50 +106,47 @@ with st.sidebar:
 
 PC_PATH = os.environ.get("WT_PRODUCT_CONFIG"); DEMO_PC = os.path.join(ROOT, "app", "demo_product_config.json")
 ups = st.file_uploader("Wafer files: STDF, SEMI E142 XML, CSV, or .npz maps (name arrays LOT__WAFER for the lot view)",
-                       type=["stdf", "std", "xml", "csv", "npz"], accept_multiple_files=True)
-key = tuple(sorted(u.name for u in ups)) if ups else None
-if ups and ss.get("batch_key") != key:
-    try:
-        ss.pc = ProductConfig(PC_PATH or "", os.path.join(ROOT, "models", "final"))
-        ss.names, ss.maps, ss.bins, ss.prods = load_files([(u.name, u.getvalue()) for u in ups], ss.pc)
-    except ValueError as e: st.error("Could not read the files: %s" % e); st.stop()
-    ss.batch_key = key; ss.batch_name = ", ".join(key)[:120]; ss.pop("rows", None)
-elif not ups and "maps" not in ss:
+                       type=["stdf", "std", "xml", "csv", "npz"], accept_multiple_files=True, key="rev_files",
+                       on_change=lambda: ss.rev_files or forget_batch())   # all files removed: back to the start
+if ups:
+    files = [(u.name, u.getvalue()) for u in ups]
+    if ss.get("batch_id") != ui.fingerprint(files):
+        load_batch(files, ProductConfig(PC_PATH or "", os.path.join(ROOT, "models", "final")), ", ".join(n for n, _ in files))
+if "maps" not in ss:
     d1, d2 = st.columns(2)
     if d1.button("Load the demo batch (3 WM-811K test lots)", type="primary", width="stretch"):
-        z = np.load(os.path.join(ROOT, "app", "demo_review.npz"), allow_pickle=False); ss.pc = ProductConfig("", None)
-        ss.batch_name = "demo_review.npz"; ss.names = list(z.files); ss.maps = [z[k] for k in ss.names]; ss.bins = [None] * len(ss.maps)
-        ss.prods = [""] * len(ss.maps); ss.pop("rows", None); st.rerun()
+        load_batch([("demo_review.npz", open(os.path.join(ROOT, "app", "demo_review.npz"), "rb").read())], ProductConfig("", None), "demo_review.npz"); st.rerun()
     if d2.button("Load the demo lots with bin codes (STDF, bins simulated)", width="stretch"):
-        dd = os.path.join(ROOT, "app", "demo_bins"); ss.pc = ProductConfig(DEMO_PC, os.path.join(ROOT, "models", "final"))
-        ss.names, ss.maps, ss.bins, ss.prods = load_files([(f, open(os.path.join(dd, f), "rb").read()) for f in sorted(os.listdir(dd))], ss.pc)
-        ss.batch_name = "demo_bins (STDF)"; ss.pop("rows", None); st.rerun()
+        dd = os.path.join(ROOT, "app", "demo_bins")
+        load_batch([(f, open(os.path.join(dd, f), "rb").read()) for f in sorted(os.listdir(dd))],
+                   ProductConfig(DEMO_PC, os.path.join(ROOT, "models", "final")), "demo_bins (STDF)"); st.rerun()
     st.caption("Upload files or load a demo batch."); st.stop()
+if not ups: st.sidebar.button("Choose another batch", on_click=forget_batch, icon=":material/arrow_back:")
+for p in ss.problems: st.error("Could not read " + p)
+if not ss.maps: st.stop()
 
-bad = [n for n, m in zip(ss.names, ss.maps) if m.ndim != 2 or not np.isin(np.unique(m), [0, 1, 2]).all()]
-if bad: st.error("Not 2-D maps with values 0/1/2: %s" % ", ".join(bad[:10])); st.stop()
 if "rows" not in ss:
-    parts, bar, n = [], st.progress(0.0, text="Scoring %d wafers" % len(ss.maps)), len(ss.maps)
-    for i in range(0, n, ui.CHUNK):
-        time.sleep(0.02)   # in the browser build this lets the page draw the progress bar
-        parts.append(tri.triage(ss.maps[i:i + ui.CHUNK])[0])
-        bar.progress(min(i + ui.CHUNK, n) / n, text="Scored %d of %d wafers" % (min(i + ui.CHUNK, n), n))
-    bar.empty(); rows = ui.join_scored(parts, True)
+    rows = ui.score(tri, ss.maps, True)
     for r in rows: r["name"] = ss.names[r["index"]]
-    ss.rows = sorted(rows, key=lambda r: r["index"]); ss.pos = 0
+    ss.rows = sorted(rows, key=lambda r: r["index"])
+done = ss.done.setdefault(ss.batch_id, {})   # reviewed wafers of this batch: another batch can use the same wafer names
 
-def flagged(r): return r["predicted"] not in ("none", "clean") or r["reason"] != "model"
+def flagged(r): return r["predicted"] != "clean" and (r["predicted"] != "none" or r["reason"] != "model")   # clean: no failing die at all
 queue = [r for r in ss.rows if scope == "All wafers" or flagged(r)]
-todo = [r for r in queue if r["name"] not in ss.done]
-ui.tiles(("Wafers in batch", len(ss.rows)), ("In queue", len(queue)), ("Reviewed", len([r for r in queue if r["name"] in ss.done])), ("Left", len(todo)))
+if ss.get("scope") != scope:   # stay on the same wafer when the queue changes
+    here = next((i for i, r in enumerate(queue) if r["name"] == ss.get("here")), 0); ss.pos = here; ss.scope = scope
+todo = [r for r in queue if r["name"] not in done]
+ui.tiles(("Wafers in batch", len(ss.rows)), ("In queue", len(queue)), ("Reviewed", len([r for r in queue if r["name"] in done])), ("Left", len(todo)))
 
 if IN_BROWSER:
     st.caption("This demo runs in your browser: saved reviews last only while this tab is open. Use **Download corrections (CSV)** "
                "on the Corrections log tab to keep them.")
 tab_q, tab_lot, tab_log = st.tabs(["Review queue", "Lot view", "Corrections log"])
-with tab_q:
-    if not queue: st.success("Nothing flagged in this batch."); st.stop()
-    ss.pos = min(ss.pos, len(queue) - 1); r = queue[ss.pos]; m = ss.maps[r["index"]]
+def review_queue():
+    if not queue: st.success("Nothing flagged in this batch."); return
+    if not todo: st.success("Every wafer in this queue is reviewed. The Corrections log tab has the results.")
+    ss.pos = min(ss.pos, len(queue) - 1); r = queue[ss.pos]; ss.here = r["name"]; m = ss.maps[r["index"]]
+    wk = "%s_%d" % (ss.batch_id, r["index"])
     left, mid, right = st.columns([1.3, 1.3, 1.1], gap="large")
     with left:
         st.subheader(r["name"].replace("__", " / "), anchor=False)
@@ -170,11 +174,11 @@ with tab_q:
         if Q is not None:
             st.markdown("**Type scores** (multi-label model)")
             for j in np.argsort(-Q[0])[:4]: st.progress(float(Q[0, j]), text="%s %.0f%%" % (TYPES[j], 100 * Q[0, j]))
-        if r["name"] in ss.done: st.info("Already reviewed: %s" % ss.done[r["name"]])
+        if r["name"] in done: st.info("Already reviewed: %s" % done[r["name"]])
         default = [t for t in call.split(" + ") if t in CHOICES] or ["none"]
-        try: pick = st.pills("Correct types", CHOICES, selection_mode="multi", default=default, key="pick_%s" % r["name"], wrap=True)
-        except TypeError: pick = st.pills("Correct types", CHOICES, selection_mode="multi", default=default, key="pick_%s" % r["name"])
-        note = st.text_input("Note (optional)", key="note_%s" % r["name"])
+        try: pick = st.pills("Correct types", CHOICES, selection_mode="multi", default=default, key="pick_" + wk, wrap=True)
+        except TypeError: pick = st.pills("Correct types", CHOICES, selection_mode="multi", default=default, key="pick_" + wk)
+        note = st.text_input("Note (optional)", key="note_" + wk)
         b1, b2 = st.columns(2)
         with b1: acc = button("Accept", "acc", "a", type="primary", width="stretch")
         with b2: save = button("Save correction", "save", "s", width="stretch")
@@ -192,6 +196,8 @@ with tab_q:
         sims = tri.similar(m)
         ui.gallery([{"map": s["map"], "title": " + ".join(s["labels"]), "note": s["source"]} for s in sims], width=92)
 
+
+with tab_q: review_queue()
 with tab_lot:
     lots = sorted({lot_of(n) for n in ss.names})
     lot = st.selectbox("Lot", lots)
@@ -202,7 +208,7 @@ with tab_lot:
     st.caption("Red ring: flagged for review.")
     st.markdown("**%d wafers.** Calls: %s" % (len(lr), ", ".join("%s %d" % kv for kv in sorted(counts.items(), key=lambda kv: -kv[1]))))
     ui.gallery([{"map": ss.maps[r["index"]], "title": r["name"].split("__")[-1], "flag": flagged(r),
-                 "note": r.get("defect_types", r["predicted"]) + (" (reviewed)" if r["name"] in ss.done else "")} for r in lr], width=120)
+                 "note": r.get("defect_types", r["predicted"]) + (" (reviewed)" if r["name"] in done else "")} for r in lr], width=120)
 
 with tab_log:
     if os.path.exists(LOG):

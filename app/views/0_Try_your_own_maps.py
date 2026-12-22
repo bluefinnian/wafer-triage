@@ -1,7 +1,7 @@
 """Try it on your own maps: drop in tester files (STDF, SEMI E142 XML, CSV die list), .npz maps or plain pictures of
 wafer maps (PNG, JPEG, BMP, GIF) and get a call for every wafer, with the defect types found, in a few seconds.
 In the browser build (Hugging Face Space, stlite) all reading and scoring happens inside the browser tab."""
-import os, sys, io, csv, json, time, tempfile
+import os, sys, io, csv, json, time
 import numpy as np
 import streamlit as st
 
@@ -13,7 +13,7 @@ try:
     from wt_infer import Triage
 except ImportError:  # in-browser demo: NumPy twin of the same models (src/check_numpy_twin.py)
     from wt_infer_np import Triage
-from fab_io import read_any
+from fab_io import check_map, read_upload
 from image_map import read_image
 
 IN_BROWSER = sys.platform == "emscripten"
@@ -70,40 +70,33 @@ if not files and ss.get("own_demo"):
 if not files:
     st.info("Waiting for files."); st.stop()
 
-t0 = time.time()
-names, maps, notes, problems, img_info = [], [], [], [], {}
-for name, data in files:
-    try:
-        if is_image(name, data):
-            o = ss.get("img_override", {}).get(name, {})
-            kw = dict(dies_x=o.get("dies_x"), dies_y=o.get("dies_y"))
-            if o.get("swap"):   # the reader picked the wrong colour as failing: swap the two die colours
-                c0 = read_image(data)[1]["colours"]; kw.update(fail_rgb=c0["good"], good_rgb=c0["fail"])
-            m, info = read_image(data, **kw)
-            img_info[name] = (data, info)
-            names.append(name); maps.append(m)
-            notes.append("picture read as %dx%d dies%s" % (*m.shape, "" if info["grid_confidence"] >= 0.4 else "; die grid uncertain, please check"))
-        else:
-            with tempfile.TemporaryDirectory() as d:
-                p = os.path.join(d, os.path.basename(name)); open(p, "wb").write(data)
-                got = read_any(p)
-            if not got: raise ValueError("no wafer maps found")
-            for w in got:
-                lot = w.meta.get("lot") or os.path.splitext(name)[0]; wid = w.meta.get("wafer") or str(len(names) + 1)
-                names.append("%s/%s" % (lot, wid)); maps.append(w.map); notes.append(w.meta.get("source", name))
-    except Exception as e:  # one unreadable file should not stop the rest
-        problems.append("%s: %s" % (name, e))
+files = list(zip(ui.unique([n for n, _ in files]), [d for _, d in files])); fixes = ss.setdefault("img_override", {})
+pid = {name: ui.fingerprint([(name, data)]) for name, data in files if is_image(name, data)}   # a changed picture starts without old fixes
+own_key = (ui.fingerprint(files), json.dumps([fixes.get(p) for p in pid.values()]))
+if ss.get("own_key") != own_key:   # read and score once per set of files, not on every click
+    t0 = time.time(); names, maps, notes, problems, img_info = [], [], [], [], {}
+    for name, data in files:
+        try:
+            if name in pid:
+                o = fixes.get(pid[name], {}); kw = dict(dies_x=o.get("dies_x"), dies_y=o.get("dies_y"))
+                if o.get("swap"):   # the reader picked the wrong colour as failing: swap the two die colours
+                    c0 = read_image(data)[1]["colours"]; kw.update(fail_rgb=c0["good"], good_rgb=c0["fail"])
+                m, info = read_image(data, **kw); m = check_map(m)
+                img_info[name] = (data, info, len(maps)); names.append(name); maps.append(m)
+                notes.append("picture read as %dx%d dies%s" % (*m.shape, "" if info["grid_confidence"] >= 0.4 else "; die grid uncertain, please check"))
+            else:
+                got, said = read_upload(name, data); problems += ["%s, in part: %s" % (name, s) for s in said]
+                for w in got:
+                    lot = w.meta.get("lot") or os.path.splitext(name)[0]; wid = w.meta.get("wafer") or str(len(names) + 1)
+                    names.append("%s/%s" % (lot, wid)); maps.append(w.map); notes.append(name)
+        except Exception as e:  # one unreadable file should not stop the rest
+            problems.append("%s: %s" % (name, e))
+    rows = ui.score(load(), maps, True) if maps else []
+    ss.own = (ui.unique(names), maps, notes, problems, img_info, rows, time.time() - t0); ss.own_key = own_key
+names, maps, notes, problems, img_info, rows, elapsed = ss.own
 for p in problems: st.error("Could not read " + p)
 if not maps: st.stop()
 
-tri = load()
-parts, bar = [], st.progress(0.0, text="Scoring %d wafers" % len(maps))
-for i in range(0, len(maps), ui.CHUNK):
-    time.sleep(0.02)   # in the browser build this lets the page draw the progress bar
-    parts.append(tri.triage(maps[i:i + ui.CHUNK])[0])
-    bar.progress(min(i + ui.CHUNK, len(maps)) / len(maps), text="Scored %d of %d wafers" % (min(i + ui.CHUNK, len(maps)), len(maps)))
-bar.empty(); rows = ui.join_scored(parts, True)
-elapsed = time.time() - t0
 out = []
 for r in sorted(rows, key=lambda r: r["index"]):
     i = r["index"]; m = maps[i]; pred = r["predicted"]; caution = ""
@@ -145,23 +138,22 @@ if img_info:
     st.caption("A picture is turned into a die grid by finding the background, the passing and failing colours and the die size. "
                "Check that the grid on the right matches your picture. If it doesn't, set the number of dies across and down, "
                "or swap the colours, and the wafer is scored again.")
-    for name, (data, info) in img_info.items():
+    for name, (data, info, k) in img_info.items():
         a, b, c = st.columns([2, 2, 3], gap="large")
         a.image(data, caption=name, width=240)
-        k = names.index(name)
         with b: ui.show_wafer(maps[k], max_width=250); st.caption("read as %d x %d dies" % tuple(maps[k].shape))
         with c:
             col = info["colours"]
             ui.key(("rgb%s" % (tuple(int(v) for v in col["fail"]),), "read as failing"), ("rgb%s" % (tuple(int(v) for v in col["good"]),), "read as passing"))
             st.caption("Grid confidence %.2f" % info["grid_confidence"])
-            o = ss.setdefault("img_override", {}).setdefault(name, {})
-            with st.form("fix_" + name):
+            p = pid[name]; o = fixes.get(p, {})
+            with st.form("fix_" + p):
                 n1, n2 = st.columns(2)
-                dx = n1.number_input("Dies across", 0, 400, int(o.get("dies_x") or maps[k].shape[1]), key="dx_" + name)
-                dy = n2.number_input("Dies down", 0, 400, int(o.get("dies_y") or maps[k].shape[0]), key="dy_" + name)
-                sw = st.checkbox("Swap failing and passing colours", value=bool(o.get("swap")), key="sw_" + name)
+                dx = n1.number_input("Dies across", 0, 400, int(o.get("dies_x") or maps[k].shape[1]), key="dx_" + p)
+                dy = n2.number_input("Dies down", 0, 400, int(o.get("dies_y") or maps[k].shape[0]), key="dy_" + p)
+                sw = st.checkbox("Swap failing and passing colours", value=bool(o.get("swap")), key="sw_" + p)
                 if st.form_submit_button("Re-read this picture"):
-                    o.update(dies_x=int(dx) or None, dies_y=int(dy) or None, swap=sw); st.rerun()
+                    fixes[p] = dict(dies_x=int(dx) or None, dies_y=int(dy) or None, swap=sw); st.rerun()
 
 with st.expander("What the calls mean and how far to trust them"):
     st.markdown(

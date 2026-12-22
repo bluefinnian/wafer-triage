@@ -50,7 +50,7 @@ st.header("2. Which tool do the affected wafers have in common?", anchor=False)
 up = st.file_uploader("Route history from your MES (CSV: lot, step, tool, and optionally chamber and area)", type=["csv"])
 if up is not None:
     try:
-        routes = load_routes(up.getvalue().decode("utf-8-sig")); src = up.name
+        routes = load_routes(up.getvalue()); src = up.name
     except Exception as e:
         st.error(f"Could not read that route file: {e}"); st.stop()
 else:

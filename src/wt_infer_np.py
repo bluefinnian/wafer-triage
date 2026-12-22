@@ -161,7 +161,8 @@ class Triage:
             t = self._types(Q, over, i)
             if t is not None: r["defect_types"] = " + ".join(t) if t else "none"
             if not (np.asarray(m) == 2).any():
-                r.update(route="auto", reason="clean: no failing dies", predicted="clean", needs_human=0.0)
+                r.update(route="auto", reason="clean: no failing dies", predicted="clean", needs_human=0.0, p_any_defect=0.0, confidence=1.0)
+                if "defect_types" in r: r["defect_types"] = "none"
             elif row_stripe_gap(m) >= STRIPE_GAP:
                 r.update(route="human", reason="row stripes: 2 rows fail, 2 pass (pattern not in the label set)", needs_human=1.0)
             elif tuple(np.asarray(m).shape) not in self.known:
@@ -200,7 +201,8 @@ class Triage:
                 r["defect_types"] = (" + ".join(t) if t else CLASSES[c]) if c > 0 else "none"
                 if c > 0 and len(t) > 1: r["predicted"] = r["defect_types"]
             if not (np.asarray(m) == 2).any():
-                r.update(predicted="clean", reason="clean: no failing dies")
+                r.update(predicted="clean", reason="clean: no failing dies", p_any_defect=0.0, confidence=1.0)
+                if "defect_types" in r: r["defect_types"] = "none"
             elif row_stripe_gap(m) >= STRIPE_GAP:
                 r.update(predicted="Row-stripe", reason="row stripes: 2 rows fail, 2 pass (not a trained class)")
             elif tuple(np.asarray(m).shape) not in self.known:

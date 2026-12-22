@@ -4,7 +4,7 @@ Input: a .npz file where every array is one wafer map (2-D, values 0 = off-wafer
 2 = failing die; any size). Loaded with allow_pickle=False. A demo batch from the held-out test lots
 is available without upload. Opened from the menu in streamlit_app.py.
 """
-import os, sys, io, time
+import os, sys, io
 import numpy as np
 import streamlit as st
 import pandas as pd
@@ -13,6 +13,7 @@ import altair as alt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "app")]
 import ui
+from fab_io import read_npz
 try:
     import torch  # noqa: F401  (full install: PyTorch model)
     from wt_infer import Triage
@@ -81,8 +82,11 @@ with c_mode:
     st.caption("Every map gets a label with nobody checking." if no_review else "Maps the model is unsure about go to a person.")
 tri = load(no_review)
 if up is not None:
-    z = np.load(io.BytesIO(up.getvalue()), allow_pickle=False)
-    names = list(z.files); maps = [z[k] for k in names]; batch = up.file_id
+    try: got, left_out = read_npz(io.BytesIO(up.getvalue()))
+    except ValueError as e: st.error("Could not read %s: %s." % (up.name, e)); st.stop()
+    if left_out: st.error("Left out, not a wafer map: " + "; ".join(left_out[:10]) + (" and %d more" % (len(left_out) - 10) if len(left_out) > 10 else "") + ".")
+    if not got: st.stop()
+    names = list(got); maps = list(got.values()); batch = up.file_id
 else:
     if not ss.get("home_demo"):
         if c_up.button("Use the demo batch (200 wafers)", type="primary", help="Maps from production lots the model never saw in training."):
@@ -95,17 +99,8 @@ else:
         st.stop()
     demo = load_demo(); names = list(demo); maps = list(demo.values()); batch = "demo"
 
-bad = [n for n, m in zip(names, maps) if m.ndim != 2 or not np.isin(np.unique(m), [0, 1, 2]).all()]
-if bad:
-    st.error("These arrays are not 2-D maps with values 0/1/2: %s" % ", ".join(bad[:10])); st.stop()
-
 if ss.get("home_key") != (batch, no_review):   # score once per batch, not on every click
-    parts, bar = [], st.progress(0.0, text="Scoring %d wafers" % len(maps))
-    for i in range(0, len(maps), ui.CHUNK):
-        time.sleep(0.02)   # in the browser build this lets the page draw the progress bar
-        parts.append(tri.triage(maps[i:i + ui.CHUNK])[0])
-        bar.progress(min(i + ui.CHUNK, len(maps)) / len(maps), text="Scored %d of %d wafers" % (min(i + ui.CHUNK, len(maps)), len(maps)))
-    bar.empty(); rows = ui.join_scored(parts, no_review)
+    rows = ui.score(tri, maps, no_review)
     for r in rows: r["name"] = names[r["index"]]
     ss.home_rows = rows; ss.home_key = (batch, no_review)
 rows = ss.home_rows

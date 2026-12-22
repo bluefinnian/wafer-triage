@@ -76,7 +76,7 @@ df["usual rate (20 lots before)"] = df["rate"].shift(1).rolling(20, min_periods=
 al = H[(H.group == names[gi]) & (H.defect_type == typ)] if not H.empty else pd.DataFrame(columns=["time"])
 df["alert"] = df["time"].isin(set(al["time"]))
 ui.key((ui.DATA_HEX, f"share of the lot's wafers with {typ}", "line"), (ui.MUTED_HEX, "usual share over the 20 lots before", "dashed"), (ui.FAIL_HEX, "alert", "triangle"))
-df["Lot start"] = pd.to_datetime(df["time"])
+df["Lot start"] = pd.to_datetime(df["time"], format="mixed", utc=True, errors="coerce")   # files bring their own time formats
 x = alt.X("Lot start:T", title=None, axis=alt.Axis(format="%b %d", labelOverlap=True, grid=False, tickCount=8))
 y = alt.Y("rate:Q", title=None, axis=alt.Axis(format=".0%", tickCount=5, domain=False, ticks=False), scale=alt.Scale(domainMin=0, nice=True))
 tips = [alt.Tooltip("lot", title="Lot"), alt.Tooltip("Lot start:T", format="%b %d, %H:%M"), alt.Tooltip("wafers", title="Wafers"),

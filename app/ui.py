@@ -3,7 +3,7 @@
 Wafer maps are drawn as wafers: transparent outside the dies, stretched to the round shape they have in the fab (die
 grids such as 30x34 come from dies that are not square), passing dies quiet and failing dies loud. The HTML inherits
 the theme's text colour, so it works in the light and the dark theme."""
-import base64, html, io
+import base64, collections, hashlib, html, io, time
 import numpy as np
 import streamlit as st
 from PIL import Image
@@ -46,6 +46,33 @@ def join_scored(parts, no_review):
     rows = [{**r, "index": r["index"] + i * CHUNK} for i, p in enumerate(parts) for r in p]
     rows.sort(key=lambda r: r["index"])
     return sorted(rows, key=(lambda r: -r["p_any_defect"]) if no_review else (lambda r: (r["route"] != "human", -r["needs_human"])))
+
+
+def score(tri, maps, no_review):
+    """Triage.triage on every map, a chunk at a time with a progress bar. Call it from the page itself, not from a
+    cached function: in the browser build the pause lets the page draw the bar."""
+    parts, n, bar = [], len(maps), st.progress(0.0, text="Scoring %d wafers" % len(maps))
+    for i in range(0, n, CHUNK):
+        time.sleep(0.02); parts.append(tri.triage(maps[i:i + CHUNK])[0]); k = min(i + CHUNK, n)
+        bar.progress(k / n, text="Scored %d of %d wafers" % (k, n))
+    bar.empty(); return join_scored(parts, no_review)
+
+
+def unique(names):
+    """The same names, with " (2)", " (3)" added to repeats, so that two wafers never share a name."""
+    seen, out = collections.Counter(), []
+    for n in names:
+        new = n
+        while new in seen: seen[n] += 1; new = "%s (%d)" % (n, seen[n])
+        seen[new] += 1; out.append(new)
+    return out
+
+
+def fingerprint(files):
+    """Short id of the (name, bytes) files given: changes when a file changes, even under the same name."""
+    h = hashlib.sha1()
+    for n, d in files: h.update(repr((n, len(d))).encode()); h.update(d)
+    return h.hexdigest()[:12]
 
 
 def page(title, lead, tab=None):
