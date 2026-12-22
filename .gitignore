@@ -17,3 +17,4 @@ models/synth_exp/*/model.pt
 models/synth_exp/*.log
 models/synth_exp/DONE
 data/label_audit/
+models/faint/
