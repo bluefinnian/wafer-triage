@@ -192,7 +192,7 @@ before them (at most 3).
 
 On WM-811K lots (in file order, one product at a time) the rule fired about 3 times per 100 lots on the data as it
 is; some of those look like real excursions in the data. With a simulated scratch problem on 20% of wafers for 3
-lots it fired within 3 lots in 95% of trials where lots had 10 or more wafers, and in all of them at 30%
+lots it fired within 3 lots in 97% of trials where lots had 10 or more wafers, and in all of them at 30%
 (`reports/trends_eval.json`, `src/eval_trends.py`).
 
 An alert says where to look (which type, product or tester), not what caused it. "New-pattern candidates" lists

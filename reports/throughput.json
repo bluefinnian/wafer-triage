@@ -8,5 +8,11 @@
  "batch_256": {
   "seconds": 10.013807240999995,
   "maps_per_second": 499.3105898352295
+ },
+ "no_reviewer_full_path": {
+  "what": "both checks, detectors and type models (4 turns), one thread, app/demo_batch.npz (39% called defects, so more work per map than a normal lot); a different machine from the batches above",
+  "n_maps": 200,
+  "maps_per_second_pytorch": 53.1,
+  "maps_per_second_numpy": 27.6
  }
 }
