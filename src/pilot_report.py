@@ -334,7 +334,7 @@ def to_html(d, counts_only=False):
         p("<h2>Cases where they disagreed</h2>")
         if not d["cases"]: p("<p>None.</p>")
         else:
-            p("<p>%d cases, misses first%s. The score is the pattern model's probability of any defect, from 0 to 1; a second check makes the final call, so a flagged wafer can have a low score.</p>" % (len(d["cases"]), "; the first %d are listed" % MAX_CASES if len(d["cases"]) > MAX_CASES else ""))
+            p("<p>%d cases, misses first%s. The score is the pattern model's probability of any defect, from 0 to 1; further checks make the final call, so a flagged wafer can have a low score.</p>" % (len(d["cases"]), "; the first %d are listed" % MAX_CASES if len(d["cases"]) > MAX_CASES else ""))
             p(_table(["Case", "Product", "Lot", "Engineer", "Tool", "Score", "Unlike training maps"],
                      [[i, g, l, e, t, "%.2f" % s, "yes" if nov else ""] for i, (g, l, e, t, s, nov) in enumerate(d["cases"][:MAX_CASES], 1)]))
     return "<!DOCTYPE html>\n<html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width'><title>Wafer triage pilot report</title><style>%s</style></head><body>\n%s\n</body></html>\n" % (CSS, "\n".join(H))
