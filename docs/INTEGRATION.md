@@ -24,6 +24,47 @@ fails elsewhere."). Results are written as CSV and JSON, and optionally as one E
 as an extra overlay, so map viewers and MES systems that read E142 can show it. Every scored wafer is also added to a
 history database, which the trend alerts and the Trends page read.
 
+## Pilot report: one command
+
+For trying the tool on old lots. It needs Python 3.12 or newer and NumPy, or Docker.
+
+```bash
+pip install "numpy>=2.2"
+python src/pilot_report.py /path/to/wafer_files
+```
+
+It reads every STDF, E142, CSV and `.npz` file in the folder and its subfolders (gzipped files too), scores them on this
+computer and writes a folder `wafer_triage_report` next to them:
+
+| File | What it is |
+|---|---|
+| `send/pilot_report.html` | The report. Open it in a browser and read it before deciding whether to send it |
+| `send/pilot_report.csv` | The same counts as a table |
+| `engineer_calls.csv` | One row per wafer, for what your engineers decided |
+| `keep_private/` | The real names behind the report's codes, the call for every wafer, the disagreements with real lot and wafer names, and the files that could not be read. Keep this folder |
+
+**To compare with your engineers,** fill in the `engineer_call` column of `engineer_calls.csv` and run the same command
+again. Write `pass`, `flag` (also `hold`, `scrap`) or a pattern name such as `Edge-Ring` or `Edge-Loc + Scratch`, and
+leave it blank where nobody looked. If you already have an export with the columns `lot`, `wafer` and `decision`, pass it
+with `--engineer decisions.csv`. Say what your own codes mean with `--code`, for example
+`--code ER=Edge-Ring --code H2=hold`; an entry the tool doesn't know stops the run rather than being guessed.
+
+**What the report says:** per product, how many wafers were flagged, not flagged or not judged (a die grid the tool has
+never seen); how many of the engineers' flagged wafers the tool caught or missed, and how many passed wafers it flagged;
+the same counts at all four sensitivity settings; trend alerts lot by lot; and the list of disagreements.
+
+**What it leaves out:** wafer maps, die counts, yield, bins, dates, and the real names of lots, wafers, products, testers
+and files. Products and lots appear as `PROD-A` and `LOT001`. `--counts-only` leaves out the list of disagreements too.
+The command makes no network connections, doesn't change your files and doesn't write to the trend history.
+Per-product settings (`WT_PRODUCT_CONFIG`) and good bins (`WT_GOOD_BINS`) apply as described below.
+
+In Docker, with the network switched off so that you can be sure nothing leaves:
+
+```bash
+docker build -t wafer-triage .
+docker run --rm --network none --user "$(id -u):$(id -g)" -v /path/to/wafer_files:/data wafer-triage python pilot_report.py /data
+```
+
 ## Three ways to run it
 
 All three use the same scoring code and write to the same history.
