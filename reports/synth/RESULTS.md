@@ -35,6 +35,11 @@ Full no-reviewer pipeline (CNN + checker + multi-label type model, NumPy engine)
 Loc, worst at 3-10% background noise. Good wafers with almost no background fails (0.3%) and a tiny particle
 cluster are flagged a third of the time. The type model barely transfers: it has learned MixedWM38's drawing style.
 
+**Update 2026-12-24, with the second check** (`src/fit_second_check.py`; `pipeline_eval.json` now holds these numbers). Synthetic
+test: good wafers flagged 12.5% -> 2.8%, defects missed 5.2% -> 6.2%. Stress set (deliberately faint patterns and heavy
+noise): good wafers flagged 24.1% -> 10.4%, defects missed 25.0% -> 30.1%. So the second check also cuts false alarms on
+wafers drawn in another style, and it gives up some of the very faint defects to do it.
+
 ## 2. Does synthetic training help? 9-class CNN (32x32, same recipe as the shipped model)
 
 Threshold for "defect" set on WM-811K validation for 1% misses; no temperature scaling.
