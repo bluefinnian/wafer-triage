@@ -1,0 +1,35 @@
+# Runs the tests on every pull request, and before every deploy (called by deploy_hf_space.yml).
+name: Tests
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Tests (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [NumPy, PyTorch]   # NumPy: what the live demo and the Docker service run; PyTorch: the full install
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: "**/requirements*.txt"
+      - name: Install
+        run: pip install -r tests/requirements.txt
+      - name: Install PyTorch and scikit-learn
+        if: matrix.engine == 'PyTorch'
+        run: pip install torch scipy scikit-learn --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Run the tests
+        run: python -m pytest tests -q
+      - name: The NumPy copy of the model makes the same calls as PyTorch
+        if: matrix.engine == 'PyTorch'
+        working-directory: src
+        run: python check_numpy_twin.py
