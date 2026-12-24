@@ -101,6 +101,10 @@ class Checker:
         self.z = {k: z[k] for k in z.files}
 
     def proba(self, X):
+        return 1 / (1 + np.exp(-self.raw(X)))
+
+    def raw(self, X):
+        """Log-odds: decision_function(X) of the original."""
         z = self.z; X = np.asarray(X, np.float32).astype(np.float64)
         raw = np.full(len(X), float(z["baseline"]))
         for root in z["tree_root"]:
@@ -113,4 +117,4 @@ class Checker:
                 node[i] = np.where(go_left, z["left"][nd], z["right"][nd])
                 leaf = z["is_leaf"][node]
             raw += z["value"][node]
-        return 1 / (1 + np.exp(-raw))
+        return raw

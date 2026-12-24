@@ -10,7 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); rng = np.ran
 D = WaferData(); P = np.load(f"{ROOT}/data/P_all.npy"); z = np.load(f"{ROOT}/data/native/shape_feats.npz")
 rows = z["row"]; F = z["F"]; c = json.load(open(f"{ROOT}/models/final/calibration.json"))
 ck = pickle.load(open(f"{ROOT}/models/final/checker.pkl", "rb"))
-s = ck.predict_proba(np.hstack([P[rows], F]))[:, 1] >= c["no_review"]["checker"]["threshold"]
+if "second_check" in c["no_review"]:   # final scores written by fit_second_check.py
+    z2 = np.load(f"{ROOT}/data/second_check_scores.npz"); assert np.array_equal(z2["row"], rows); s = z2["score"] >= c["no_review"]["second_check"]["threshold"]
+else: s = ck.predict_proba(np.hstack([P[rows], F]))[:, 1] >= c["no_review"]["checker"]["threshold"]
 call = np.where(s, 1 + P[rows, 1:].argmax(1), 0)
 meta = np.load(f"{ROOT}/data/all_meta.npz"); grid = np.char.add(np.char.add(meta["height"][rows].astype(str), "x"), meta["width"][rows].astype(str))
 lots = D.lot[rows]; order = np.argsort(rows, kind="stable")

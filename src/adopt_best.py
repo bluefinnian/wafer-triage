@@ -8,7 +8,8 @@
  6. no_review: CNN-only threshold for 1% validation misses, and the second-stage checker (checker_fit.py) with its
     threshold, sha256 and test / MixedWM38-test numbers
  7. sensitivity levels (sensitivity.py), NumPy twin (export_numpy.py, export_checker_numpy.py, check_numpy_twin.py)
- 8. reports that read the shipped model: routing on test lots, checker on mixed defects, trend validation, demo history
+ 8. detectors and second check (train_detectors.py, fit_second_check.py; about 1 h)
+ 9. reports that read the shipped model: routing on test lots, checker on mixed defects, trend validation, demo history
 Usage: python adopt_best.py ../models/supervised_sN/model.pt"""
 import sys, os, json, shutil, subprocess, hashlib, pickle, numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SRC = os.path.join(ROOT, "src"); FIN = os.path.join(ROOT, "models", "final")
@@ -70,6 +71,9 @@ json.dump(cal, open(f"{FIN}/calibration.json", "w"), indent=1); print(json.dumps
 np.savez(f"{ROOT}/data/checker_oof.npz", oof=oof, dv=yv > 0, st=ck.predict_proba(Xt)[:, 1], dt=yt > 0)
 run("sensitivity.py")
 run("export_numpy.py", "../models/final"); run("export_checker_numpy.py", "../models/final"); run("check_numpy_twin.py")
+# second check (fit_second_check.py): its detectors pick hard wafers with this CNN's scores, so retrain them first
+for k in range(4): run("train_detectors.py", "--fold", str(k))
+run("fit_second_check.py"); run("check_numpy_twin.py")
 run("evaluate_routing.py", "../reports/routing_test.json")
 run("checker_on_mixed.py")
 run("eval_trends.py"); run("build_demo_history.py")
