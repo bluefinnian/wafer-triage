@@ -32,7 +32,8 @@ def test_chunked_scoring_matches(no_review):
     assert [r["index"] for r in got] == [r["index"] for r in whole]
     for a, b in zip(got, whole):
         assert a.keys() == b.keys()
-        for k in a: assert a[k] == (pytest.approx(b[k], abs=1e-5) if isinstance(b[k], float) else b[k])
+        for k in a:   # novelty is a float32 distance (0 to about 20): its last digits depend on the processor and the batch size
+            assert a[k] == (pytest.approx(b[k], abs=1e-5, rel=1e-4 if k == "novelty" else 0) if isinstance(b[k], float) else b[k]), k
 
 
 def test_space_ships_every_file_it_lists():
