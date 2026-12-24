@@ -1,0 +1,197 @@
+{
+ "gate": 0.0010119981058358254,
+ "good_wafers_reaching_second_check_test": 0.2615127114810459,
+ "levels": {
+  "strict": {
+   "target_miss_rate": 0.005,
+   "first_check_only": {
+    "missed": 17,
+    "miss_rate": 0.004439801514755811,
+    "miss_ci95": [
+     0.0025,
+     0.0066
+    ],
+    "false_alarms": 2061,
+    "false_alarm_rate": 0.09323260653216321,
+    "false_alarm_ci95": [
+     0.087,
+     0.0996
+    ],
+    "threshold": 0.007609337906445358
+   },
+   "both_checks": {
+    "missed": 24,
+    "miss_rate": 0.006267955079655263,
+    "miss_ci95": [
+     0.0038,
+     0.0091
+    ],
+    "false_alarms": 910,
+    "false_alarm_rate": 0.04116529449018366,
+    "false_alarm_ci95": [
+     0.0376,
+     0.0451
+    ],
+    "threshold": 0.026252587259772905
+   },
+   "val_out_of_fold_false_alarm_rate": 0.03884065834689818,
+   "val_out_of_fold_false_alarm_rate_first_check": 0.0737927292457949
+  },
+  "default": {
+   "target_miss_rate": 0.01,
+   "first_check_only": {
+    "missed": 30,
+    "miss_rate": 0.007834943849569079,
+    "miss_ci95": [
+     0.0051,
+     0.0109
+    ],
+    "false_alarms": 1243,
+    "false_alarm_rate": 0.056229078078349766,
+    "false_alarm_ci95": [
+     0.0513,
+     0.0614
+    ],
+    "threshold": 0.019603147129028584
+   },
+   "both_checks": {
+    "missed": 44,
+    "miss_rate": 0.01149125097936798,
+    "miss_ci95": [
+     0.008,
+     0.0156
+    ],
+    "false_alarms": 560,
+    "false_alarm_rate": 0.0253324889170361,
+    "false_alarm_ci95": [
+     0.0226,
+     0.0283
+    ],
+    "threshold": 0.07254357345062089
+   },
+   "val_out_of_fold_false_alarm_rate": 0.023919334418520528,
+   "val_out_of_fold_false_alarm_rate_first_check": 0.04693434617471514
+  },
+  "relaxed": {
+   "target_miss_rate": 0.02,
+   "first_check_only": {
+    "missed": 72,
+    "miss_rate": 0.018803865238965788,
+    "miss_ci95": [
+     0.0142,
+     0.0239
+    ],
+    "false_alarms": 654,
+    "false_alarm_rate": 0.029584728128110017,
+    "false_alarm_ci95": [
+     0.026,
+     0.0337
+    ],
+    "threshold": 0.0679273715421377
+   },
+   "both_checks": {
+    "missed": 72,
+    "miss_rate": 0.018803865238965788,
+    "miss_ci95": [
+     0.0143,
+     0.0238
+    ],
+    "false_alarms": 354,
+    "false_alarm_rate": 0.016013751922554963,
+    "false_alarm_ci95": [
+     0.0138,
+     0.0184
+    ],
+    "threshold": 0.17109918350877834
+   },
+   "val_out_of_fold_false_alarm_rate": 0.014243081931633206,
+   "val_out_of_fold_false_alarm_rate_first_check": 0.025954060408753844
+  },
+  "lenient": {
+   "target_miss_rate": 0.05,
+   "first_check_only": {
+    "missed": 211,
+    "miss_rate": 0.055105771741969185,
+    "miss_ci95": [
+     0.046,
+     0.0656
+    ],
+    "false_alarms": 233,
+    "false_alarm_rate": 0.010540124852981092,
+    "false_alarm_ci95": [
+     0.0084,
+     0.0134
+    ],
+    "threshold": 0.3916764675671607
+   },
+   "both_checks": {
+    "missed": 216,
+    "miss_rate": 0.05641159571689736,
+    "miss_ci95": [
+     0.0472,
+     0.0665
+    ],
+    "false_alarms": 121,
+    "false_alarm_rate": 0.005473627069573871,
+    "false_alarm_ci95": [
+     0.0042,
+     0.0069
+    ],
+    "threshold": 0.5546906968971451
+   },
+   "val_out_of_fold_false_alarm_rate": 0.004431181045396998,
+   "val_out_of_fold_false_alarm_rate_first_check": 0.00935973955507325
+  }
+ },
+ "test_defects": 3829,
+ "test_good": 22106,
+ "test_misses_by_class": {
+  "Center": {
+   "first_check_only": 9,
+   "both_checks": 8
+  },
+  "Donut": {
+   "first_check_only": 0,
+   "both_checks": 0
+  },
+  "Edge-Loc": {
+   "first_check_only": 6,
+   "both_checks": 11
+  },
+  "Edge-Ring": {
+   "first_check_only": 0,
+   "both_checks": 1
+  },
+  "Loc": {
+   "first_check_only": 8,
+   "both_checks": 16
+  },
+  "Near-full": {
+   "first_check_only": 0,
+   "both_checks": 0
+  },
+  "Random": {
+   "first_check_only": 0,
+   "both_checks": 1
+  },
+  "Scratch": {
+   "first_check_only": 7,
+   "both_checks": 7
+  }
+ },
+ "on_cleaned_test_labels": {
+  "first_check_only": {
+   "miss_rate": 0.005256241787122208,
+   "false_alarm_rate": 0.05361760036289408
+  },
+  "both_checks": {
+   "miss_rate": 0.009461235216819974,
+   "false_alarm_rate": 0.02286232705828986
+  }
+ },
+ "mixedwm38_test": {
+  "defects_missed": 0.0,
+  "normal_flagged": 0.0,
+  "normal_maps": 57
+ }
+}

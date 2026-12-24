@@ -44,7 +44,8 @@ def row_stripe_gap(m):
 
 class Triage:
     """no_review=True: nothing goes to a human. A second-stage checker (CNN probabilities + full-resolution shape
-    features, src/second_stage.py) decides defect vs none at a threshold set for a ~1% defect-miss rate; the rules that would send a map to a
+    features, src/second_stage.py) picks out suspicious wafers and a second check (src/fit_second_check.py) throws out the
+    false alarms among them, at a threshold set for a ~1% defect-miss rate; the rules that would send a map to a
     human instead label it ("row stripes", "unknown product") or flag it as unverified."""
     def __init__(self, model_dir, no_review=False):
         c = json.load(open(os.path.join(model_dir, "calibration.json")))
@@ -83,6 +84,16 @@ class Triage:
             if hashlib.sha256(raw).hexdigest() != ck["sha256"]:
                 raise ValueError("checker.pkl does not match the sha256 in calibration.json")
             self.checker, self.checker_threshold = pickle.loads(raw), float(ck["threshold"])
+            # second check on the wafers the first one finds suspicious (fit_second_check.py); checker_threshold then
+            # applies to its score
+            self.check2 = c["no_review"].get("second_check")
+            if self.check2:
+                raw = open(os.path.join(model_dir, self.check2["file"]), "rb").read()
+                if hashlib.sha256(raw).hexdigest() != self.check2["sha256"]:
+                    raise ValueError("checker2.pkl does not match the sha256 in calibration.json")
+                self.checker2, self.checker_threshold, self.detectors = pickle.loads(raw), float(self.check2["threshold"]), []
+                for f in self.check2["detectors"]:
+                    mdl = Classifier(); mdl.load_state_dict(torch.load(os.path.join(model_dir, f), weights_only=True)); mdl.eval(); self.detectors.append(mdl)
         self.T, self.auto_threshold = float(c["temperature"]), float(c["auto_accept_confidence"])
         self.calib = c
         g = np.load(os.path.join(model_dir, "novelty_ref.npz"))
@@ -114,6 +125,22 @@ class Triage:
             if self.ml2 is not None:
                 Q = (1 - self.ml2_w) * Q + self.ml2_w * probs(self.ml2)
         return Q, Q >= self.ml_thr
+
+    def defect_score(self, raw_maps, P):
+        """No-reviewer defect score per map, compared with checker_threshold. Below the gate of the first check it is 0."""
+        from wt_shape import features
+        F = np.stack([features(m) for m in raw_maps]); s = self.checker.predict_proba(np.hstack([P, F]))[:, 1]
+        if not self.check2: return s
+        from ml_data import resize
+        from wt_scan import scan
+        hit = np.flatnonzero(s >= self.check2["gate"]); s = np.zeros(len(s))
+        if len(hit):
+            x = to_tensor(np.stack([resize(np.asarray(raw_maps[i])) for i in hit])); G = np.stack([scan(raw_maps[i]) for i in hit]); z = 0
+            for det in self.detectors:
+                with torch.no_grad(): q = torch.cat([torch.softmax(det(x[i:i + 1024]), 1) for i in range(0, len(x), 1024)]).numpy()
+                z = z + self.checker2.decision_function(np.hstack([q, F[hit], G]))
+            s[hit] = 1 / (1 + np.exp(-z / len(self.detectors)))
+        return s
 
     def similar(self, raw_map, k=6):
         """The k most similar reference wafers with confirmed labels (multi-label model embedding)."""
@@ -161,9 +188,7 @@ class Triage:
     def _triage_no_review(self, raw_maps, m32, P, nov, Q=None, over=None):
         p_def = 1 - P[:, 0]
         if self.checker is not None:
-            from wt_shape import features
-            F = np.stack([features(m) for m in raw_maps])
-            s = self.checker.predict_proba(np.hstack([P, F]))[:, 1]
+            s = self.defect_score(raw_maps, P)
             pred = np.where(s >= self.checker_threshold, 1 + P[:, 1:].argmax(1), 0)
         else:
             pred = np.where(p_def >= self.defect_threshold, 1 + P[:, 1:].argmax(1), 0)

@@ -23,12 +23,13 @@ def main(src, dst):
     np.savez(dst, **out)
 
 
+def main_dir(d):
+    c = json.load(open(os.path.join(d, "calibration.json"))); ml = c.get("multilabel", {})
+    files = c.get("members", ["model.pt"]) + ([ml["file"]] if ml else []) + ([ml["ensemble"]["file"]] if "ensemble" in ml else []) + \
+        c.get("no_review", {}).get("second_check", {}).get("detectors", [])
+    for f in files: main(os.path.join(d, f), os.path.join(d, f[:-3] + "_np.npz")); print("wrote", f[:-3] + "_np.npz")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) == 2:
-        d = sys.argv[1]
-        c = json.load(open(os.path.join(d, "calibration.json")))
-        for f in c.get("members", ["model.pt"]) + ([c["multilabel"]["file"]] if "multilabel" in c else []) + \
-                ([c["multilabel"]["ensemble"]["file"]] if "ensemble" in c.get("multilabel", {}) else []):
-            main(os.path.join(d, f), os.path.join(d, f[:-3] + "_np.npz")); print("wrote", f[:-3] + "_np.npz")
-    else:
-        main(*sys.argv[1:3])
+    if len(sys.argv) == 2: main_dir(sys.argv[1])
+    else: main(*sys.argv[1:3])

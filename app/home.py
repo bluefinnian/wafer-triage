@@ -49,9 +49,9 @@ def how_it_was_tested(tri, no_review):
                        if "ensemble" in mlc else ""))
     if no_review:
         if getattr(tri, "checker", None) is not None:
-            ck = nr["checker"]
-            st.markdown("**Defect or none.** With no reviewers, an automatic second check (the CNN's scores plus the map's full-resolution shape: lines, clusters, edge position) "
-                        "decides, set for a 1%% miss rate. "
+            ck = nr.get("second_check", nr["checker"])
+            st.markdown("**Defect or none.** With no reviewers, a first check (the CNN's scores plus the map's full-resolution shape: lines, clusters, edge position) "
+                        "picks out suspicious wafers, and a second, stricter one throws out false alarms, set for a 1%% miss rate. "
                         "On held-out test lots: %.1f%% of real defects called \"none\", %.1f%% of good wafers called a defect. "
                         "%s"
                         % (100 * ck["test_miss_rate"], 100 * ck["test_false_alarm_rate_on_good"],
