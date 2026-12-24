@@ -1,5 +1,7 @@
 # Wafer triage: wafer maps and process sensors
 
+[![The live demo after scoring 200 wafers: the defects come first, each with its pattern named](demo/screenshot.png)](https://huggingface.co/spaces/fjkelly12/wafer-triage)
+
 Automatic calls on three kinds of public semiconductor data, each tested on held-out groups (lots, runs or later time):
 
 | Data | What it is | Model | Honest test | Result |
@@ -14,7 +16,10 @@ the uploader; accepted by the project owner) and `process/README.md` (SECOM CC B
 licence and is not redistributed).
 
 **▶ Try it:** [live triage demo](https://huggingface.co/spaces/fjkelly12/wafer-triage) (runs in your browser; click "Use the demo batch", first load takes 20 to 40 s). Pages: map triage, Try your own maps, Reviewer workspace, Trends, **Etch sensors**, **Process causes**.
-**🎬 Watch it:** [demo/wafer_triage_demo.mp4](demo/wafer_triage_demo.mp4), an 85-second walk-through recorded automatically by `demo/record_demo.py`.
+
+**🎬 Watch it:** a half-minute cut plays below; click it for the full [95-second walk-through](demo/wafer_triage_demo.mp4). `demo/record_demo.py` records both by itself.
+
+[![Short walk-through: a batch of 200 wafers is scored, a flagged wafer is reviewed, a trend alert fires and a suspect tool is named](demo/preview.gif)](demo/wafer_triage_demo.mp4)
 
 **📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (headline numbers with their spread over 10 training seeds, no-reviewer mode, multi-label calls, fab integration and trends, the new row-stripe pattern, calibration, the synthetic stress test, and the two sensor datasets).
 
@@ -32,11 +37,11 @@ licence and is not redistributed).
 | `models/final/` | Shipped CNN (seed 1 of 10, picked on validation lots), temperature, thresholds and checker (`calibration.json`, `checker.pkl`), multi-label CNN, sensitivity levels, novelty-gate reference, labelled grid sizes, NumPy copies. |
 | `models/supervised_s*/` | Training logs of the 10 seeds (weights kept only for the shipped seed). |
 | `docs/` | `INTEGRATION.md` (setup guide for a fab), example per-product settings. |
-| `demo/` | Automatic demo recorder and the recorded video. |
+| `demo/` | Automatic demo recorder, and the video, preview and screenshot it makes. |
 | `process/` | Separate pass/fail models on process sensor data (SECOM, Olszewski etch Wafer), with data cards, honest vs leaked splits, the SECOM drift study (`secom/drift.py`) and the etch-model export for the demo (`wafer/export_model.py`). Not wafer maps; see `process/README.md`. |
 | `models/process/` | Shipped etch-sensor model as NumPy arrays (`etch_np.npz`, scored by `src/etch_np.py`, checked by `src/check_etch_twin.py`), its threshold and metrics, and synthetic example wafers. |
 | `app/views/3_Etch_sensors.py` | Demo page: score one wafer's six etch-sensor traces (synthetic examples or your own files). |
-| `tests/` | End-to-end tests: synthetic STDF files to a trend alert, per-product settings. |
+| `tests/` | Tests: synthetic STDF files to a trend alert, broken and unusual files, every page of the app. GitHub runs them on every pull request and before every deploy. |
 | `reports/` | Every number and figure in the summary. `phase1/` holds the data card and the baselines. |
 
 ## Reproduce (CPU only)
@@ -109,7 +114,7 @@ The app has more pages: **Reviewer workspace** (keyboard review queue, bin view,
 **Trends** (alerts per product and tester). **Process causes** suggests which process steps to check for each
 defect shape and, given the lots' route history from the MES, which tool or chamber the affected wafers share
 (the demo uses simulated routes, since no public dataset has them). Setup guide: [docs/INTEGRATION.md](docs/INTEGRATION.md).
-Tests: `python -m pytest tests -q` (synthetic STDF to alert, no dataset needed).
+Tests: `pip install -r tests/requirements.txt`, then `python -m pytest tests -q` (no dataset or PyTorch needed).
 
 ## Caveats (details in the summary)
 

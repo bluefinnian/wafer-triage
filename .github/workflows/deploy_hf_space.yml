@@ -10,10 +10,13 @@ on:
 permissions:
   contents: read
 jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
   deploy:
+    needs: tests   # a change that breaks a test never reaches the live site
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Assemble Space
         run: |
           mkdir -p build/app/static build/app/views build/app/demo_bins build/app/demo_own build/src build/models/final build/models/process build/reports
