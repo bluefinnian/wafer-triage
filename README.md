@@ -23,7 +23,7 @@ licence and is not redistributed).
 
 **📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (headline numbers with their spread over 10 training seeds, no-reviewer mode, multi-label calls, fab integration and trends, the new row-stripe pattern, calibration, the synthetic stress test, and the two sensor datasets).
 
-**Map headline:** on 1,616 held-out production lots, with no human reviewer, the tool misses 1.15% of real defects (44 of 3,829) and flags 2.5% of good wafers (560 of 22,106); the `strict` setting misses 0.63% and flags 4.1%; with a reviewer, 89% of maps are sorted automatically at 99% accuracy. Before the second check (`src/fit_second_check.py`) it was 0.78% missed and 5.6% flagged; the 10-seed spread and `reports/SUMMARY.pdf` describe that earlier version. Over 10 training seeds: macro-F1 0.820 ± 0.009, misses 0.75% ± 0.10%, good wafers flagged 5.5% ± 0.4%.
+**Map headline:** on 1,616 held-out production lots, with no human reviewer, the tool misses 1.15% of real defects (44 of 3,829) and flags 2.5% of good wafers (560 of 22,106); the `strict` setting misses 0.63% and flags 4.1%; with a reviewer, 89% of maps are sorted automatically at 99% accuracy. Before the second check (`src/fit_second_check.py`) it was 0.78% missed and 5.6% flagged; the 10-seed spread below was measured on that earlier version. Over 10 training seeds: macro-F1 0.820 ± 0.009, misses 0.75% ± 0.10%, good wafers flagged 5.5% ± 0.4%.
 
 ## Layout
 
