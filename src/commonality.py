@@ -16,23 +16,23 @@ at least `ratio` times the rate of the other tools.
 Candidates whose lots almost coincide (Jaccard overlap >= 0.8) cannot be told apart with this data; they are reported as
 "confounded with" each other. Correlation is not cause: a suspect is a place to look, not a verdict.
 Standard library only."""
-import csv, io, math, collections
+import math, collections
 import process_causes
+from table_text import read_rows
 
 CFG = {"alpha": 0.01, "min_count": 3, "ratio": 1.5, "min_lots": 3, "overlap": 0.8}
 
 
 def read_routes(src):
-    """Route CSV (path, file object or text) -> {lot: [(step, tool, chamber, area), ...]}."""
-    if isinstance(src, str) and "\n" not in src: f = open(src, newline="")
-    elif isinstance(src, (bytes, str)): f = io.StringIO(src.decode() if isinstance(src, bytes) else src)
-    else: f = io.TextIOWrapper(src, encoding="utf-8") if "b" in getattr(src, "mode", "") else src
-    rd = csv.DictReader(f); cols = {c.strip().lower(): c for c in (rd.fieldnames or [])}
+    """Route CSV (path, file object, bytes or text) -> {lot: [(step, tool, chamber, area), ...]}."""
+    if isinstance(src, str) and "\n" not in src: src = open(src, "rb").read()
+    elif not isinstance(src, (bytes, str)): src = src.read()
+    cols, rows = read_rows(src)
     miss = [c for c in ("lot", "step", "tool") if c not in cols]
     if miss: raise ValueError("route table needs columns lot, step, tool (missing: %s)" % ", ".join(miss))
     out = collections.defaultdict(list)
-    for r in rd:
-        g = lambda c: (r.get(cols[c]) or "").strip() if c in cols else ""
+    for _, r in rows:
+        g = lambda c: r.get(c, "")
         if not g("lot") or not g("step") or not g("tool"): continue
         out[g("lot")].append((g("step"), g("tool"), g("chamber"), g("area") or process_causes.area_of_step(g("step")) or ""))
     return dict(out)

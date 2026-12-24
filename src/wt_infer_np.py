@@ -56,8 +56,9 @@ def conv3_relu(x, w, b):
 
 
 def pool2(x):
-    B, C, H, W = x.shape
-    return x.reshape(B, C, H // 2, 2, W // 2, 2).max((3, 5))
+    """2x2 max pooling, by comparing the four pixels of each block (several times faster than a reshape and max)."""
+    top = np.maximum(x[:, :, ::2, ::2], x[:, :, ::2, 1::2]); low = np.maximum(x[:, :, 1::2, ::2], x[:, :, 1::2, 1::2])
+    return np.maximum(top, low, out=top)
 
 
 class Triage:
@@ -150,9 +151,9 @@ class Triage:
     def triage(self, raw_maps):
         m32 = np.stack([resize32(m) for m in raw_maps])
         P, nov = self.score(m32); pred = P.argmax(1); conf = P.max(1)
-        Q, over = self.defect_types(raw_maps)
         if self.no_review:
-            return self._triage_no_review(raw_maps, m32, P, nov, Q, over)
+            return self._triage_no_review(raw_maps, m32, P, nov)
+        Q, over = self.defect_types(raw_maps)
         rows = []
         for i, m in enumerate(raw_maps):
             r = {"index": i, "predicted": CLASSES[pred[i]], "confidence": float(conf[i]), "p_any_defect": float(1 - P[i, 0]),
@@ -160,7 +161,8 @@ class Triage:
             t = self._types(Q, over, i)
             if t is not None: r["defect_types"] = " + ".join(t) if t else "none"
             if not (np.asarray(m) == 2).any():
-                r.update(route="auto", reason="clean: no failing dies", predicted="clean", needs_human=0.0)
+                r.update(route="auto", reason="clean: no failing dies", predicted="clean", needs_human=0.0, p_any_defect=0.0, confidence=1.0)
+                if "defect_types" in r: r["defect_types"] = "none"
             elif row_stripe_gap(m) >= STRIPE_GAP:
                 r.update(route="human", reason="row stripes: 2 rows fail, 2 pass (pattern not in the label set)", needs_human=1.0)
             elif tuple(np.asarray(m).shape) not in self.known:
@@ -174,7 +176,7 @@ class Triage:
             rows.append(r)
         return sorted(rows, key=lambda r: (r["route"] != "human", -r["needs_human"])), m32
 
-    def _triage_no_review(self, raw_maps, m32, P, nov, Q=None, over=None):
+    def _triage_no_review(self, raw_maps, m32, P, nov):
         p_def = 1 - P[:, 0]
         if self.checker is not None:
             from wt_shape_np import features
@@ -183,6 +185,11 @@ class Triage:
             pred = np.where(s >= self.checker_threshold, 1 + P[:, 1:].argmax(1), 0)
         else:
             pred = np.where(p_def >= self.defect_threshold, 1 + P[:, 1:].argmax(1), 0)
+        # types are only named on wafers called a defect, and naming them is most of the work, so skip the rest
+        hit = np.flatnonzero(pred > 0); Q = over = None
+        if self.ml is not None:
+            Q = np.zeros((len(raw_maps), len(CLASSES) - 1)); over = Q > 0
+            if len(hit): Q[hit], over[hit] = self.defect_types([raw_maps[i] for i in hit])
         rows = []
         for i, m in enumerate(raw_maps):
             c = int(pred[i])
@@ -194,7 +201,8 @@ class Triage:
                 r["defect_types"] = (" + ".join(t) if t else CLASSES[c]) if c > 0 else "none"
                 if c > 0 and len(t) > 1: r["predicted"] = r["defect_types"]
             if not (np.asarray(m) == 2).any():
-                r.update(predicted="clean", reason="clean: no failing dies")
+                r.update(predicted="clean", reason="clean: no failing dies", p_any_defect=0.0, confidence=1.0)
+                if "defect_types" in r: r["defect_types"] = "none"
             elif row_stripe_gap(m) >= STRIPE_GAP:
                 r.update(predicted="Row-stripe", reason="row stripes: 2 rows fail, 2 pass (not a trained class)")
             elif tuple(np.asarray(m).shape) not in self.known:

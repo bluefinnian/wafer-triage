@@ -28,14 +28,14 @@ licence and is not redistributed).
 | `splits/grouped_by_lot/` | Train/validation/test, grouped by lot (no lot in two splits). **The evaluation split.** |
 | `splits/LEAKED_random_rows/` | Row-level random split, kept only to measure leakage. Never report from it. |
 | `src/` | Data access (`wt_data.py`), model (`wt_model.py`), training, evaluation, attribution, unknown-pattern search, routing (`wt_infer.py`). |
-| `app/streamlit_app.py` | The triage tool. |
+| `app/streamlit_app.py` | The triage tool: page menu. The pages are `app/home.py` and `app/views/`; `app/ui.py` and `.streamlit/config.toml` hold the shared look. |
 | `models/final/` | Shipped CNN (seed 1 of 10, picked on validation lots), temperature, thresholds and checker (`calibration.json`, `checker.pkl`), multi-label CNN, sensitivity levels, novelty-gate reference, labelled grid sizes, NumPy copies. |
 | `models/supervised_s*/` | Training logs of the 10 seeds (weights kept only for the shipped seed). |
 | `docs/` | `INTEGRATION.md` (setup guide for a fab), example per-product settings. |
 | `demo/` | Automatic demo recorder and the recorded video. |
 | `process/` | Separate pass/fail models on process sensor data (SECOM, Olszewski etch Wafer), with data cards, honest vs leaked splits, the SECOM drift study (`secom/drift.py`) and the etch-model export for the demo (`wafer/export_model.py`). Not wafer maps; see `process/README.md`. |
 | `models/process/` | Shipped etch-sensor model as NumPy arrays (`etch_np.npz`, scored by `src/etch_np.py`, checked by `src/check_etch_twin.py`), its threshold and metrics, and synthetic example wafers. |
-| `app/pages/3_Etch_sensors.py` | Demo page: score one wafer's six etch-sensor traces (synthetic examples or your own files). |
+| `app/views/3_Etch_sensors.py` | Demo page: score one wafer's six etch-sensor traces (synthetic examples or your own files). |
 | `tests/` | End-to-end tests: synthetic STDF files to a trend alert, per-product settings. |
 | `reports/` | Every number and figure in the summary. `phase1/` holds the data card and the baselines. |
 

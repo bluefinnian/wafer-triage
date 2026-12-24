@@ -19,7 +19,8 @@ import numpy as np
 
 def _load_rgb(src, max_side=1600):
     from PIL import Image
-    im = Image.open(io.BytesIO(src) if isinstance(src, (bytes, bytearray)) else src)
+    try: im = Image.open(io.BytesIO(src) if isinstance(src, (bytes, bytearray)) else src); im.load()
+    except (OSError, SyntaxError, Image.DecompressionBombError): raise ValueError("not a picture that can be opened, or it is cut off") from None
     if im.mode in ("RGBA", "LA", "P"):
         im = im.convert("RGBA"); bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im); im = bg
     im = im.convert("RGB")

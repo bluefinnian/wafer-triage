@@ -11,7 +11,7 @@ server, on the CPU, with no internet connection and no cloud account. Nothing le
 |---|---|---|
 | STDF V4 (`.stdf`, `.std`) | The standard output of wafer probers and testers | Lot, product (part type), tester, start time, and per die: x, y, hard bin, soft bin and pass/fail flag |
 | SEMI E142 XML (`.xml`) | The standard substrate-map format used by map servers and assembly | Lot, wafer, die grid and bin codes; bins the file marks as Good or Pass are passing dies |
-| CSV (`.csv`) | Any export from a yield system | Columns `x`, `y` and either `pass` (1/0) or `bin`; optional `lot`, `wafer`, `product`, `tester`, `time` |
+| CSV (`.csv`) | Any export from a yield system | Columns `x`, `y` and either `pass` (1/0) or `bin`; optional `lot`, `wafer`, `product`, `tester`, `time`. Comma, semicolon or tab separated. A value that can't be read stops the file with its line number |
 | NumPy `.npz` | Maps already as arrays (0 = no die, 1 = pass, 2 = fail) | One array per wafer, named `LOT__WAFER` |
 
 A file can hold one wafer or many (one STDF per lot is normal).

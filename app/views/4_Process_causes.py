@@ -7,11 +7,11 @@ import altair as alt
 import streamlit as st
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "app")]
+import ui
 import trends, process_causes, commonality
 from results_store import Store
 
-st.set_page_config(page_title="Process causes", layout="wide")
 DB = os.environ.get("WT_DB", os.path.join(ROOT, "runs", "history.sqlite")); DEMO = os.path.join(ROOT, "app", "demo_history.sqlite")
 DEMO_ROUTES = os.path.join(ROOT, "app", "demo_routes.csv"); EVAL = os.path.join(ROOT, "reports", "commonality_eval.json")
 
@@ -30,12 +30,11 @@ use_demo = not (os.path.exists(DB) and os.path.getsize(DB) > 0 and Store(DB).row
 path = DEMO if use_demo else DB
 rows = load(path, os.path.getmtime(path))
 
-st.title("Where in the fab to look")
-st.write("Two steps. A defect shape narrows the search to a few process areas. The lots' route history (which tool and "
-         "chamber each lot ran on) then shows which machine the affected wafers have in common.")
+ui.page("Where in the fab to look", "A defect shape narrows the search to a few process areas. The lots' route history (which tool and "
+        "chamber each lot ran on) then shows which machine the affected wafers have in common.", tab="Process causes")
 
 # ---------------------------------------------------------------- 1. shape -> process areas
-st.header("1. What each shape usually points to")
+st.header("1. What each shape usually points to", anchor=False)
 st.caption(process_causes.NOTE)
 counts = {t: sum(t in trends._types(r) for r in rows) for t in trends.TYPES}
 t1 = st.selectbox("Defect shape", trends.TYPES, index=trends.TYPES.index("Edge-Loc"),
@@ -47,11 +46,11 @@ st.caption("Sources: [Averroes, wafer defect map analysis](https://averroes.ai/b
            "Confirm with the fab's process engineers: every line has its own habits.")
 
 # ---------------------------------------------------------------- 2. commonality
-st.header("2. Which tool do the affected wafers have in common?")
+st.header("2. Which tool do the affected wafers have in common?", anchor=False)
 up = st.file_uploader("Route history from your MES (CSV: lot, step, tool, and optionally chamber and area)", type=["csv"])
 if up is not None:
     try:
-        routes = load_routes(up.getvalue().decode("utf-8-sig")); src = up.name
+        routes = load_routes(up.getvalue()); src = up.name
     except Exception as e:
         st.error(f"Could not read that route file: {e}"); st.stop()
 else:
@@ -60,7 +59,7 @@ if src is None:
     st.info("Showing SIMULATED routes. No public wafer dataset has route history, so each demo lot was given a made-up "
             "8-step flow with tools drawn at random, and one cause was planted: lots with many Edge-Loc wafers were "
             "mostly sent through etch tool ETCH-02, chamber B. The wafer calls are the tool's real calls on WM-811K. "
-            "Upload your own route file to analyse real routes.", icon="ℹ️")
+            "Upload your own route file to analyse real routes.", icon=":material/info:")
 if use_demo and src is not None:
     st.caption("Your routes are matched against the demo history's lots. Score your own files so the history holds your lots.")
 
@@ -87,10 +86,8 @@ default = min(with_sus, key=lambda t: R[t]["suspects"][0]["p_adj"]) if with_sus 
 t2 = c2.selectbox("Defect type", trends.TYPES, index=trends.TYPES.index(default),
                   format_func=lambda t: t + (f"  ({len(R[t]['suspects'])} suspect)" if R[t]["suspects"] else ""), key="ctype")
 r = R[t2]
-m1, m2, m3, m4 = st.columns(4)
-m1.metric("Lots with routes", f"{r['lots']:,}"); m2.metric("Wafers", f"{r['wafers']:,}")
-m3.metric(f"Wafers with {t2}", f"{r['with_type']:,} ({r['rate']:.1%})")
-m4.metric("Lots that clearly carry it", r.get("lots_with_type", 0))
+ui.tiles(("Lots with routes", f"{r['lots']:,}"), ("Wafers", f"{r['wafers']:,}"),
+         (f"With {t2} ({r['rate']:.1%})", f"{r['with_type']:,}"), ("Lots that clearly carry it", r.get("lots_with_type", 0)))
 
 if not r["suspects"]:
     st.success(f"No tool or chamber stands out for {t2}. Its wafers are spread over the tools about as chance would spread them.")
@@ -112,17 +109,19 @@ if r["suspects"]:
 cand = pd.DataFrame(r["candidates"])
 if not cand.empty:
     step = r["suspects"][0]["step"] if r["suspects"] else cand.iloc[0]["step"]
-    st.subheader(f"Share of wafers with {t2}, by tool at '{step}'")
+    st.subheader(f"Share of wafers with {t2}, by tool at '{step}'", anchor=False)
     sub = cand[cand.step == step].copy(); sub["suspect"] = sub["name"].isin([s["name"] for s in r["suspects"]])
     sub["label"] = sub.apply(lambda x: x["tool"] + (f" / {x['chamber']}" if x["chamber"] else ""), axis=1)
-    ch = (alt.Chart(sub).mark_bar().encode(
-        x=alt.X("rate:Q", axis=alt.Axis(format="%"), title=f"wafers with {t2}"),
-        y=alt.Y("label:N", sort=None, title=None),
-        color=alt.condition("datum.suspect", alt.value("#c0392b"), alt.value("#4c78a8")),
-        tooltip=["label", "lots", "wafers", "with_type", alt.Tooltip("rate", format=".1%")])
-        + alt.Chart(pd.DataFrame({"r": [r["rate"]]})).mark_rule(color="#999", strokeDash=[4, 3]).encode(x="r:Q"))
-    st.altair_chart(ch.properties(height=28 * len(sub) + 20), width="stretch")
-    st.caption("Grey dashed line: the share over all wafers. Tool rows include all its chambers.")
+    ui.key((ui.FAIL_HEX, "suspect"), (ui.DATA_HEX, "other tools and chambers"), (ui.MUTED_HEX, "share over all wafers", "dashed"))
+    y = alt.Y("label:N", sort=None, title=None, axis=alt.Axis(ticks=False, domain=False, labelPadding=8))
+    x = alt.X("rate:Q", axis=None, scale=alt.Scale(domain=[0, max(float(sub["rate"].max()), r["rate"], 1e-6) * 1.08]))
+    base = alt.Chart(sub).encode(x=x, y=y, tooltip=[alt.Tooltip("label", title="Tool / chamber"), alt.Tooltip("lots", title="Lots"), alt.Tooltip("wafers", title="Wafers"),
+                                                    alt.Tooltip("with_type", title=f"With {t2}"), alt.Tooltip("rate", title="Rate", format=".1%")])
+    ch = (base.mark_bar(height=16, cornerRadiusEnd=4).encode(color=alt.condition("datum.suspect", alt.value(ui.FAIL_HEX), alt.value(ui.DATA_HEX)))
+          + alt.Chart(pd.DataFrame({"r": [r["rate"]]})).mark_rule(color=ui.MUTED_HEX, strokeDash=[4, 3], strokeWidth=1.5).encode(x=alt.X("r:Q", axis=None))
+          + base.mark_text(align="left", dx=6, fontSize=13, color=ui.MUTED_HEX).encode(text=alt.Text("rate:Q", format=".1%")))
+    st.altair_chart(ch.properties(height=30 * len(sub)), width="stretch")
+    st.caption("Tool rows include all its chambers.")
     with st.expander("All tools and chambers, most unusual first"):
         show = cand.head(25)[["name", "area", "lots", "wafers", "with_type", "rate", "rate_elsewhere", "p_adj", "fits_shape"]].copy()
         show["rate"] = (100 * show["rate"]).round(2).astype(str) + "%"; show["rate_elsewhere"] = (100 * show["rate_elsewhere"]).round(2).astype(str) + "%"

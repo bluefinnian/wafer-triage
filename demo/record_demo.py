@@ -65,7 +65,7 @@ def main():
             pg.keyboard.press("j"); film(2.5)
             say("J and K move through the queue. A reviewer can correct the types and save; corrections become training data.", 6)
             click("Lot view", secs=2); pg.mouse.wheel(0, 500); film(1.5)
-            say("Lot view: every wafer of a lot at a glance, flagged wafers framed in red.", 6)
+            say("Lot view: every wafer of a lot at a glance, flagged wafers ringed in red.", 6)
             pg.mouse.wheel(0, -2000)
             pg.goto(url + "/Trends"); pg.wait_for_selector("text=Trends and alerts", timeout=60000); pg.wait_for_timeout(3000)
             say("Trends: every scored wafer goes into a history. The tool watches each product and tester lot by lot.", 6)

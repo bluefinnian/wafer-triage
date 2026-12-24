@@ -8,16 +8,20 @@ Every reader returns a list of Wafer records:
 Formats
 - STDF V4 (wafer sort): FAR, MIR, WIR, PRR, WRR records; one map per WIR..WRR block. A die fails when PRR.PART_FLG
   bit 3 is set (the STDF V4 pass/fail flag), unless good_bins is given, then by HARD_BIN. Byte order from FAR.CPU_TYPE.
+  A wafer whose end record is missing (file cut off) is left out, with a Python warning.
   Written from the public STDF V4 record layout; no third-party STDF library is used.
 - SEMI E142 substrate map (XML, MapData root): BinCodeMap with BinCode elements carrying X/Y, or row strings with
   BinType ASCII/Decimal/HexaDecimal/Integer2. Pass/fail from BinDefinitions BinQuality (Good/Pass = pass), NullBin = no die.
   E142 has several schema revisions; this reads the common MapData layout, and unknown elements are ignored.
 - CSV die list: one row per die with columns x, y and either pass (1/0, true/false, P/F) or bin; optional lot, wafer,
-  product, tester, time. Good bins default to {1}."""
-import csv, io, os, struct, datetime
+  product, tester, time. Good bins default to {1}. Comma, semicolon, tab or bar
+  separated, any case, UTF-8, UTF-16 or Windows-1252 (table_text.py). A value that cannot be read is an error, never a fail."""
+import os, struct, datetime, tempfile, warnings, zipfile, zlib
 import xml.etree.ElementTree as ET
 import numpy as np
+from table_text import read_rows
 
+MAX_CELLS = 4_000_000   # die grid of 2000 x 2000: far above any product, small enough to hold in memory
 GOOD_WORDS = {"good", "pass", "passed"}
 
 
@@ -29,9 +33,13 @@ class Wafer:
         return "Wafer(%s/%s %dx%d, %d fail)" % (self.meta.get("lot"), self.meta.get("wafer"), *self.map.shape, int((self.map == 2).sum()))
 
 
+def _check_size(h, w):
+    if h * w > MAX_CELLS: raise ValueError("the die positions span a grid of %d x %d, too large to be one wafer (a wrong coordinate?)" % (h, w))
+
+
 def _grid(xs, ys, fail, bins):
     xs, ys = np.asarray(xs, int), np.asarray(ys, int)
-    x0, y0 = xs.min(), ys.min(); W, H = xs.max() - x0 + 1, ys.max() - y0 + 1
+    x0, y0 = xs.min(), ys.min(); W, H = int(xs.max() - x0) + 1, int(ys.max() - y0) + 1; _check_size(H, W)
     m = np.zeros((H, W), np.uint8); b = np.full((H, W), -1, np.int32)
     # last test of a die wins (retests overwrite)
     m[ys - y0, xs - x0] = np.where(np.asarray(fail, bool), 2, 1); b[ys - y0, xs - x0] = bins
@@ -76,7 +84,7 @@ def read_stdf(path_or_bytes, good_bins=None):
             r.U1(); r.U1(); t = r.U4(); cur = {"wafer": r.Cn(), "start_time": _ts(t), "x": [], "y": [], "fail": [], "hb": [], "sb": []}
         elif (typ, sub) == (5, 20) and cur is not None:               # PRR
             r.U1(); r.U1(); flg = r.U1(); r.U2(); hb, sb, x, y = r.U2(), r.U2(), r.I2(), r.I2()
-            if x is None or y is None or x == -32768 or y == -32768: continue
+            if flg is None or x is None or y is None or x == -32768 or y == -32768: continue
             if good_bins is not None: fail = hb not in good_bins
             elif flg & 0x10: fail = hb != 1                           # bit 4: pass/fail flag not valid -> hard bin 1 = pass
             else: fail = bool(flg & 0x08)                             # bit 3: part failed
@@ -90,6 +98,10 @@ def read_stdf(path_or_bytes, good_bins=None):
                 if cur["start_time"]: meta["start_time"] = cur["start_time"]
                 w = Wafer(m, b, meta); w.soft_bins = sb; out.append(w)
             cur = None
+    if cur is not None and cur["x"]:
+        msg = "the file ends in the middle of wafer %s" % (cur["wafer"] or len(out) + 1)
+        if not out: raise ValueError(msg)
+        warnings.warn(msg + ", so that wafer was left out")
     return out
 
 
@@ -123,7 +135,9 @@ def _find_all(el, name): return [e for e in el.iter() if _local(e.tag) == name]
 def read_e142(path_or_bytes):
     data = path_or_bytes if isinstance(path_or_bytes, (bytes, bytearray)) else open(path_or_bytes, "rb").read()
     if b"<!DOCTYPE" in data[:2000] or b"<!ENTITY" in data: raise ValueError("DTDs and entities are not accepted in E142 input")
-    root = ET.fromstring(data); src = "e142" if isinstance(path_or_bytes, (bytes, bytearray)) else os.path.basename(path_or_bytes)
+    try: root = ET.fromstring(data)
+    except ET.ParseError as e: raise ValueError("not complete XML (%s)" % e) from None
+    src = "e142" if isinstance(path_or_bytes, (bytes, bytearray)) else os.path.basename(path_or_bytes)
     layouts = {}
     for L in _find_all(root, "Layout"):
         d = next((c for c in L if _local(c.tag) == "Dimension"), None)
@@ -154,6 +168,7 @@ def read_e142(path_or_bytes):
             if not good: good = {"1", "01", "001"}
             fail = [vals[i] not in good and str(as_int(vals[i])) not in {str(as_int(g)) for g in good} for i in keep]
             m, b, x0, y0 = _grid([xs[i] for i in keep], [ys[i] for i in keep], fail, [as_int(vals[i]) for i in keep])
+            if dims: _check_size(dims[1], dims[0])
             if dims and m.shape != (dims[1], dims[0]) and x0 == 0 and y0 == 0:
                 mm = np.zeros((dims[1], dims[0]), np.uint8); bb = np.full(mm.shape, -1, np.int32)
                 h, w_ = min(m.shape[0], dims[1]), min(m.shape[1], dims[0]); mm[:h, :w_], bb[:h, :w_] = m[:h, :w_], b[:h, :w_]; m, b = mm, bb
@@ -189,31 +204,70 @@ def write_e142(path, wafer, result=None):
 
 
 # ---------------------------------------------------------------- CSV die list
+PASS_WORDS = {"1", "true", "t", "p", "pass", "passed", "y", "yes", "good", "ok"}
+FAIL_WORDS = {"0", "false", "f", "fail", "failed", "n", "no", "bad"}
+
+
+def _number(row, col, line):
+    try: return int(float(row[col]))
+    except (ValueError, OverflowError): raise ValueError("line %d: %s is %r, not a number" % (line, col, row[col])) from None
+
+
+def _passed(row, line):
+    v = row["pass"].lower(); v = v[:-2] if v in ("1.0", "0.0") else v
+    if v in PASS_WORDS: return True
+    if v in FAIL_WORDS: return False
+    raise ValueError("line %d: pass is %r; use 1/0, true/false, P/F or pass/fail" % (line, row["pass"]))
+
+
 def read_csv(path_or_text, good_bins=(1,)):
-    text = path_or_text if ("\n" in str(path_or_text)) else open(path_or_text, newline="").read()
-    src = "csv" if "\n" in str(path_or_text) else os.path.basename(path_or_text)
-    rows = list(csv.DictReader(io.StringIO(text)))
-    if not rows: return []
-    keys = {k.lower().strip(): k for k in rows[0]}
-    need = {"x", "y"}
-    if not need <= set(keys) or not ({"pass", "bin"} & set(keys)): raise ValueError("CSV needs columns x, y and pass or bin")
+    is_text = "\n" in str(path_or_text)
+    data = path_or_text if is_text else open(path_or_text, "rb").read()
+    src = "csv" if is_text else os.path.basename(path_or_text)
+    cols, rows = read_rows(data); cols = set(cols)
+    if not cols: return []
+    if not {"x", "y"} <= cols or not {"pass", "bin"} & cols: raise ValueError("CSV needs columns x, y and pass or bin")
     groups = {}
-    for r in rows:
-        g = (r.get(keys.get("lot", ""), "") if "lot" in keys else "", r.get(keys["wafer"], "") if "wafer" in keys else "")
-        groups.setdefault(g, []).append(r)
+    for ln, r in rows: groups.setdefault((r.get("lot", ""), r.get("wafer", "")), []).append((ln, r))
     out = []
     for (lot, wid), rs in groups.items():
-        xs = [int(float(r[keys["x"]])) for r in rs]; ys = [int(float(r[keys["y"]])) for r in rs]
-        if "bin" in keys:
-            bins = [int(float(r[keys["bin"]])) for r in rs]; fail = [b not in good_bins for b in bins]
+        xs = [_number(r, "x", ln) for ln, r in rs]; ys = [_number(r, "y", ln) for ln, r in rs]
+        if "bin" in cols:
+            bins = [_number(r, "bin", ln) for ln, r in rs]; fail = [b not in good_bins for b in bins]
         else:
-            fail = [str(r[keys["pass"]]).strip().lower() not in ("1", "true", "p", "pass", "y", "yes") for r in rs]; bins = [0 if f else 1 for f in fail]
-        m, b, x0, y0 = _grid(xs, ys, fail, bins); r0 = rs[0]
-        meta = {"lot": lot, "wafer": wid, "product": r0.get(keys["product"], "") if "product" in keys else "",
-                "tester": r0.get(keys["tester"], "") if "tester" in keys else "", "start_time": r0.get(keys["time"]) if "time" in keys else None,
-                "source": src, "x0": x0, "y0": y0, "bin_kind": "bin" if "bin" in keys else "pass_fail"}
+            fail = [not _passed(r, ln) for ln, r in rs]; bins = [0 if f else 1 for f in fail]
+        m, b, x0, y0 = _grid(xs, ys, fail, bins); r0 = rs[0][1]
+        meta = {"lot": lot, "wafer": wid, "product": r0.get("product", ""), "tester": r0.get("tester", ""), "start_time": r0.get("time"),
+                "source": src, "x0": x0, "y0": y0, "bin_kind": "bin" if "bin" in cols else "pass_fail"}
         out.append(Wafer(m, b, meta))
     return out
+
+
+# ---------------------------------------------------------------- .npz maps
+def check_map(m):
+    """A 2-D array of 0 = no die, 1 = pass, 2 = fail as uint8, or a ValueError that says what is wrong with it."""
+    m = np.asarray(m)
+    if m.ndim != 2: raise ValueError("has %d dimension%s, a wafer map has 2" % (m.ndim, "" if m.ndim == 1 else "s"))
+    if m.dtype.kind not in "iuf": raise ValueError("holds %s, not the numbers 0, 1 and 2" % ("true/false values" if m.dtype.kind == "b" else "text"))
+    if not np.isin(m, (0, 1, 2)).all(): raise ValueError("has values other than 0 = no die, 1 = pass, 2 = fail")
+    if not m.any(): raise ValueError("has no dies")
+    _check_size(*m.shape)
+    return m.astype(np.uint8)
+
+
+def read_npz(src):
+    """.npz (path or file object) -> ({name: map}, [one sentence per array that is not a wafer map])."""
+    try: z = np.load(src, allow_pickle=False)
+    except (ValueError, OSError, EOFError, zipfile.BadZipFile): z = None
+    if not isinstance(z, np.lib.npyio.NpzFile): raise ValueError("not a .npz file")
+    maps, bad = {}, []
+    with z:
+        for k in z.files:
+            try: maps[k] = check_map(z[k])
+            except (ValueError, OSError, EOFError, zipfile.BadZipFile, zlib.error) as e:
+                bad.append("array '%s' %s" % (k, "holds Python objects, not a map" if "allow_pickle" in str(e) else e))
+    if not maps and not bad: raise ValueError("the file holds no arrays")
+    return maps, bad
 
 
 def read_any(path, good_bins=None):
@@ -221,10 +275,22 @@ def read_any(path, good_bins=None):
     head = open(path, "rb").read(64)
     if len(head) >= 4 and head[2] == 0 and head[3] == 10: return read_stdf(path, good_bins)
     if head.lstrip().startswith(b"<"): return read_e142(path)
-    if path.lower().endswith(".npz"):
-        z = np.load(path, allow_pickle=False); out = []
-        for k in z.files:
-            m = z[k].astype(np.uint8); lot, wid = (k.split("__", 1) + [""])[:2] if "__" in k else ("", k)
+    if head.startswith(b"PK") or path.lower().endswith(".npz"):
+        out = []; maps, bad = read_npz(path)
+        if bad and not maps: raise ValueError(bad[0])
+        for b in bad: warnings.warn(b + ", so it was left out")
+        for k, m in maps.items():
+            lot, wid = k.split("__", 1) if "__" in k else ("", k)
             out.append(Wafer(m, np.where(m == 2, 0, np.where(m == 1, 1, -1)).astype(np.int32), {"lot": lot, "wafer": wid, "product": "", "tester": "", "source": os.path.basename(path), "bin_kind": "pass_fail"}))
         return out
     return read_csv(path, tuple(good_bins) if good_bins else (1,))
+
+
+def read_upload(name, data):
+    """A file dropped on a page (name, bytes) -> (wafers, notes about parts left out). ValueError when nothing can be read."""
+    with tempfile.TemporaryDirectory() as d, warnings.catch_warnings(record=True) as said:
+        warnings.simplefilter("always"); p = os.path.join(d, os.path.basename(name)); open(p, "wb").write(data)
+        try: got = read_any(p)
+        except (TypeError, KeyError, IndexError, struct.error) as e: raise ValueError("not laid out as expected (%s)" % e) from None
+    if not got: raise ValueError("no wafer maps found in it")
+    return got, [str(w.message) for w in said if w.category is UserWarning]
