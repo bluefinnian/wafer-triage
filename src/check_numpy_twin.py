@@ -33,6 +33,10 @@ if tri.checker is not None:
     s1 = wt_shape_np.Checker(os.path.join(md, "checker_np.npz")).proba(X)
     out["checker"] = {"shape_features_identical": bool(np.array_equal(F0, F1)), "max_abs_score_diff": float(np.abs(s0 - s1).max()),
                       "same_side_of_threshold": int(((s0 >= tri.checker_threshold) == (s1 >= tri.checker_threshold)).sum())}
+    if tri.check2:   # the full no-reviewer defect score, both checks
+        twin = wt_infer_np.Triage(md, no_review=True); d0, d1, t = tri.defect_score(maps, P), twin.defect_score(maps, P), tri.checker_threshold
+        out["second_check"] = {"maps_reaching_it": int((d0 > 0).sum()), "max_abs_score_diff": float(np.abs(d0 - d1).max()), "same_side_of_threshold": int(((d0 >= t) == (d1 >= t)).sum())}
+        ok &= out["second_check"]["same_side_of_threshold"] == len(maps)
     ok &= out["checker"]["shape_features_identical"] and out["checker"]["same_side_of_threshold"] == len(maps)
 Qa, _ = wt_infer.Triage(md).defect_types(maps); Qb, _ = wt_infer_np.Triage(md).defect_types(maps)
 if Qa is not None:

@@ -12,7 +12,10 @@ rng = np.random.default_rng(20261217)
 D = WaferData(); P = np.load(f"{ROOT}/data/P_all.npy"); z = np.load(f"{ROOT}/data/native/shape_feats.npz")
 rows = z["row"]; F = z["F"]; c = json.load(open(f"{ROOT}/models/final/calibration.json"))
 ck = pickle.load(open(f"{ROOT}/models/final/checker.pkl", "rb")); thr = c["no_review"]["checker"]["threshold"]
-pd = ck.predict_proba(np.hstack([P[rows], F]))[:, 1]; call = np.where(pd >= thr, 1 + P[rows, 1:].argmax(1), 0)
+pd = ck.predict_proba(np.hstack([P[rows], F]))[:, 1]
+if "second_check" in c["no_review"]:   # final scores written by fit_second_check.py
+    z2 = np.load(f"{ROOT}/data/second_check_scores.npz"); assert np.array_equal(z2["row"], rows); pd, thr = z2["score"], c["no_review"]["second_check"]["threshold"]
+call = np.where(pd >= thr, 1 + P[rows, 1:].argmax(1), 0)
 meta = np.load(f"{ROOT}/data/all_meta.npz"); H = meta["height"][rows]; W = meta["width"][rows]; lots = D.lot[rows]
 order = np.argsort(rows, kind="stable"); byp = collections.defaultdict(lambda: collections.OrderedDict())
 for i in order: byp["%dx%d" % (H[i], W[i])].setdefault(str(lots[i]), []).append(i)

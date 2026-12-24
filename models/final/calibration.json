@@ -114,6 +114,25 @@
    "mixedwm38_test_edge_loc_single_miss_rate": 0.0,
    "mixedwm38_test_normal_false_alarm_rate": 0.0,
    "mixedwm38_test_normal_maps": 57
+  },
+  "second_check": {
+   "file": "checker2.pkl",
+   "sha256": "b14519e96bfaccce1ed0ace9254d24376be9ec6c5dce58a702bd2eb20c0809ff",
+   "detectors": [
+    "detector_0.pt",
+    "detector_1.pt",
+    "detector_2.pt",
+    "detector_3.pt"
+   ],
+   "gate": 0.0010119981058358254,
+   "threshold": 0.07254357345062089,
+   "features": "9 detector probabilities + 21 shape features (wt_shape.py) + 34 scan statistics (wt_scan.py), averaged over the detectors",
+   "fitted_on": "WM-811K training lots (held-out detector scores) + validation lots + MixedWM38 train/validation; gate and threshold from validation lots",
+   "test_miss_rate": 0.01149125097936798,
+   "test_false_alarm_rate_on_good": 0.0253324889170361,
+   "mixedwm38_test_any_defect_miss_rate": 0.0,
+   "mixedwm38_test_normal_false_alarm_rate": 0.0,
+   "report": "reports/second_check.json"
   }
  },
  "model_source": "models/supervised_s1/model.pt"

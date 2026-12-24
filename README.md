@@ -4,7 +4,7 @@ Automatic calls on three kinds of public semiconductor data, each tested on held
 
 | Data | What it is | Model | Honest test | Result |
 |---|---|---|---|---|
-| **Wafer maps**: WM-811K (+ MixedWM38) | 811,457 test maps, 172,950 labelled in 9 classes; 38k mixed-defect maps | CNN + shape checker + multi-label type CNN | 1,616 held-out lots | 0.78% of defects missed, 5.6% of good wafers flagged, no reviewer |
+| **Wafer maps**: WM-811K (+ MixedWM38) | 811,457 test maps, 172,950 labelled in 9 classes; 38k mixed-defect maps | CNN + two shape checks + multi-label type CNN | 1,616 held-out lots | 1.15% of defects missed, 2.5% of good wafers flagged, no reviewer |
 | **Etch sensors**: Olszewski "Wafer" (CMU 2001) | 1,194 wafers, 6 plasma-etch sensor traces each | gradient boosting on resampled traces | whole production runs held out | ROC AUC 0.996; 122/127 abnormal caught, 35/1,067 normal flagged |
 | **Line sensors**: SECOM (UCI) | 1,567 units, 590 anonymised sensors, pass/fail | logistic, gradient boosting | train on earlier units, test on later | ROC AUC 0.58: **does not work**, see [why](reports/process/secom/WHY_SECOM_FAILS.md) |
 
@@ -18,7 +18,7 @@ licence and is not redistributed).
 
 **📄 Start here: [SUMMARY.pdf](reports/SUMMARY.pdf)** (headline numbers with their spread over 10 training seeds, no-reviewer mode, multi-label calls, fab integration and trends, the new row-stripe pattern, calibration, the synthetic stress test, and the two sensor datasets).
 
-**Map headline:** on 1,616 held-out production lots, with no human reviewer, the tool misses 0.78% of real defects and flags 5.6% of good wafers; with a reviewer, 89% of maps are sorted automatically at 99% accuracy. Over 10 training seeds: macro-F1 0.820 ± 0.009, misses 0.75% ± 0.10%, good wafers flagged 5.5% ± 0.4%.
+**Map headline:** on 1,616 held-out production lots, with no human reviewer, the tool misses 1.15% of real defects (44 of 3,829) and flags 2.5% of good wafers (560 of 22,106); the `strict` setting misses 0.63% and flags 4.1%; with a reviewer, 89% of maps are sorted automatically at 99% accuracy. Before the second check (`src/fit_second_check.py`) it was 0.78% missed and 5.6% flagged; the 10-seed spread and `reports/SUMMARY.pdf` describe that earlier version. Over 10 training seeds: macro-F1 0.820 ± 0.009, misses 0.75% ± 0.10%, good wafers flagged 5.5% ± 0.4%.
 
 ## Layout
 
@@ -29,7 +29,7 @@ licence and is not redistributed).
 | `splits/LEAKED_random_rows/` | Row-level random split, kept only to measure leakage. Never report from it. |
 | `src/` | Data access (`wt_data.py`), model (`wt_model.py`), training, evaluation, attribution, unknown-pattern search, routing (`wt_infer.py`). |
 | `app/streamlit_app.py` | The triage tool: page menu. The pages are `app/home.py` and `app/views/`; `app/ui.py` and `.streamlit/config.toml` hold the shared look. |
-| `models/final/` | Shipped CNN (seed 1 of 10, picked on validation lots), temperature, thresholds and checker (`calibration.json`, `checker.pkl`), multi-label CNN, sensitivity levels, novelty-gate reference, labelled grid sizes, NumPy copies. |
+| `models/final/` | Shipped CNN (seed 1 of 10, picked on validation lots), temperature, thresholds and first check (`calibration.json`, `checker.pkl`), second check and its four detectors (`checker2.pkl`, `detector_*.pt`), multi-label CNN, sensitivity levels, novelty-gate reference, labelled grid sizes, NumPy copies. |
 | `models/supervised_s*/` | Training logs of the 10 seeds (weights kept only for the shipped seed). |
 | `docs/` | `INTEGRATION.md` (setup guide for a fab), example per-product settings. |
 | `demo/` | Automatic demo recorder and the recorded video. |
@@ -66,7 +66,8 @@ OMP_NUM_THREADS=1 taskset -c 0 python throughput.py ../data/throughput_maps.npz 
 for s in 1 2 3 4 5 6 7 8 9; do python train_classifier.py --out ../models/supervised_s$s --seed $s; done
 python seed_study.py 0 1 2 3 4 5 6 7 8 9           # -> reports/seed_study.json (spread, best seed by validation)
 python edge_loc_fix.py ../models/final/model.pt    # checker variants for the Edge-Loc misses -> reports/edge_loc_fix.json
-python adopt_best.py ../models/supervised_s1/model.pt   # calibration, novelty gate, checker, sensitivity, NumPy copy, reports
+python adopt_best.py ../models/supervised_s1/model.pt   # calibration, novelty gate, both checks, sensitivity, NumPy copy, reports
+python fit_second_check.py                        # second check alone, after train_detectors.py --fold 0..3 -> reports/second_check.json
 python eval_multilabel_ensemble.py               # type-model weight (needs data/synth from build_synth.py); recorded in calibration.json "multilabel.ensemble"
 python export_numpy.py ../models/final && python check_numpy_twin.py
 python summary_figures.py && python make_summary.py
@@ -79,7 +80,7 @@ pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
 
-`app/requirements.txt` is a slimmer, CPU-only set for server hosting. Without PyTorch installed, the app falls back to `src/wt_infer_np.py`, a NumPy copy of the same model (`src/export_numpy.py` writes its weights; `src/check_numpy_twin.py` checks it matches). The no-reviewer checker runs there too, from `models/final/checker_np.npz` (`src/export_checker_numpy.py`) with scipy-free shape features in `src/wt_shape_np.py`, and so does the multi-label model that names every defect type on a wafer (`multilabel_np.npz`). The hosted demo uses that copy to run in the browser, including the Reviewer workspace page (there, corrections are kept only as a CSV download).
+`app/requirements.txt` is a slimmer, CPU-only set for server hosting. Without PyTorch installed, the app falls back to `src/wt_infer_np.py`, a NumPy copy of the same model (`src/export_numpy.py` writes its weights; `src/check_numpy_twin.py` checks it matches). The no-reviewer checker runs there too, from `models/final/checker_np.npz` and `checker2_np.npz` (`src/export_checker_numpy.py`) with scipy-free shape features in `src/wt_shape_np.py`, and so does the multi-label model that names every defect type on a wafer (`multilabel_np.npz`). The hosted demo uses that copy to run in the browser, including the Reviewer workspace page (there, corrections are kept only as a CSV download).
 
 The public repo's `similar_bank.npz` and `app/demo_review.npz` hold WM-811K maps only. `src/build_review_assets.py` also adds MixedWM38 maps; those are left out here because the re-upload we used is labelled CC BY 4.0 by its uploader while the original publisher only says "Data files © Original Authors", so redistributing the maps is not clearly allowed.
 

@@ -15,9 +15,9 @@ Maps the model can't call confidently, or that look unlike anything it was train
 
 The app runs entirely in your browser ([stlite](https://github.com/whitphx/stlite): Streamlit on Pyodide), so the first load
 takes 20 to 40 seconds. The CNN runs as a NumPy copy of the PyTorch model; on the 200 demo maps it gives the same prediction
-and route for every map (largest confidence difference about 1e-6, `src/check_numpy_twin.py`). The no-reviewer second-stage checker
-(gradient boosting on CNN scores plus full-resolution shape features) also runs as a NumPy export and lands on the same side
-of its threshold for every demo map.
+and route for every map (largest confidence difference about 1e-6, `src/check_numpy_twin.py`). The two no-reviewer
+checks (gradient boosting on CNN scores plus full-resolution shape features) also run as NumPy exports and land on the same
+side of the threshold for every demo map.
 
 The **Try it on your own maps** page (sidebar) scores your own files: STDF, SEMI E142 XML, CSV die lists, .npz maps, or a
 picture of a wafer map (PNG/JPEG plot or screenshot). Everything runs inside your browser tab, so your files are never uploaded.
