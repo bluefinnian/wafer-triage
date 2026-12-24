@@ -36,7 +36,7 @@ licence and is not redistributed).
 | `process/` | Separate pass/fail models on process sensor data (SECOM, Olszewski etch Wafer), with data cards, honest vs leaked splits, the SECOM drift study (`secom/drift.py`) and the etch-model export for the demo (`wafer/export_model.py`). Not wafer maps; see `process/README.md`. |
 | `models/process/` | Shipped etch-sensor model as NumPy arrays (`etch_np.npz`, scored by `src/etch_np.py`, checked by `src/check_etch_twin.py`), its threshold and metrics, and synthetic example wafers. |
 | `app/views/3_Etch_sensors.py` | Demo page: score one wafer's six etch-sensor traces (synthetic examples or your own files). |
-| `tests/` | End-to-end tests: synthetic STDF files to a trend alert, per-product settings. |
+| `tests/` | End-to-end tests: synthetic STDF files to a trend alert, per-product settings, the pilot report and what it must not contain. |
 | `reports/` | Every number and figure in the summary. `phase1/` holds the data card and the baselines. |
 
 ## Reproduce (CPU only)
@@ -101,6 +101,11 @@ defect when P(any defect) clears the threshold in the `no_review` block of `mode
 to a human ("Row-stripe", "Unknown product", "unverified").
 
 ## Use it in a fab
+
+**One command for a pilot:** `python src/pilot_report.py FOLDER` scores a folder of your own wafer files on your own
+computer and writes a short report of counts, plus the cases where your engineers disagreed with the tool. The report
+holds no wafer maps and no real lot, product or tester names, and nothing is sent
+([how it works](docs/INTEGRATION.md#pilot-report-one-command)).
 
 `src/triage_service.py` scores STDF, SEMI E142 XML, CSV or `.npz` files from the command line, `src/api.py` serves
 the same as a web API, and `src/drop_folder.py` watches a shared folder; all three write every wafer to a history
