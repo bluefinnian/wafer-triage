@@ -93,7 +93,7 @@ All are environment variables and all are optional.
 |---|---|---|
 | `WT_ENGINE` | `torch` if installed, else `numpy` | `numpy` needs only NumPy and gives the same calls (checked by `check_numpy_twin.py`) |
 | `WT_MODEL_DIR` | `models/final` | Model folder |
-| `WT_NO_REVIEW` | `1` | `1`: no-reviewer mode (about 1% missed defects, second-stage checker on). `0`: route uncertain wafers to a person |
+| `WT_NO_REVIEW` | `1` | `1`: no-reviewer mode (about 1% missed defects, both checks on). `0`: route uncertain wafers to a person |
 | `WT_DB` | `runs/history.sqlite` (`/data/history.sqlite` in Docker) | History database |
 | `WT_GOOD_BINS` | STDF pass flag, else bin 1 | Hard bins counted as passing, for example `1,2` |
 | `WT_PRODUCT_CONFIG` | none | JSON file with per-product settings (next section) |
@@ -121,18 +121,18 @@ start-up rather than ignored.
 | Key | Meaning |
 |---|---|
 | `good_bins` | Bins counted as passing for this product. Applied after the file is read, so pass/fail follows the product's own bin list |
-| `sensitivity` | How hard the tool looks for defects (table below), or a number (the second-stage checker's threshold) |
+| `sensitivity` | How hard the tool looks for defects (table below), or a number: the threshold on the tool's defect score, 0 to 1. Numbers set before the second check was added (December 2026) mean something different now, so set them again |
 | `bin_names` | Names shown next to bin numbers in results and in the reviewer workspace |
 | `alerts` | Overrides for this product's trend alerts, for example `{"ratio": 1.5}` to alert at 1.5 times the usual rate |
 
-Sensitivity levels, set on WM-811K validation lots and checked on test lots (`models/final/sensitivity.json`, `src/sensitivity.py`):
+Sensitivity levels, set on WM-811K validation lots and checked on test lots (`models/final/sensitivity.json`, `src/fit_second_check.py`):
 
 | Level | Target missed defects | Missed on test lots | Good wafers flagged on test lots |
 |---|---|---|---|
-| `strict` | 0.5% | 0.44% | 9.3% |
-| `default` | 1% | 0.78% | 5.6% |
-| `relaxed` | 2% | 1.88% | 3.0% |
-| `lenient` | 5% | 5.51% | 1.1% |
+| `strict` | 0.5% | 0.63% | 4.1% |
+| `default` | 1% | 1.15% | 2.5% |
+| `relaxed` | 2% | 1.88% | 1.6% |
+| `lenient` | 5% | 5.64% | 0.5% |
 
 The product field comes from the STDF MIR part type or the CSV `product` column. E142 files carry no product, so they
 use `default`.

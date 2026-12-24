@@ -87,6 +87,10 @@ class Triage:
             from wt_shape_np import Checker   # NumPy export of checker.pkl (export_checker_numpy.py)
             self.checker = Checker(os.path.join(model_dir, "checker_np.npz"))
             self.checker_threshold = float(c["no_review"]["checker"]["threshold"])
+            self.check2 = c["no_review"].get("second_check")   # see wt_infer.py
+            if self.check2:
+                self.checker2 = Checker(os.path.join(model_dir, self.check2["file"][:-4] + "_np.npz")); self.checker_threshold = float(self.check2["threshold"])
+                self.detectors = [dict(np.load(os.path.join(model_dir, np_weights_name(f)))) for f in self.check2["detectors"]]
         self.T, self.auto_threshold = float(c["temperature"]), float(c["auto_accept_confidence"])
         self.calib = c
         g = np.load(os.path.join(model_dir, "novelty_ref.npz"))
@@ -131,6 +135,21 @@ class Triage:
         if self.ml2 is not None:
             Q = (1 - self.ml2_w) * Q + self.ml2_w * probs(self.ml2)
         return Q, Q >= self.ml_thr
+
+    def defect_score(self, raw_maps, P, bs=128):
+        """Same as wt_infer.Triage.defect_score."""
+        from wt_shape_np import features
+        F = np.stack([features(m) for m in raw_maps]); s = self.checker.proba(np.hstack([P, F]))
+        if not self.check2: return s
+        from wt_scan import scan
+        hit = np.flatnonzero(s >= self.check2["gate"]); s = np.zeros(len(s))
+        if len(hit):
+            x = to_array(np.stack([resize_ml(raw_maps[i]) for i in hit])); G = np.stack([scan(raw_maps[i]) for i in hit]); z = 0
+            for p in self.detectors:
+                L = np.concatenate([self.embed(x[i:i + bs], p) @ p["head_w"].T + p["head_b"] for i in range(0, len(x), bs)])
+                q = np.exp(L - L.max(1, keepdims=True)); z = z + self.checker2.raw(np.hstack([q / q.sum(1, keepdims=True), F[hit], G]))
+            s[hit] = 1 / (1 + np.exp(-z / len(self.detectors)))
+        return s
 
     def similar(self, raw_map, k=6):
         """Same as wt_infer.Triage.similar: the k most similar reference wafers (brute-force Euclidean kNN)."""
@@ -179,9 +198,7 @@ class Triage:
     def _triage_no_review(self, raw_maps, m32, P, nov):
         p_def = 1 - P[:, 0]
         if self.checker is not None:
-            from wt_shape_np import features
-            F = np.stack([features(m) for m in raw_maps])
-            s = self.checker.proba(np.hstack([P, F]))
+            s = self.defect_score(raw_maps, P)
             pred = np.where(s >= self.checker_threshold, 1 + P[:, 1:].argmax(1), 0)
         else:
             pred = np.where(p_def >= self.defect_threshold, 1 + P[:, 1:].argmax(1), 0)

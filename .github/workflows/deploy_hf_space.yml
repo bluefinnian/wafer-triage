@@ -25,8 +25,8 @@ jobs:
           cp app/demo_history.sqlite app/demo_product_config.json app/demo_routes.csv build/app/
           cp app/demo_bins/*.stdf build/app/demo_bins/
           cp app/demo_own/* build/app/demo_own/
-          cp src/image_map.py src/wt_infer_np.py src/wt_shape_np.py src/fab_io.py src/table_text.py src/product_config.py src/bin_pattern.py src/trends.py src/results_store.py src/etch_np.py src/process_causes.py src/commonality.py build/src/
-          cp models/final/model_np.npz models/final/checker_np.npz models/final/multilabel_np.npz models/final/multilabel_synth_np.npz models/final/similar_bank.npz models/final/sensitivity.json models/final/calibration.json models/final/known_shapes.json models/final/novelty_ref.npz build/models/final/
+          cp src/image_map.py src/wt_infer_np.py src/wt_shape_np.py src/wt_scan.py src/fab_io.py src/table_text.py src/product_config.py src/bin_pattern.py src/trends.py src/results_store.py src/etch_np.py src/process_causes.py src/commonality.py build/src/
+          cp models/final/model_np.npz models/final/checker_np.npz models/final/checker2_np.npz models/final/detector_?_np.npz models/final/multilabel_np.npz models/final/multilabel_synth_np.npz models/final/similar_bank.npz models/final/sensitivity.json models/final/calibration.json models/final/known_shapes.json models/final/novelty_ref.npz build/models/final/
           cp models/process/etch_np.npz models/process/etch_meta.json models/process/etch_demo.npz build/models/process/
           cp reports/calibration.png reports/commonality_eval.json build/reports/
           find build -type f | sort
