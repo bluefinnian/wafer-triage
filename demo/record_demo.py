@@ -31,14 +31,14 @@ def wait_up(url, secs=60):
 
 class Film:
     """Frames of the page, each on screen until the next one was taken. Frames shot while `cut` is on go into the GIF too."""
-    def __init__(self, pg, folder): self.pg, self.dir, self.frames, self.cut = pg, folder, [], False
+    def __init__(self, pg, folder): self.pg, self.dir, self.frames, self.cut, self.speed = pg, folder, [], False, 1
 
     def run(self, secs, fps=10):
         end = time.time() + secs
         while True:
             t0 = time.time(); f = "%05d.jpg" % len(self.frames)
             self.pg.screenshot(path=os.path.join(self.dir, f), type="jpeg", quality=88)
-            time.sleep(max(0, min(t0 + 1 / fps, end) - time.time())); self.frames.append((f, time.time() - t0, self.cut))
+            time.sleep(max(0, min(t0 + 1 / fps, end) - time.time())); self.frames.append((f, (time.time() - t0) / self.speed, self.cut))
             if time.time() >= end: return
 
     def say(self, text, secs):
@@ -61,9 +61,10 @@ class Film:
     def until(self, target, secs=120):
         """Film until the element is on the page and the app has finished running."""
         end = time.time() + secs; busy = self.pg.locator("[data-testid=stStatusWidget]")
+        self.speed = 4   # waiting is played at four times the speed; the caption of the long wait says so
         while time.time() < end:
             self.run(0.3)
-            if target.count() and not busy.count(): return
+            if target.count() and not busy.count(): self.speed = 1; return
         raise RuntimeError("the app did not get there: %s" % target)
 
     def join(self, frames, args, out):
@@ -84,7 +85,7 @@ def walk(pg, film, url):
     film.say("Wafer triage finds defect patterns in wafer test maps. These are the eight patterns it knows.", 5)
     film.cut = True
     film.say("Give it a batch: here, 200 wafers from production lots the model never saw in training.", 2)
-    film.click(button("Use the demo batch")); film.until(text("What was found")); film.run(1)
+    film.click(button("Use the demo batch")); film.say("Scoring 200 wafers (sped up 4x).", 0); film.until(text("What was found")); film.run(1)
     film.say("Every wafer gets a call, with the most likely defects first.", 3.5)
     film.cut = False; film.scroll(620); film.say("Below: how often each pattern was found, and a table of every wafer.", 4.5)
 

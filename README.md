@@ -17,7 +17,7 @@ licence and is not redistributed).
 
 **▶ Try it:** [live triage demo](https://huggingface.co/spaces/fjkelly12/wafer-triage) (runs in your browser; click "Use the demo batch", first load takes 20 to 40 s). Pages: map triage, Try your own maps, Reviewer workspace, Trends, **Etch sensors**, **Process causes**.
 
-**🎬 Watch it:** a half-minute cut plays below; click it for the full [95-second walk-through](demo/wafer_triage_demo.mp4). `demo/record_demo.py` records both by itself.
+**🎬 Watch it:** a half-minute cut plays below; click it for the full [90-second walk-through](demo/wafer_triage_demo.mp4). `demo/record_demo.py` records both by itself.
 
 [![Short walk-through: a batch of 200 wafers is scored, a flagged wafer is reviewed, a trend alert fires and a suspect tool is named](demo/preview.gif)](demo/wafer_triage_demo.mp4)
 
